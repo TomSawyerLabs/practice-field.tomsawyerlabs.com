@@ -49,13 +49,13 @@ function Label({
   x: number;
   y: number;
   w: number;
-  kind?: "warning" | "exit" | "opening";
+  kind?: "warning" | "exit" | "small";
   children: string;
 }) {
   return (
     <g className={kind ? `label ${kind}` : "label"}>
       <rect x={x - w / 2} y={y - 14} width={w} height={28} rx={14} />
-      <text x={x} y={y + (kind === "exit" || kind === "opening" ? 5.5 : 6.5)}>
+      <text x={x} y={y + (kind === "exit" || kind === "small" ? 5.5 : 6.5)}>
         {children}
       </text>
     </g>
@@ -194,7 +194,7 @@ export function SiteMap() {
       className="site-map"
       viewBox="0 0 480 690"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: other buildings with no access, Tom Sawyer Labs with the practice field inside, and Bloomhouse, which is the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot. The dumpsters, one tall and one shorter and painted, are at the top end, near the off-limits buildings. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
+      aria-label="Site map. On the left, from top to bottom: Building C, with no access; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
     >
       <defs>
         <pattern
@@ -314,8 +314,8 @@ export function SiteMap() {
             />
           ))}
           <rect x={30} y={46} width={236} height={136} fill="url(#map-hatch)" />
-          <Label x={148} y={113} w={154}>
-            Other buildings
+          <Label x={148} y={113} w={108}>
+            Building C
           </Label>
           <Label x={148} y={143} w={106} kind="warning">
             No access
@@ -355,7 +355,10 @@ export function SiteMap() {
             <Robot x={208} y={342} turn={32} alliance="blue" />
             <rect className="cutaway" x="108" y="272" width="124" height="82" />
           </g>
-          <Label x={152} y={368} w={94}>
+          <Label x={76} y={368} w={90} kind="small">
+            Building B
+          </Label>
+          <Label x={168} y={368} w={88}>
             The field
           </Label>
           <text className="lab-name" x="126" y="408">
@@ -373,8 +376,11 @@ export function SiteMap() {
               d={`M${x} 508h6v18h-6zM${x} 608h6v18h-6z`}
             />
           ))}
-          <Label x={126} y={566} w={116}>
+          <Label x={126} y={551} w={116}>
             Bloomhouse
+          </Label>
+          <Label x={126} y={582} w={90} kind="small">
+            Building A
           </Label>
         </Building>
         <Building x={266} y={510} w={108} d={130} h={16} kind="portable">
@@ -429,16 +435,16 @@ export function SiteMap() {
             exit
           </text>
         </g>
-        <Label x={141} y={237} w={70} kind="opening">
+        <Label x={141} y={237} w={70} kind="small">
           Roll-up
         </Label>
-        <Label x={126} y={468} w={74} kind="opening">
+        <Label x={126} y={468} w={74} kind="small">
           Roll-up
         </Label>
-        <Label x={331} y={276} w={96} kind="opening">
+        <Label x={331} y={276} w={96} kind="small">
           Front door
         </Label>
-        <Label x={233} y={542} w={50} kind="opening">
+        <Label x={233} y={542} w={50} kind="small">
           Door
         </Label>
 
