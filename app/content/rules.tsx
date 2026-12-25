@@ -128,7 +128,7 @@ export const SECTIONS: RuleSection[] = [
       },
       {
         title: "Use the portable for its bathroom and sink only",
-        body: "Don’t leave any trash inside. The snacks there aren’t for students, but Bloomhouse invites mentors to grab a thing or two.",
+        body: "Don’t leave any trash inside. The snacks there aren’t for students.",
       },
       {
         title: "Welcome the neighbors",
