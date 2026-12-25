@@ -216,7 +216,7 @@ export const VISIT: Rule[] = [
   },
   {
     title: "Getting in",
-    body: "Scheduled teams get entry and lock-up instructions privately. Please don’t share or post them.",
+    body: "Scheduled teams get entry and lock-up instructions privately.",
   },
   {
     title: "Connecting your robot",
