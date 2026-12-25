@@ -9,8 +9,7 @@ export const RULES_DATE = "2026-12-25";
 export const SCHEDULER_URL =
   "https://practice-field-scheduler.tomsawyerlabs.com";
 export const SCHEDULER_HOST = SCHEDULER_URL.replace("https://", "");
-const PFMS_URL =
-  "https://github.com/TomSawyerLabs/practice-field-management-system";
+const PFMS_URL = "https://pfms.tomsawyerlabs.com";
 // The Google Maps listing for Tom Sawyer Labs.
 const MAPS_URL = "https://www.google.com/maps?cid=12540567134339961250";
 const CONDUCT_URL =
@@ -224,8 +223,8 @@ export const VISIT: Rule[] = [
     body: (
       <>
         The field runs <a href={PFMS_URL}>pFMS</a>, our open-source practice
-        field management system. Scheduled teams get the connection details
-        privately.
+        field management system. Its page only opens on the field’s network.
+        Scheduled teams get the connection details privately.
       </>
     ),
   },
