@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 // The posted rules. Everything here is public: never add entry codes, where
 // keys are kept, Wi-Fi details, or internal host names.
 
-export const RULES_VERSION = "2.4";
+export const RULES_VERSION = "2.5";
 export const RULES_DATE = "2026-12-25";
 
 export const SCHEDULER_URL =
@@ -116,7 +116,6 @@ export const SECTIONS: RuleSection[] = [
     title: "Using the space",
     layout: "list",
     rules: [
-      { title: "Stay in your team’s designated space" },
       {
         title: "Hands off the large power tools",
         body: "Nobody may use or touch the ones in the warehouse.",
