@@ -14,3 +14,7 @@ The public site at https://practice-field.tomsawyerlabs.com: the posted rules an
 ## Rules content
 
 The rules live in `app/content/rules.tsx`. Don't change what a rule requires without Cameron's yes. When one does change, update `RULES_VERSION` and `RULES_DATE`.
+
+## Pushing
+
+Finished, tested changes may be pushed to `master` without asking (Cameron, 2026-12-25). CI is free here. Once Cloudflare Workers Builds is connected, a push to `master` updates the live site.
