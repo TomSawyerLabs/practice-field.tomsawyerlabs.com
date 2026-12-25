@@ -224,7 +224,6 @@ export const VISIT: Rule[] = [
       <>
         The field runs <a href={PFMS_URL}>pFMS</a>, our open-source practice
         field management system. Its page only opens on the field’s network.
-        Scheduled teams get the connection details privately.
       </>
     ),
   },
