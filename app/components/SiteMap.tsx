@@ -4,7 +4,7 @@ import "~/styles/site-map.css";
 // An illustrated plan of the site, not to scale: the ground is seen from
 // straight above, and buildings rise toward the top of the page, so their
 // south walls show. The gate, the front door, the roll-ups, the emergency
-// exit, and the bathroom door are marked; how any of them open is left out on purpose.
+// exit, and the portable's door are marked; how any of them open is left out on purpose.
 
 /** A building: its footprint (x, y, width, depth) and its height. */
 function Building({
@@ -195,7 +195,7 @@ export function SiteMap() {
       className="site-map"
       viewBox="0 0 480 690"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: other buildings with no access, Tom Sawyer Labs with the practice field inside, and Bloomhouse, which is the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side. The dumpsters, one tall and one shorter and painted, are at the top end, near the off-limits buildings. The bathrooms, in the portable, are at the bottom end, next to Bloomhouse. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has a roll-up door at the top and another at the bottom. The lab's emergency exit is at its top left corner. The door to the bathrooms is on the left side of the portable, under the same patio roof."
+      aria-label="Site map. On the left, from top to bottom: other buildings with no access, Tom Sawyer Labs with the practice field inside, and Bloomhouse, which is the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side. The dumpsters, one tall and one shorter and painted, are at the top end, near the off-limits buildings. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has a roll-up door at the top and another at the bottom. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
     >
       <defs>
         <pattern
@@ -371,15 +371,14 @@ export function SiteMap() {
           </Label>
         </Building>
         <Building x={266} y={510} w={108} d={130} h={16} kind="portable">
-          <g className="label">
-            <rect x={269} y={554} width={102} height={48} rx={12} />
-            <text className="main" x={320} y={574}>
-              Bathrooms
-            </text>
-            <text className="sub" x={320} y={593}>
-              Portable
-            </text>
-          </g>
+          {/* The bathrooms are along the south wall */}
+          <rect className="bathrooms" x={266} y={586} width={108} height={38} />
+          <Label x={320} y={542} w={90}>
+            Portable
+          </Label>
+          <Label x={320} y={605} w={102}>
+            Bathrooms
+          </Label>
         </Building>
 
         {/* The covered patio: one roof, along the lab and on past Bloomhouse */}
@@ -401,7 +400,7 @@ export function SiteMap() {
           </g>
         </g>
 
-        {/* Ways in and out of the lab, and the door to the bathrooms */}
+        {/* Ways in and out of the lab, and the portable's door */}
         <g className="openings">
           <path
             className="roll-up"

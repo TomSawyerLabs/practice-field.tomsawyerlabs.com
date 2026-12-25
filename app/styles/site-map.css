@@ -24,6 +24,7 @@
   --bloom-wall: #c58667;
   --portable-roof: #f3e4b8;
   --portable-wall: #cbb27a;
+  --bathrooms: #bfdde6;
   --awning: #fff8e4;
   --awning-stripe: #f6d377;
   --dumpster-top: #7d8794;
@@ -76,6 +77,7 @@
     --bloom-wall: #583627;
     --portable-roof: #7a6b3f;
     --portable-wall: #4f4527;
+    --bathrooms: #2f5a6b;
     --awning: #6b5a2c;
     --awning-stripe: #57481f;
     --dumpster-top: #66707f;
@@ -194,6 +196,12 @@
 
 .site-map .portable .roof {
   fill: var(--portable-roof);
+}
+
+.site-map .bathrooms {
+  fill: var(--bathrooms);
+  stroke: var(--line);
+  stroke-width: 1.25;
 }
 
 .site-map .portable .wall {
@@ -368,16 +376,6 @@
   fill: var(--label-ink);
 }
 
-.site-map .label .main {
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.site-map .label .sub {
-  font-size: 14.5px;
-  font-weight: 500;
-}
-
 .site-map .label.exit text,
 .site-map .label.opening text {
   font-size: 16px;
@@ -437,6 +435,7 @@
     --bloom-wall: #aaaaaa;
     --portable-roof: #ffffff;
     --portable-wall: #aaaaaa;
+    --bathrooms: #dddddd;
     --awning: #ffffff;
     --awning-stripe: #e2e2e2;
     --dumpster-top: #bbbbbb;
