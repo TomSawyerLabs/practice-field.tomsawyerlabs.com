@@ -58,7 +58,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-force-light]) {
     --bg: #0d1016;
     --surface: #151a24;
@@ -367,7 +367,7 @@ h1 {
   color: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-force-light]) .button:hover {
     color: #12161f;
   }
@@ -618,7 +618,7 @@ h3 + p,
   color: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-force-light]) .checklist-head .section-code {
     color: #0d1016;
   }
@@ -1039,31 +1039,14 @@ h3 + p,
 }
 
 @media print {
-  :root,
-  :root:not([data-force-light]) {
+  /* The light palette on white paper. Printing in gray is the print dialog's job. */
+  :root {
     color-scheme: light;
     --bg: #ffffff;
-    --surface: #ffffff;
-    --surface-alt: #f2f2f2;
     --ink: #000000;
     --ink-muted: #222222;
-    --border: #777777;
     --border-strong: #000000;
-    --link: #000000;
-    --red: #000000;
-    --blue: #555555;
-    --safety-fill: #000000;
-    --safety-fill-ink: #ffffff;
-    --safety-bg: #ffffff;
-    --safety-card: #ffffff;
-    --safety-border: #000000;
-    --safety-accent: #000000;
-    --check-bg: #ffffff;
-    --check-card: #ffffff;
-    --check-border: #000000;
-    --check-ink: #000000;
-    --warning-bg: #f2f2f2;
-    --warning-border: #000000;
+    print-color-adjust: exact;
   }
 
   html {
@@ -1168,35 +1151,24 @@ h3 + p,
 
   .number {
     font-size: 9.2pt;
-    color: #000000;
   }
 
   /* Page 1: Safety placard */
 
   .placard {
-    border: 2pt solid #000000;
+    border: 2pt solid var(--safety-border);
     border-radius: 3pt;
     break-inside: avoid;
   }
 
   .placard-head {
     padding: 0.45rem 0.7rem;
-    background: #000000;
-    color: #ffffff;
-    border-bottom: 1.5pt solid #000000;
-    print-color-adjust: exact;
+    border-bottom: 1.5pt solid var(--safety-border);
   }
 
   .placard-head .section-code {
-    background: #ffffff;
-    color: #000000;
     padding: 0.08rem 0.35rem;
     font-size: 8pt;
-  }
-
-  .placard-head h2,
-  .placard-intro {
-    color: #ffffff;
   }
 
   .placard-intro {
@@ -1213,7 +1185,7 @@ h3 + p,
   .safety-card {
     gap: 0.3rem;
     padding: 0.55rem 0.6rem;
-    border: 1.25pt solid #000000;
+    border: 1.25pt solid var(--safety-border);
     border-radius: 2pt;
   }
 
@@ -1230,24 +1202,19 @@ h3 + p,
   /* Page 1: Before you leave checklist */
 
   .checklist-panel {
-    border: 1.5pt solid #000000;
+    border: 1.5pt solid var(--check-border);
     border-radius: 3pt;
     break-inside: avoid;
   }
 
   .checklist-head {
     padding: 0.4rem 0.7rem;
-    border-bottom: 1.25pt solid #000000;
-    background: #efefef;
-    print-color-adjust: exact;
+    border-bottom: 1.25pt solid var(--check-border);
   }
 
   .checklist-head .section-code {
-    background: #000000;
-    color: #ffffff;
     padding: 0.08rem 0.35rem;
     font-size: 8pt;
-    print-color-adjust: exact;
   }
 
   .checklist-grid {
@@ -1266,8 +1233,9 @@ h3 + p,
     gap: 0.45rem;
     padding: 0.35rem 0;
     border: 0;
-    border-bottom: 0.5pt solid #bbbbbb;
+    border-bottom: 0.5pt solid var(--border);
     border-radius: 0;
+    background: none;
   }
 
   .checklist-item:nth-last-child(-n + 2) {
@@ -1277,7 +1245,7 @@ h3 + p,
   .check-box {
     width: 10.5pt;
     height: 10.5pt;
-    border: 1.25pt solid #000000;
+    border: 1.25pt solid var(--check-border);
     border-radius: 1.5pt;
     background: #ffffff;
   }
@@ -1315,12 +1283,6 @@ h3 + p,
     margin-bottom: 0.12rem;
   }
 
-  /* Page 1: 04 Using the space (7th item spans cleanly across both columns) */
-
-  #space .rule-item:last-child {
-    grid-column: 1 / -1;
-  }
-
   /* Page 2 starts cleanly at 05 Conduct */
 
   #conduct {
@@ -1356,7 +1318,6 @@ h3 + p,
     font-family: var(--font-mono);
     font-size: 9.1pt;
     font-weight: 600;
-    color: #000000;
   }
 
   .rules {
@@ -1376,10 +1337,8 @@ h3 + p,
   .rule-item-warning {
     grid-column: 1 / -1;
     padding: 0.35rem 0.5rem;
-    border: 1pt solid #000000 !important;
-    border-left: 3pt solid #000000 !important;
-    background: #f2f2f2;
-    print-color-adjust: exact;
+    border: 1pt solid var(--warning-border) !important;
+    border-left: 3pt solid var(--warning-border) !important;
   }
 
   .scheduling-body {
@@ -1387,7 +1346,6 @@ h3 + p,
   }
 
   main a {
-    color: #000000;
     text-decoration: none;
   }
 
@@ -1418,7 +1376,7 @@ h3 + p,
   .note {
     padding: 0.3rem 0;
     border: 0;
-    border-bottom: 0.5pt solid #bbbbbb;
+    border-bottom: 0.5pt solid var(--border);
     border-radius: 0;
   }
 
@@ -1426,8 +1384,6 @@ h3 + p,
     padding: 0.4rem 0.55rem;
     border: 1pt solid #000000;
     border-left: 3pt solid #000000;
-    background: #f2f2f2;
-    print-color-adjust: exact;
   }
 
   .map-panel {
@@ -1450,7 +1406,6 @@ h3 + p,
   }
 
   .site-footer a {
-    color: #000000;
     text-decoration: none;
   }
 }

@@ -1,4 +1,4 @@
-/* The illustrated site map (app/components/SiteMap.tsx): day, night, and paper. */
+/* The illustrated site map (app/components/SiteMap.tsx): day and night. Paper gets day. */
 
 .site-map {
   --line: rgb(18 22 31 / 0.55);
@@ -55,7 +55,7 @@
   margin-inline: auto;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-force-light]) .site-map {
     --line: rgb(4 7 12 / 0.75);
     --shade: rgb(0 0 0 / 0.38);
@@ -443,101 +443,8 @@
   font-weight: 700;
 }
 
-/* Paper: line art with a few grays, so it copies well. */
-
 @media print {
-  .site-map,
-  :root:not([data-force-light]) .site-map {
-    --line: #000000;
-    --shade: #cccccc;
-    --grass: #ffffff;
-    --tree-dark: #bbbbbb;
-    --tree-light: #dddddd;
-    --concrete: #ffffff;
-    --asphalt: #eeeeee;
-    --paint-line: #999999;
-    --road-line: #444444;
-    --closed-roof: #dddddd;
-    --closed-wall: #aaaaaa;
-    --solar: #bbbbbb;
-    --lab-roof: #ffffff;
-    --lab-wall: #444444;
-    --lab-ink: #000000;
-    --cutaway: #000000;
-    --skylight: #eeeeee;
-    --carpet: #ffffff;
-    --inside: #888888;
-    --bloom-roof: #f4f4f4;
-    --bloom-wall: #aaaaaa;
-    --portable-roof: #ffffff;
-    --portable-wall: #aaaaaa;
-    --bathrooms: #dddddd;
-    --step-1: #aaaaaa;
-    --step-2: #cccccc;
-    --step-3: #eeeeee;
-    --awning: #ffffff;
-    --awning-stripe: #e2e2e2;
-    --dumpster-top: #bbbbbb;
-    --dumpster-side: #888888;
-    --car-1: #ffffff;
-    --car-2: #cccccc;
-    --car-3: #aaaaaa;
-    --car-4: #999999;
-    --glass: #666666;
-    --gate: #000000;
-    --door: #ffffff;
-    --exit: #333333;
-    --exit-ink: #ffffff;
-    --exit-line: #000000;
-    --label: #ffffff;
-    --label-ink: #000000;
-    --label-line: #000000;
-    --warning: #000000;
-    --warning-ink: #ffffff;
-    --warning-line: #000000;
-
+  .site-map {
     max-width: none;
-    print-color-adjust: exact;
-  }
-
-  .site-map .red {
-    fill: #000000;
-  }
-
-  .site-map .accessible rect {
-    fill: #333333;
-  }
-
-  .site-map .blue {
-    fill: #777777;
-  }
-
-  .site-map .mural-1 {
-    fill: #222222;
-  }
-
-  .site-map .mural-2 {
-    fill: #d4d4d4;
-  }
-
-  .site-map .mural-3 {
-    fill: #666666;
-  }
-
-  .site-map .mural-4 {
-    fill: #a8a8a8;
-  }
-
-  .site-map .hatch {
-    stroke: #888888;
-  }
-
-  .site-map .tree-dark {
-    stroke: #666666;
-    stroke-width: 0.9;
-  }
-
-  .site-map .game-piece {
-    fill: #999999;
   }
 }

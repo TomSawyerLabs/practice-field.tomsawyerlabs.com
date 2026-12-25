@@ -62,6 +62,22 @@ test.describe("Home page", () => {
     ).toBeVisible();
   });
 
+  test("prints in color on white, even from dark mode", async ({ page }) => {
+    await page.emulateMedia({ media: "print", colorScheme: "dark" });
+    await expect(page.locator("body")).toHaveCSS(
+      "background-color",
+      "rgb(255, 255, 255)",
+    );
+    await expect(page.locator(".placard-head")).toHaveCSS(
+      "background-color",
+      "rgb(245, 183, 0)",
+    );
+    await expect(page.locator(".site-map .lab .roof").first()).toHaveCSS(
+      "fill",
+      "rgb(143, 217, 204)",
+    );
+  });
+
   test("prints on two pages", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "only Chromium can print to PDF");
     await page.evaluate(() => document.fonts.ready);
