@@ -171,11 +171,11 @@ const TREES = [
 ] as const;
 
 const SOLAR = [
-  [46, 56],
-  [46, 82],
-  [192, 56],
-  [192, 82],
-  [192, 170],
+  [46, 52],
+  [46, 76],
+  [192, 52],
+  [192, 76],
+  [192, 158],
 ] as const;
 
 const GAME_PIECES = [
@@ -194,7 +194,7 @@ export function SiteMap() {
       className="site-map"
       viewBox="0 0 480 690"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: other buildings with no access, Tom Sawyer Labs with the practice field inside, and Bloomhouse, which is the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot. The dumpsters, one tall and one shorter and painted, are at the top end, near the off-limits buildings. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has a roll-up door at the top and another at the bottom. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
+      aria-label="Site map. On the left, from top to bottom: other buildings with no access, Tom Sawyer Labs with the practice field inside, and Bloomhouse, which is the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot. The dumpsters, one tall and one shorter and painted, are at the top end, near the off-limits buildings. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
     >
       <defs>
         <pattern
@@ -304,8 +304,8 @@ export function SiteMap() {
         </Label>
 
         {/* Off limits */}
-        <Building x={30} y={70} w={236} d={150} h={24} kind="closed">
-          <path className="ridge" d="M30 134h236" />
+        <Building x={30} y={70} w={236} d={136} h={24} kind="closed">
+          <path className="ridge" d="M30 127h236" />
           {SOLAR.map(([x, y]) => (
             <path
               key={`${x},${y}`}
@@ -313,11 +313,11 @@ export function SiteMap() {
               d={`M${x} ${y}h60v20h-60zM${x + 15} ${y}v20M${x + 30} ${y}v20M${x + 45} ${y}v20M${x} ${y + 10}h60`}
             />
           ))}
-          <rect x={30} y={46} width={236} height={150} fill="url(#map-hatch)" />
-          <Label x={148} y={119} w={154}>
+          <rect x={30} y={46} width={236} height={136} fill="url(#map-hatch)" />
+          <Label x={148} y={113} w={154}>
             Other buildings
           </Label>
-          <Label x={148} y={151} w={106} kind="warning">
+          <Label x={148} y={143} w={106} kind="warning">
             No access
           </Label>
         </Building>
@@ -390,16 +390,16 @@ export function SiteMap() {
 
         {/* The covered patio: one roof, along the lab and on past Bloomhouse */}
         <g className="patio">
-          <path className="shadow" d="M266 226l6 6V492H266z" />
-          <rect className="canopy" x="222" y="220" width="44" height="420" />
+          <path className="shadow" d="M266 212l6 6V492H266z" />
+          <rect className="canopy" x="222" y="206" width="44" height="434" />
           <path
             className="stripes"
             d={Array.from(
               { length: 15 },
-              (_, i) => `M222.5 ${234 + i * 28}h43v14h-43z`,
+              (_, i) => `M222.5 ${220 + i * 28}h43v14h-43z`,
             ).join("")}
           />
-          <rect className="rim" x="222" y="220" width="44" height="420" />
+          <rect className="rim" x="222" y="206" width="44" height="434" />
           <g transform="translate(244 385) rotate(-90)">
             <Label x={0} y={0} w={134}>
               Covered patio
@@ -411,7 +411,7 @@ export function SiteMap() {
         <g className="openings">
           <path
             className="roll-up"
-            d="M144 257h36v8h-36zM108 426h36v24h-36zM108 432h36M108 438h36M108 444h36"
+            d="M108 257h36v8h-36zM108 426h36v24h-36zM108 432h36M108 438h36M108 444h36"
           />
           <path className="door" d="M218 265h8v22h-8zM262 530h8v20h-8z" />
           <path className="exit" d="M44 257h20v8h-20z" />
@@ -420,10 +420,16 @@ export function SiteMap() {
             d="M283 276H231M237 270.5L231 276L237 281.5"
           />
         </g>
-        <Label x={71} y={239} w={130} kind="exit">
-          Emergency exit
-        </Label>
-        <Label x={179} y={239} w={74} kind="opening">
+        <g className="label exit">
+          <rect x={6} y={211} width={95} height={40} rx={12} />
+          <text x={53.5} y={228}>
+            Emergency
+          </text>
+          <text x={53.5} y={244}>
+            exit
+          </text>
+        </g>
+        <Label x={141} y={237} w={70} kind="opening">
           Roll-up
         </Label>
         <Label x={126} y={468} w={74} kind="opening">
