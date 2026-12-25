@@ -1,0 +1,1452 @@
+/* Pit Wall & Field Manual design system for practice-field.tomsawyerlabs.com */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Neutrals: warm manual paper & structural ink */
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-alt: #eae8e1;
+  --ink: #12161f;
+  --ink-muted: #475060;
+  --border: #d0cec6;
+  --border-strong: #12161f;
+  --grid-line: rgb(18 22 31 / 0.055);
+
+  /* Brand & semantic accents */
+  --link: #1148a3;
+  --focus: #1148a3;
+  --button-bg: #12161f;
+  --button-text: #ffffff;
+  --button-hover: #1148a3;
+
+  /* FRC alliance walls */
+  --red: #c81e2b;
+  --blue: #1356b8;
+  --warning-bg: #fef2f2;
+  --warning-border: #c81e2b;
+
+  /* Safety placard (ANSI amber / TSL warm gold) */
+  --safety-fill: #f5b700;
+  --safety-fill-ink: #12161f;
+  --safety-bg: #fffbeb;
+  --safety-card: #ffffff;
+  --safety-border: #b4690e;
+  --safety-accent: #8a4b00;
+
+  /* Before-you-leave checklist (TSL teal) */
+  --check-bg: #f0fdfa;
+  --check-card: #ffffff;
+  --check-border: #0f766e;
+  --check-ink: #0c625b;
+
+  /* Masthead ambient glow (adapted from @tomsawyerlabs/ui) */
+  --glow-amber: rgb(245 158 11 / 0.16);
+  --glow-teal: rgb(20 184 166 / 0.14);
+
+  /* Typography */
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-force-light]) {
+    --bg: #0d1016;
+    --surface: #151a24;
+    --surface-alt: #1c2331;
+    --ink: #f1f4f9;
+    --ink-muted: #a8b3c7;
+    --border: #2a3344;
+    --border-strong: #64748b;
+    --grid-line: rgb(241 244 249 / 0.045);
+
+    --link: #7cb3ff;
+    --focus: #93c5fd;
+    --button-bg: #f1f4f9;
+    --button-text: #0d1016;
+    --button-hover: #f5b700;
+
+    --red: #ff6b76;
+    --blue: #60a5fa;
+    --warning-bg: #261419;
+    --warning-border: #ff6b76;
+
+    --safety-fill: #f5b700;
+    --safety-fill-ink: #12161f;
+    --safety-bg: #1a160c;
+    --safety-card: #151a24;
+    --safety-border: #d99b00;
+    --safety-accent: #fbbf24;
+
+    --check-bg: #0f1d1f;
+    --check-card: #151a24;
+    --check-border: #2dd4bf;
+    --check-ink: #5eead4;
+
+    --glow-amber: rgb(245 158 11 / 0.12);
+    --glow-teal: rgb(20 184 166 / 0.1);
+  }
+}
+
+:root[data-force-light] {
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.25rem);
+}
+
+/* Skip link */
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+}
+
+/* Top alliance perimeter stripe */
+
+.alliance-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  height: 0.4375rem;
+  background: var(--bg);
+}
+
+.alliance-rail-red {
+  background: var(--red);
+}
+
+.alliance-rail-blue {
+  background: var(--blue);
+}
+
+/* Masthead */
+
+.masthead {
+  position: relative;
+  padding-block: 1.25rem 2rem;
+  border-bottom: 2px solid var(--border-strong);
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(
+      ellipse 52% 85% at 8% 0%,
+      var(--glow-amber),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 48% 85% at 92% 10%,
+      var(--glow-teal),
+      transparent 72%
+    ),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    28px 28px,
+    28px 28px;
+}
+
+.masthead-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-link {
+  display: block;
+  width: clamp(5.75rem, 22vw, 7.75rem);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.tsl-logo {
+  width: 100%;
+  line-height: 0;
+}
+
+.tsl-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.doc-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0.25rem;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.doc-location {
+  display: none;
+  color: var(--ink-muted);
+}
+
+.doc-rev-print {
+  display: none;
+}
+
+@media (min-width: 36rem) {
+  .doc-location {
+    display: inline;
+  }
+}
+
+.masthead-body {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.masthead-copy {
+  min-width: 0;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 8.5vw, 4.125rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.lede {
+  margin-top: 0.85rem;
+  max-width: 39rem;
+  font-size: clamp(0.975rem, 2.2vw, 1.075rem);
+  color: var(--ink-muted);
+}
+
+.masthead-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.8rem 1.25rem;
+  border: 2px solid var(--button-bg);
+  border-radius: 0.375rem;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.button:hover {
+  background: var(--button-hover);
+  border-color: var(--button-hover);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-force-light]) .button:hover {
+    color: #12161f;
+  }
+}
+
+.button-arrow {
+  flex-shrink: 0;
+}
+
+.version {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+/* Sticky section index */
+
+.contents {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.contents-list {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-block: 0.55rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.contents-list::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.425rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.nav-link::before {
+  content: attr(data-index) / "";
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.nav-link:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.nav-safety {
+  border-color: var(--safety-border);
+  background: var(--safety-bg);
+}
+
+.nav-safety::before {
+  color: var(--safety-accent);
+}
+
+.nav-checklist {
+  border-color: var(--check-border);
+  background: var(--check-bg);
+}
+
+.nav-checklist::before {
+  color: var(--check-ink);
+}
+
+/* Main flow & shared section typography */
+
+.main-flow {
+  padding-block: 1.5rem 2.5rem;
+}
+
+.section {
+  scroll-margin-top: 4.25rem;
+}
+
+.section + .section {
+  margin-top: 2rem;
+}
+
+.section-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 4.5vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: 1.075rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+h3 + p,
+.checklist-content p {
+  margin-top: 0.3rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+/* Section 01: Safety Placard */
+
+.placard {
+  border: 2px solid var(--safety-border);
+  border-radius: 0.625rem;
+  background: var(--safety-bg);
+  overflow: hidden;
+}
+
+.placard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.25rem;
+  padding: 0.85rem 1.125rem;
+  background: var(--safety-fill);
+  color: var(--safety-fill-ink);
+  border-bottom: 2px solid var(--safety-border);
+}
+
+.placard-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.placard-head .section-code {
+  padding: 0.125rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--safety-fill-ink);
+  color: var(--safety-fill);
+}
+
+.placard-head h2 {
+  color: var(--safety-fill-ink);
+}
+
+.placard-intro {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--safety-fill-ink);
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 0.875rem;
+}
+
+.safety-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.95rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--safety-card);
+}
+
+.safety-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.safety-card .number {
+  color: var(--safety-accent);
+}
+
+.safety-icon {
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.safety-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+/* Section 02: Before you leave checklist */
+
+.checklist-panel {
+  border: 2px solid var(--check-border);
+  border-radius: 0.625rem;
+  background: var(--check-bg);
+  overflow: hidden;
+}
+
+.checklist-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.125rem;
+  border-bottom: 1.5px solid var(--check-border);
+}
+
+.checklist-head .section-code {
+  padding: 0.125rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--check-border);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-force-light]) .checklist-head .section-code {
+    color: #0d1016;
+  }
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 0.875rem;
+}
+
+.checklist-item {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--check-card);
+}
+
+/* Boxes to tick on paper only: on a screen they would look tappable. */
+.check-marker {
+  display: none;
+}
+
+.check-box {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--check-border);
+  border-radius: 0.25rem;
+  background: var(--check-bg);
+}
+
+.checklist-content {
+  min-width: 0;
+}
+
+.checklist-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.checklist-title-row .number {
+  color: var(--check-ink);
+  flex-shrink: 0;
+}
+
+/* Split sections (03–06) */
+
+.section-split {
+  padding-top: 1.75rem;
+  border-top: 1.5px solid var(--border);
+}
+
+.section-head {
+  margin-bottom: 1.125rem;
+}
+
+.section-head .section-code {
+  margin-bottom: 0.25rem;
+}
+
+.section-head p {
+  margin-top: 0.45rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.print-url {
+  display: none;
+}
+
+/* Section 03: Who can be here cards */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.rule-card {
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
+  border-radius: 0.45rem;
+  background: var(--surface);
+}
+
+.rule-card .number {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+/* Section 04 & 05: Manual rule lists */
+
+.rules {
+  display: grid;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.rule-item {
+  display: grid;
+  grid-template-columns: 2.65rem 1fr;
+  gap: 0.5rem;
+  align-items: baseline;
+  min-width: 0;
+  padding: 0.95rem 1.125rem;
+}
+
+.rule-item + .rule-item {
+  border-top: 1px solid var(--border);
+}
+
+.rule-copy {
+  min-width: 0;
+}
+
+.rule-copy p {
+  max-width: 42rem;
+}
+
+.rule-item-warning {
+  background: var(--warning-bg);
+  border-left: 4px solid var(--warning-border);
+}
+
+.rule-item-warning .number {
+  color: var(--red);
+}
+
+/* Section 06: Scheduling telemetry & rules */
+
+.scheduling-body {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.schedule-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+}
+
+.stat-cell {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0.45rem;
+  background: var(--surface);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.stat-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.stat-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.rules-two-col {
+  grid-template-columns: 1fr;
+}
+
+/* Section 07: Your visit & Site Map */
+
+.section-visit {
+  padding-top: 1.75rem;
+  border-top: 2px solid var(--border-strong);
+}
+
+.visit-head {
+  margin-bottom: 1.25rem;
+}
+
+.visit-grid {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.visit-notes {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.note {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.note-liability {
+  border-color: var(--border-strong);
+  border-left: 4px solid var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.note-liability p {
+  color: var(--ink);
+}
+
+.map-panel {
+  padding: 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.map-panel figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding-block: 1.5rem 2.25rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer a {
+  white-space: nowrap;
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+/* Not found */
+
+.not-found {
+  padding-block: 3.5rem 4.5rem;
+}
+
+.not-found h1 {
+  margin-top: 1.5rem;
+}
+
+.not-found p {
+  margin-block: 0.75rem 1.5rem;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
+/* Responsive layouts */
+
+@media (max-width: 29.99rem) {
+  .button {
+    width: 100%;
+  }
+}
+
+@media (min-width: 22.5rem) {
+  .safety-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 30rem) {
+  .schedule-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stat-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.4rem;
+  }
+
+  .stat-value {
+    font-size: 2.35rem;
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .contents-list {
+    padding-inline-end: 2.5rem;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+
+@media (min-width: 46rem) {
+  .checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rules-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rules-two-col .rule-item {
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rules-two-col .rule-item:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+
+  .rules-two-col .rule-item:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .visit-grid {
+    grid-template-columns: 1fr 27rem;
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .masthead {
+    padding-block: 1.5rem 2.25rem;
+  }
+
+  .masthead-body {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .masthead-action {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .main-flow {
+    padding-block: 2.25rem 3.5rem;
+  }
+
+  .section + .section {
+    margin-top: 2.75rem;
+  }
+
+  .safety-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem;
+    padding: 1rem;
+  }
+
+  .section-split {
+    display: grid;
+    grid-template-columns: 14.5rem 1fr;
+    gap: 2.25rem;
+    padding-top: 2.5rem;
+    align-items: start;
+  }
+
+  .section-split .section-head {
+    position: sticky;
+    top: 4.5rem;
+    margin-bottom: 0;
+  }
+}
+
+/* ==========================================================================
+   Posted wall copy: crisp black & white, exactly two US Letter pages.
+   Page 1: Masthead + 01 Safety + 02 Before you leave + 03 Who can be here
+           + 04 Using the space.
+   Page 2: 05 Conduct + 06 Scheduling + Your visit & Site Map + Footer.
+   ========================================================================== */
+
+@page {
+  size: letter;
+  margin: 0.34in 0.38in;
+}
+
+@media print {
+  :root,
+  :root:not([data-force-light]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f2f2f2;
+    --ink: #000000;
+    --ink-muted: #222222;
+    --border: #777777;
+    --border-strong: #000000;
+    --link: #000000;
+    --red: #000000;
+    --blue: #555555;
+    --safety-fill: #000000;
+    --safety-fill-ink: #ffffff;
+    --safety-bg: #ffffff;
+    --safety-card: #ffffff;
+    --safety-border: #000000;
+    --safety-accent: #000000;
+    --check-bg: #ffffff;
+    --check-card: #ffffff;
+    --check-border: #000000;
+    --check-ink: #000000;
+    --warning-bg: #f2f2f2;
+    --warning-border: #000000;
+  }
+
+  html {
+    background: #ffffff;
+    font-size: 9.5pt;
+  }
+
+  body {
+    background: #ffffff;
+    line-height: 1.35;
+  }
+
+  .skip-link,
+  .alliance-rail,
+  .contents,
+  .button,
+  .masthead-action,
+  .schedule-stats {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .masthead {
+    padding: 0 0 0.65rem;
+    border-bottom: 2.5pt solid #000000;
+    background: #ffffff;
+  }
+
+  .masthead-bar {
+    padding-bottom: 0.45rem;
+    border-bottom: 0.75pt solid #000000;
+  }
+
+  .home-link {
+    width: 6.2rem;
+    color: #000000;
+  }
+
+  .doc-meta {
+    font-size: 7.5pt;
+  }
+
+  .doc-location {
+    display: none;
+  }
+
+  .doc-rev-print {
+    display: inline;
+    color: #000000;
+  }
+
+  .doc-badge {
+    border: 1pt solid #000000;
+    background: #ffffff;
+  }
+
+  .masthead-body {
+    display: block;
+    padding-top: 0.5rem;
+  }
+
+  h1 {
+    font-size: 27pt;
+    line-height: 1;
+  }
+
+  .lede {
+    margin-top: 0.3rem;
+    max-width: none;
+    font-size: 9.5pt;
+    color: #000000;
+  }
+
+  .main-flow {
+    padding-block: 0.55rem 0;
+  }
+
+  .section + .section {
+    margin-top: 0.55rem;
+  }
+
+  h2 {
+    font-size: 14pt;
+  }
+
+  h3 {
+    font-size: 9.4pt;
+    line-height: 1.2;
+  }
+
+  h3 + p,
+  .checklist-content p {
+    margin-top: 0.12rem;
+    font-size: 9pt;
+    line-height: 1.28;
+    color: #222222;
+  }
+
+  .number {
+    font-size: 9.2pt;
+    color: #000000;
+  }
+
+  /* Page 1: Safety placard */
+
+  .placard {
+    border: 2pt solid #000000;
+    border-radius: 3pt;
+    break-inside: avoid;
+  }
+
+  .placard-head {
+    padding: 0.45rem 0.7rem;
+    background: #000000;
+    color: #ffffff;
+    border-bottom: 1.5pt solid #000000;
+    print-color-adjust: exact;
+  }
+
+  .placard-head .section-code {
+    background: #ffffff;
+    color: #000000;
+    padding: 0.08rem 0.35rem;
+    font-size: 8pt;
+  }
+
+  .placard-head h2,
+  .placard-intro {
+    color: #ffffff;
+  }
+
+  .placard-intro {
+    font-size: 9pt;
+    font-weight: 500;
+  }
+
+  .safety-grid {
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 0.45rem;
+    padding: 0.55rem;
+  }
+
+  .safety-card {
+    gap: 0.3rem;
+    padding: 0.55rem 0.6rem;
+    border: 1.25pt solid #000000;
+    border-radius: 2pt;
+  }
+
+  .safety-icon {
+    width: 22pt;
+    height: 22pt;
+  }
+
+  .safety-card h3 {
+    font-size: 13pt;
+    line-height: 1.1;
+  }
+
+  /* Page 1: Before you leave checklist */
+
+  .checklist-panel {
+    border: 1.5pt solid #000000;
+    border-radius: 3pt;
+    break-inside: avoid;
+  }
+
+  .checklist-head {
+    padding: 0.4rem 0.7rem;
+    border-bottom: 1.25pt solid #000000;
+    background: #efefef;
+    print-color-adjust: exact;
+  }
+
+  .checklist-head .section-code {
+    background: #000000;
+    color: #ffffff;
+    padding: 0.08rem 0.35rem;
+    font-size: 8pt;
+    print-color-adjust: exact;
+  }
+
+  .checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 0.75rem;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .check-marker {
+    display: block;
+  }
+
+  .checklist-item {
+    display: grid;
+    grid-template-columns: 12pt 1fr;
+    gap: 0.45rem;
+    padding: 0.35rem 0;
+    border: 0;
+    border-bottom: 0.5pt solid #bbbbbb;
+    border-radius: 0;
+  }
+
+  .checklist-item:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .check-box {
+    width: 10.5pt;
+    height: 10.5pt;
+    border: 1.25pt solid #000000;
+    border-radius: 1.5pt;
+    background: #ffffff;
+  }
+
+  /* Page 1: Who can be here */
+
+  .section-cards {
+    display: block;
+    padding-top: 0.5rem;
+    border-top: 1.25pt solid #000000;
+    break-inside: avoid;
+  }
+
+  .section-cards .section-head {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .rule-card {
+    padding: 0.42rem 0.55rem;
+    border: 1pt solid #000000;
+    border-top: 2pt solid #000000;
+    border-radius: 2pt;
+  }
+
+  .rule-card .number {
+    margin-bottom: 0.12rem;
+  }
+
+  /* Page 1: 04 Using the space (7th item spans cleanly across both columns) */
+
+  #space .rule-item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Page 2 starts cleanly at 05 Conduct */
+
+  #conduct {
+    break-before: page;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .section-split:not(.section-cards) {
+    display: block;
+    padding-top: 0.45rem;
+    border-top: 1.25pt solid #000000;
+    break-inside: avoid;
+  }
+
+  .section-split:not(.section-cards) .section-head {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.65rem;
+    margin-bottom: 0.32rem;
+  }
+
+  .section-split:not(.section-cards) .section-head p {
+    margin-top: 0;
+    font-size: 9.3pt;
+  }
+
+  .print-url {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9.1pt;
+    font-weight: 600;
+    color: #000000;
+  }
+
+  .rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 0;
+    border-radius: 0;
+    gap: 0.28rem 0.8rem;
+  }
+
+  .rule-item {
+    grid-template-columns: 2.1rem 1fr;
+    gap: 0.25rem;
+    padding: 0.16rem 0;
+    border: 0 !important;
+  }
+
+  .rule-item-warning {
+    grid-column: 1 / -1;
+    padding: 0.35rem 0.5rem;
+    border: 1pt solid #000000 !important;
+    border-left: 3pt solid #000000 !important;
+    background: #f2f2f2;
+    print-color-adjust: exact;
+  }
+
+  .scheduling-body {
+    gap: 0;
+  }
+
+  main a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  /* Page 2: Your visit + Site Map */
+
+  .section-visit {
+    padding-top: 0.5rem;
+    border-top: 1.25pt solid #000000;
+    break-inside: avoid;
+  }
+
+  .visit-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .visit-grid {
+    grid-template-columns: 1fr 3in;
+    gap: 0.22in;
+  }
+
+  .visit-notes {
+    gap: 0.35rem;
+  }
+
+  .note {
+    padding: 0.3rem 0;
+    border: 0;
+    border-bottom: 0.5pt solid #bbbbbb;
+    border-radius: 0;
+  }
+
+  .note-liability {
+    padding: 0.4rem 0.55rem;
+    border: 1pt solid #000000;
+    border-left: 3pt solid #000000;
+    background: #f2f2f2;
+    print-color-adjust: exact;
+  }
+
+  .map-panel {
+    padding: 0.35rem;
+    border: 1pt solid #000000;
+    border-radius: 2pt;
+  }
+
+  .map-panel figcaption {
+    margin-top: 0.2rem;
+    font-size: 7.5pt;
+  }
+
+  .site-footer {
+    margin-top: 0.5rem;
+    padding-block: 0.35rem 0;
+    border-top: 1pt solid #000000;
+    font-size: 8pt;
+    color: #000000;
+  }
+
+  .site-footer a {
+    color: #000000;
+    text-decoration: none;
+  }
+}

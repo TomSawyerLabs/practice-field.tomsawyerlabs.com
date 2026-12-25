@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <!-- The social card (og:image). Edit it, then run `bun run icons`. -->
+  <style>
+    @font-face {
+      font-family: "Space Grotesk Variable";
+      font-weight: 300 700;
+      src: url("../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 400;
+      src: url("../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 600;
+      src: url("../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-weight: 600;
+      src: url("../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+    }
+  </style>
+  <defs>
+    <pattern id="og-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(241,244,249,0.05)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="og-amber" cx="12%" cy="10%" r="50%">
+      <stop offset="0%" stop-color="rgba(245,183,0,0.18)"/>
+      <stop offset="100%" stop-color="rgba(245,183,0,0)"/>
+    </radialGradient>
+    <radialGradient id="og-teal" cx="90%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="rgba(45,212,191,0.14)"/>
+      <stop offset="100%" stop-color="rgba(45,212,191,0)"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0d1016"/>
+  <rect width="1200" height="630" fill="url(#og-grid)"/>
+  <rect width="1200" height="630" fill="url(#og-amber)"/>
+  <rect width="1200" height="630" fill="url(#og-teal)"/>
+
+  <!-- Top alliance rail -->
+  <rect x="0" y="0" width="597" height="12" fill="#f25561"/>
+  <rect x="603" y="0" width="597" height="12" fill="#60a5fa"/>
+
+  <!-- Safety badge -->
+  <rect x="80" y="88" width="272" height="42" rx="6" fill="#f5b700"/>
+  <text x="216" y="116" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="20" letter-spacing="1.5" fill="#12161f">FRC PRACTICE FIELD</text>
+
+  <!-- Main title -->
+  <text x="80" y="242" font-family="Space Grotesk Variable" font-weight="700" font-size="104" letter-spacing="-3" fill="#f1f4f9">Practice Field</text>
+  <text x="80" y="342" font-family="Space Grotesk Variable" font-weight="700" font-size="104" letter-spacing="-3" fill="#f1f4f9">Rules</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="422" font-family="IBM Plex Sans" font-weight="400" font-size="30" fill="#a8b3c7">Rules and visitor information for FRC teams</text>
+  <text x="80" y="472" font-family="IBM Plex Sans" font-weight="600" font-size="28" fill="#f1f4f9">Tom Sawyer Labs · East Palo Alto, California</text>
+
+  <!-- Schematic FRC field diagram on the right -->
+  <g transform="translate(830 148)">
+    <rect x="0" y="0" width="290" height="330" rx="14" fill="#151a24" stroke="#2a3344" stroke-width="2.5"/>
+    <rect x="26" y="38" width="238" height="206" rx="8" fill="#0d1016" stroke="#64748b" stroke-width="2.5"/>
+    <rect x="30" y="42" width="28" height="198" rx="4" fill="#f25561"/>
+    <rect x="232" y="42" width="28" height="198" rx="4" fill="#60a5fa"/>
+    <line x1="145" y1="44" x2="145" y2="240" stroke="#64748b" stroke-width="2.5" stroke-dasharray="10 8"/>
+    <rect x="85" y="123" width="120" height="38" rx="6" fill="#0d1016"/>
+    <text x="145" y="149" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="18" fill="#f1f4f9">THE FIELD</text>
+    <text x="145" y="294" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="15" letter-spacing="1" fill="#5eead4">TOM SAWYER LABS</text>
+  </g>
+
+  <!-- Bottom URL strip -->
+  <line x1="80" y1="546" x2="1120" y2="546" stroke="#2a3344" stroke-width="2"/>
+  <text x="80" y="590" font-family="IBM Plex Mono" font-weight="600" font-size="22" fill="#a8b3c7">practice-field.tomsawyerlabs.com</text>
+</svg>

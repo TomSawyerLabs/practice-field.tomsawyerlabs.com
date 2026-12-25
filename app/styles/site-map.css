@@ -1,0 +1,501 @@
+/* The illustrated site map (app/components/SiteMap.tsx): day, night, and paper. */
+
+.site-map {
+  --line: rgb(18 22 31 / 0.55);
+  --shade: rgb(18 22 31 / 0.16);
+  --grass: #dbe4c6;
+  --tree-dark: #6f9560;
+  --tree-light: #93b57f;
+  --concrete: #efebe0;
+  --asphalt: #b9bec6;
+  --paint-line: #ffffff;
+  --road-line: #ffffff;
+  --closed-roof: #d2cec3;
+  --closed-wall: #aeaa9e;
+  --solar: #62718a;
+  --lab-roof: #8fd9cc;
+  --lab-wall: #0f766e;
+  --lab-ink: #12161f;
+  --cutaway: #12161f;
+  --skylight: #d9f5ef;
+  --carpet: #a9adb5;
+  --inside: #57606e;
+  --bloom-roof: #ecbda6;
+  --bloom-wall: #c58667;
+  --portable-roof: #f3e4b8;
+  --portable-wall: #cbb27a;
+  --awning: #fff8e4;
+  --awning-stripe: #f6d377;
+  --dumpster-top: #7d8794;
+  --dumpster-side: #5b6572;
+  --car-1: #f7f7f5;
+  --car-2: #5f86b8;
+  --car-3: #c9605a;
+  --car-4: #6b7280;
+  --glass: #38424f;
+  --gate: #12161f;
+  --door: #ffffff;
+  --exit: #166534;
+  --exit-ink: #ffffff;
+  --exit-line: #0d3f20;
+  --label: #ffffff;
+  --label-ink: #12161f;
+  --label-line: var(--line);
+  --warning: #fee2e2;
+  --warning-ink: #991b1b;
+  --warning-line: #b91c1c;
+
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-force-light]) .site-map {
+    --line: rgb(4 7 12 / 0.75);
+    --shade: rgb(0 0 0 / 0.38);
+    --grass: #17241d;
+    --tree-dark: #2a4d3a;
+    --tree-light: #3b6a4f;
+    --concrete: #252c38;
+    --asphalt: #323a48;
+    --paint-line: #6d788b;
+    --road-line: #b0bac9;
+    --closed-roof: #3d4556;
+    --closed-wall: #2a303d;
+    --solar: #1c2434;
+    --lab-roof: #146d62;
+    --lab-wall: #0c4a44;
+    --lab-ink: #ffffff;
+    --cutaway: #0a1a18;
+    --skylight: #ffe7a0;
+    --carpet: #59616f;
+    --inside: #2a303b;
+    --bloom-roof: #8a5742;
+    --bloom-wall: #583627;
+    --portable-roof: #7a6b3f;
+    --portable-wall: #4f4527;
+    --awning: #6b5a2c;
+    --awning-stripe: #57481f;
+    --dumpster-top: #66707f;
+    --dumpster-side: #434c5a;
+    --car-1: #a5adba;
+    --car-2: #3f6699;
+    --car-3: #96433f;
+    --car-4: #515a69;
+    --glass: #10151e;
+    --gate: #d5dbe6;
+    --door: #d5dbe6;
+    --exit: #15803d;
+    --exit-ink: #ffffff;
+    --exit-line: #4ade80;
+    --label: #0d1016;
+    --label-ink: #f1f4f9;
+    --label-line: rgb(255 255 255 / 0.18);
+    --warning: #3b1518;
+    --warning-ink: #fecaca;
+    --warning-line: #f87171;
+  }
+}
+
+.site-map .edge {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.site-map .shadow {
+  fill: var(--shade);
+}
+
+.site-map .grass {
+  fill: var(--grass);
+}
+
+.site-map .concrete {
+  fill: var(--concrete);
+}
+
+.site-map .asphalt {
+  fill: var(--asphalt);
+}
+
+.site-map .road-lines,
+.site-map .stall-lines {
+  fill: none;
+  stroke: var(--paint-line);
+  stroke-width: 2;
+}
+
+.site-map .road-lines {
+  stroke: var(--road-line);
+}
+
+/* Buildings */
+
+.site-map .roof,
+.site-map .wall {
+  stroke: var(--line);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.site-map .siding {
+  stroke: var(--shade);
+  stroke-width: 1.25;
+}
+
+.site-map .ridge {
+  stroke: var(--shade);
+  stroke-width: 2;
+}
+
+.site-map .closed .roof {
+  fill: var(--closed-roof);
+}
+
+.site-map .closed .wall {
+  fill: var(--closed-wall);
+}
+
+.site-map .hatch {
+  stroke: var(--shade);
+  stroke-width: 2;
+}
+
+.site-map .solar {
+  fill: var(--solar);
+  stroke: var(--closed-roof);
+  stroke-width: 1;
+}
+
+.site-map .lab .roof {
+  fill: var(--lab-roof);
+}
+
+.site-map .lab .wall {
+  fill: var(--lab-wall);
+}
+
+.site-map .skylight {
+  fill: var(--skylight);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.site-map .bloomhouse .roof {
+  fill: var(--bloom-roof);
+}
+
+.site-map .bloomhouse .wall {
+  fill: var(--bloom-wall);
+}
+
+.site-map .portable .roof {
+  fill: var(--portable-roof);
+}
+
+.site-map .portable .wall {
+  fill: var(--portable-wall);
+}
+
+.site-map .dumpster .roof {
+  fill: var(--dumpster-top);
+}
+
+.site-map .dumpster .wall {
+  fill: var(--dumpster-side);
+}
+
+.site-map .mural-1 {
+  fill: var(--red);
+}
+
+.site-map .mural-2 {
+  fill: #f5b700;
+}
+
+.site-map .mural-3 {
+  fill: #14b8a6;
+}
+
+.site-map .mural-4 {
+  fill: var(--blue);
+}
+
+.site-map .wall-frame {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+/* The field */
+
+.site-map .inside-wall {
+  fill: var(--inside);
+}
+
+.site-map .carpet {
+  fill: var(--carpet);
+}
+
+.site-map .center-line {
+  stroke: var(--paint-line);
+  stroke-width: 2;
+}
+
+.site-map .red {
+  fill: var(--red);
+}
+
+.site-map .blue {
+  fill: var(--blue);
+}
+
+.site-map .robot .frame {
+  fill: #e5e7eb;
+}
+
+.site-map .game-piece {
+  fill: #ffd23f;
+}
+
+.site-map .cutaway {
+  fill: none;
+  stroke: var(--cutaway);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+/* Outdoors */
+
+.site-map .tree-dark {
+  fill: var(--tree-dark);
+}
+
+.site-map .tree-light {
+  fill: var(--tree-light);
+}
+
+.site-map .canopy {
+  fill: var(--awning);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.site-map .stripes {
+  fill: var(--awning-stripe);
+}
+
+.site-map .patio .rim {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.site-map .car .outline {
+  stroke: var(--line);
+  stroke-width: 0.85;
+}
+
+.site-map .glass {
+  fill: var(--glass);
+}
+
+.site-map .paint-1 .body {
+  fill: var(--car-1);
+}
+
+.site-map .paint-2 .body {
+  fill: var(--car-2);
+}
+
+.site-map .paint-3 .body {
+  fill: var(--car-3);
+}
+
+.site-map .paint-4 .body {
+  fill: var(--car-4);
+}
+
+.site-map .gate .bars {
+  fill: none;
+  stroke: var(--gate);
+  stroke-width: 1.5;
+}
+
+.site-map .gate .posts {
+  fill: var(--gate);
+}
+
+.site-map .roll-up,
+.site-map .door {
+  fill: var(--door);
+  stroke: #12161f;
+  stroke-width: 1.5;
+}
+
+.site-map .openings .exit {
+  fill: var(--exit);
+  stroke: var(--exit-line);
+  stroke-width: 1.5;
+}
+
+.site-map .leader {
+  fill: none;
+  stroke: var(--gate);
+  stroke-width: 2.5;
+}
+
+/* Names */
+
+.site-map text {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.site-map .label rect {
+  fill: var(--label);
+  stroke: var(--label-line);
+  stroke-width: 1;
+}
+
+.site-map .label text {
+  fill: var(--label-ink);
+}
+
+.site-map .label .main {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.site-map .label .sub {
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.site-map .label.exit text,
+.site-map .label.opening text {
+  font-size: 16px;
+}
+
+.site-map .label.exit rect {
+  fill: var(--exit);
+  stroke: var(--exit-line);
+  stroke-width: 1.5;
+}
+
+.site-map .label.exit text {
+  fill: var(--exit-ink);
+}
+
+.site-map .warning rect {
+  fill: var(--warning);
+  stroke: var(--warning-line);
+}
+
+.site-map .warning text {
+  fill: var(--warning-ink);
+}
+
+.site-map .lab-name {
+  fill: var(--lab-ink);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* Paper: line art with a few grays, so it copies well. */
+
+@media print {
+  .site-map,
+  :root:not([data-force-light]) .site-map {
+    --line: #000000;
+    --shade: #cccccc;
+    --grass: #ffffff;
+    --tree-dark: #bbbbbb;
+    --tree-light: #dddddd;
+    --concrete: #ffffff;
+    --asphalt: #eeeeee;
+    --paint-line: #999999;
+    --road-line: #444444;
+    --closed-roof: #dddddd;
+    --closed-wall: #aaaaaa;
+    --solar: #bbbbbb;
+    --lab-roof: #ffffff;
+    --lab-wall: #444444;
+    --lab-ink: #000000;
+    --cutaway: #000000;
+    --skylight: #eeeeee;
+    --carpet: #ffffff;
+    --inside: #888888;
+    --bloom-roof: #f4f4f4;
+    --bloom-wall: #aaaaaa;
+    --portable-roof: #ffffff;
+    --portable-wall: #aaaaaa;
+    --awning: #ffffff;
+    --awning-stripe: #e2e2e2;
+    --dumpster-top: #bbbbbb;
+    --dumpster-side: #888888;
+    --car-1: #ffffff;
+    --car-2: #cccccc;
+    --car-3: #aaaaaa;
+    --car-4: #999999;
+    --glass: #666666;
+    --gate: #000000;
+    --door: #ffffff;
+    --exit: #333333;
+    --exit-ink: #ffffff;
+    --exit-line: #000000;
+    --label: #ffffff;
+    --label-ink: #000000;
+    --label-line: #000000;
+    --warning: #000000;
+    --warning-ink: #ffffff;
+    --warning-line: #000000;
+
+    max-width: none;
+    print-color-adjust: exact;
+  }
+
+  .site-map .red {
+    fill: #000000;
+  }
+
+  .site-map .blue {
+    fill: #777777;
+  }
+
+  .site-map .mural-1 {
+    fill: #222222;
+  }
+
+  .site-map .mural-2 {
+    fill: #d4d4d4;
+  }
+
+  .site-map .mural-3 {
+    fill: #666666;
+  }
+
+  .site-map .mural-4 {
+    fill: #a8a8a8;
+  }
+
+  .site-map .hatch {
+    stroke: #888888;
+  }
+
+  .site-map .tree-dark {
+    stroke: #666666;
+    stroke-width: 0.9;
+  }
+
+  .site-map .game-piece {
+    fill: #999999;
+  }
+}

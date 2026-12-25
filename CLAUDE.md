@@ -1,0 +1,16 @@
+# Practice field site
+
+The public site at https://practice-field.tomsawyerlabs.com: the posted rules and visitor information for the FRC practice field at Tom Sawyer Labs. Start with `README.md`. The working plan, `plans/practice-field-site.md`, is only on Cameron's machine: this repo is public, and `plans/` is ignored.
+
+## Never put these in the site, the repo, a commit message, or a preview
+
+- Entry codes, Wi-Fi details, where keys are kept, or the lock-up routine.
+- How the gate or any door opens or locks. The site map marks the gate, the entrance road, the front door, the roll-ups, the emergency exit, and the bathroom door, because Cameron asked for them (2026-12-25). Don't add more than that.
+- Internal host names, private repos, and the names of individuals.
+- The source document itself, or its pictures.
+
+`scripts/check-build.ts` fails the build on the obvious words, but it can't catch everything.
+
+## Rules content
+
+The rules live in `app/content/rules.tsx`. Don't change what a rule requires without Cameron's yes. When one does change, update `RULES_VERSION` and `RULES_DATE`.

@@ -1,0 +1,463 @@
+import type { ReactNode } from "react";
+import "~/styles/site-map.css";
+
+// An illustrated plan of the site, not to scale: the ground is seen from
+// straight above, and buildings rise toward the top of the page, so their
+// south walls show. The gate, the front door, the roll-ups, the emergency
+// exit, and the bathroom door are marked; how any of them open is left out on purpose.
+
+/** A building: its footprint (x, y, width, depth) and its height. */
+function Building({
+  x,
+  y,
+  w,
+  d,
+  h,
+  kind,
+  children,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  d: number;
+  h: number;
+  kind: string;
+  children?: ReactNode;
+}) {
+  const s = h / 2;
+  return (
+    <g className={`building ${kind}`}>
+      <path
+        className="shadow"
+        d={`M${x + w} ${y - h}l${s} ${s}V${y + d + s / 2}H${x + s}l${-s} ${-s / 2}z`}
+      />
+      <rect className="wall" x={x} y={y + d - h} width={w} height={h} />
+      <rect x={x} y={y + d - h} width={w} height={h} fill="url(#map-siding)" />
+      <rect className="roof" x={x} y={y - h} width={w} height={d} />
+      {children}
+    </g>
+  );
+}
+
+function Label({
+  x,
+  y,
+  w,
+  kind,
+  children,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  kind?: "warning" | "exit" | "opening";
+  children: string;
+}) {
+  return (
+    <g className={kind ? `label ${kind}` : "label"}>
+      <rect x={x - w / 2} y={y - 14} width={w} height={28} rx={14} />
+      <text x={x} y={y + (kind === "exit" || kind === "opening" ? 5.5 : 6.5)}>
+        {children}
+      </text>
+    </g>
+  );
+}
+
+function Tree({ x, y, r }: { x: number; y: number; r: number }) {
+  return (
+    <g className="tree">
+      <circle className="shadow" cx={x + r * 0.35} cy={y + r * 0.35} r={r} />
+      <circle className="tree-dark" cx={x} cy={y} r={r} />
+      <circle
+        className="tree-light"
+        cx={x - r * 0.2}
+        cy={y - r * 0.25}
+        r={r * 0.62}
+      />
+    </g>
+  );
+}
+
+/** A parked car, nose to the left. */
+function Car({ x, y, paint }: { x: number; y: number; paint: number }) {
+  return (
+    <g className={`car paint-${paint}`}>
+      <rect
+        className="shadow"
+        x={x + 2}
+        y={y + 2}
+        width={36}
+        height={17}
+        rx={5}
+      />
+      <rect
+        className="body outline"
+        x={x}
+        y={y}
+        width={36}
+        height={17}
+        rx={5}
+      />
+      <rect
+        className="glass"
+        x={x + 9}
+        y={y + 2.5}
+        width={18}
+        height={12}
+        rx={3}
+      />
+      <rect className="body" x={x + 13} y={y + 2.5} width={10} height={12} />
+    </g>
+  );
+}
+
+/** A robot with its bumpers on. */
+function Robot({
+  x,
+  y,
+  turn,
+  alliance,
+}: {
+  x: number;
+  y: number;
+  turn: number;
+  alliance: "red" | "blue";
+}) {
+  return (
+    <g className="robot" transform={`translate(${x} ${y}) rotate(${turn})`}>
+      <rect className={alliance} x={-8} y={-8} width={16} height={16} rx={3} />
+      <rect className="frame" x={-4.5} y={-4.5} width={9} height={9} />
+    </g>
+  );
+}
+
+const STALL = 26;
+const STALLS_TOP = 132;
+const STALL_LINES = Array.from(
+  { length: 14 },
+  (_, i) => STALLS_TOP + i * STALL,
+);
+
+// [row, stall, paint]
+const CARS = [
+  ["left", 3, 1],
+  ["left", 8, 2],
+  ["left", 9, 3],
+  ["left", 11, 1],
+  ["left", 12, 4],
+  ["right", 2, 3],
+  ["right", 5, 4],
+  ["right", 8, 1],
+  ["right", 9, 2],
+] as const;
+
+const TREES = [
+  [13, 60, 11],
+  [15, 88, 13],
+  [12, 118, 10],
+  [12, 196, 11],
+  [14, 356, 13],
+  [12, 386, 10],
+  [14, 474, 12],
+  [13, 566, 11],
+  [15, 592, 13],
+  [392, 516, 13],
+  [396, 545, 11],
+  [392, 577, 14],
+  [396, 606, 10],
+  [390, 634, 13],
+  [394, 662, 11],
+  [294, 664, 12],
+  [322, 669, 10],
+  [350, 663, 13],
+] as const;
+
+const SOLAR = [
+  [46, 56],
+  [46, 82],
+  [192, 56],
+  [192, 82],
+  [192, 170],
+] as const;
+
+const GAME_PIECES = [
+  [156, 296],
+  [163, 301],
+  [187, 295],
+  [160, 343],
+  [180, 340],
+  [187, 345],
+  [172, 299],
+] as const;
+
+export function SiteMap() {
+  return (
+    <svg
+      className="site-map"
+      viewBox="0 0 480 690"
+      role="img"
+      aria-label="Site map. On the left, from top to bottom: other buildings with no access, Tom Sawyer Labs with the practice field inside, and Bloomhouse, which is the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side. The dumpsters, one tall and one shorter and painted, are at the top end, near the off-limits buildings. The bathrooms, in the portable, are at the bottom end, next to Bloomhouse. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has a roll-up door at the top and another at the bottom. The lab's emergency exit is at its top left corner. The door to the bathrooms is on the left side of the portable, under the same patio roof."
+    >
+      <defs>
+        <pattern
+          id="map-siding"
+          width="7"
+          height="7"
+          patternUnits="userSpaceOnUse"
+        >
+          <path className="siding" d="M3.5 0V7" />
+        </pattern>
+        <pattern
+          id="map-hatch"
+          width="11"
+          height="11"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <path className="hatch" d="M5.5 0V11" />
+        </pattern>
+        <clipPath id="map-edge">
+          <rect width="480" height="690" rx="12" />
+        </clipPath>
+      </defs>
+
+      <g aria-hidden="true" clipPath="url(#map-edge)">
+        <rect className="grass" width="480" height="690" />
+        <rect
+          className="concrete"
+          x="18"
+          y="36"
+          width="264"
+          height="642"
+          rx="8"
+        />
+        <rect
+          className="concrete"
+          x="250"
+          y="486"
+          width="130"
+          height="164"
+          rx="8"
+        />
+
+        {/* Parking */}
+        <rect
+          className="asphalt"
+          x="282"
+          y="20"
+          width="184"
+          height="472"
+          rx="10"
+        />
+        <path
+          className="asphalt"
+          d="M392 491Q410 492 410 512V690H466V470H392z"
+        />
+        <g className="road-lines">
+          <path strokeDasharray="10 8" d="M438 502V620" />
+          <path d="M452 584V556M446.5 562.5L452 556L457.5 562.5" />
+        </g>
+        <g className="stall-lines">
+          {STALL_LINES.map((y) => (
+            <path key={y} d={`M286 ${y}h42M420 ${y}h42`} />
+          ))}
+        </g>
+        {CARS.map(([row, stall, paint]) => (
+          <Car
+            key={`${row}${stall}`}
+            x={row === "left" ? 289 : 423}
+            y={STALLS_TOP + stall * STALL + 4.5}
+            paint={paint}
+          />
+        ))}
+        <Label x={374} y={327} w={86}>
+          Parking
+        </Label>
+
+        {/* Dumpsters. The painted one is the short one (rule 2.2). */}
+        <rect
+          className="concrete"
+          x="336"
+          y="28"
+          width="122"
+          height="62"
+          rx="4"
+        />
+        <Building x={348} y={62} w={42} d={18} h={24} kind="dumpster" />
+        <Building x={402} y={62} w={46} d={18} h={14} kind="dumpster painted">
+          <g className="mural">
+            <path className="mural-1" d="M402 66h12v14h-12z" />
+            <path className="mural-2" d="M414 66h11v14h-11z" />
+            <path className="mural-3" d="M425 66h11v14h-11z" />
+            <path className="mural-4" d="M436 66h12v14h-12z" />
+          </g>
+          <rect className="wall-frame" x={402} y={66} width={46} height={14} />
+        </Building>
+        <Label x={397} y={107} w={110}>
+          Dumpsters
+        </Label>
+
+        {/* Off limits */}
+        <Building x={30} y={70} w={236} d={150} h={24} kind="closed">
+          <path className="ridge" d="M30 134h236" />
+          {SOLAR.map(([x, y]) => (
+            <path
+              key={`${x},${y}`}
+              className="solar"
+              d={`M${x} ${y}h60v20h-60zM${x + 15} ${y}v20M${x + 30} ${y}v20M${x + 45} ${y}v20M${x} ${y + 10}h60`}
+            />
+          ))}
+          <rect x={30} y={46} width={236} height={150} fill="url(#map-hatch)" />
+          <Label x={148} y={119} w={154}>
+            Other buildings
+          </Label>
+          <Label x={148} y={151} w={106} kind="warning">
+            No access
+          </Label>
+        </Building>
+
+        {/* Tom Sawyer Labs, with the roof cut away over the field */}
+        <Building x={30} y={290} w={192} d={160} h={28} kind="lab">
+          <path className="ridge" d="M30 368h192" />
+          <rect className="skylight" x="38" y="272" width="44" height="16" />
+          <rect className="skylight" x="38" y="298" width="44" height="16" />
+          <rect className="skylight" x="38" y="324" width="44" height="16" />
+          <g className="field" transform="translate(-18 -4)">
+            <rect
+              className="inside-wall"
+              x="108"
+              y="272"
+              width="124"
+              height="14"
+            />
+            <rect className="carpet" x="108" y="286" width="124" height="68" />
+            <path className="center-line" d="M170 286v68" />
+            <rect className="red" x="108" y="286" width="7" height="68" />
+            <rect className="blue" x="225" y="286" width="7" height="68" />
+            {GAME_PIECES.map(([x, y]) => (
+              <circle
+                key={`${x},${y}`}
+                className="game-piece"
+                cx={x}
+                cy={y}
+                r="2.6"
+              />
+            ))}
+            <Robot x={132} y={299} turn={18} alliance="red" />
+            <Robot x={136} y={342} turn={-24} alliance="red" />
+            <Robot x={206} y={299} turn={-12} alliance="blue" />
+            <Robot x={208} y={342} turn={32} alliance="blue" />
+            <rect className="cutaway" x="108" y="272" width="124" height="82" />
+          </g>
+          <Label x={152} y={368} w={94}>
+            The field
+          </Label>
+          <text className="lab-name" x="126" y="408">
+            Tom Sawyer Labs
+          </text>
+        </Building>
+
+        {/* Bloomhouse is the same size as the lab, and in line with it */}
+        <Building x={30} y={514} w={192} d={160} h={28} kind="bloomhouse">
+          <path className="ridge" d="M30 566h192" />
+          {[45, 84, 123, 162, 201].map((x) => (
+            <path
+              key={x}
+              className="skylight"
+              d={`M${x} 508h6v18h-6zM${x} 608h6v18h-6z`}
+            />
+          ))}
+          <Label x={126} y={566} w={116}>
+            Bloomhouse
+          </Label>
+        </Building>
+        <Building x={266} y={510} w={108} d={130} h={16} kind="portable">
+          <g className="label">
+            <rect x={269} y={554} width={102} height={48} rx={12} />
+            <text className="main" x={320} y={574}>
+              Bathrooms
+            </text>
+            <text className="sub" x={320} y={593}>
+              Portable
+            </text>
+          </g>
+        </Building>
+
+        {/* The covered patio: one roof, along the lab and on past Bloomhouse */}
+        <g className="patio">
+          <path className="shadow" d="M266 226l6 6V492H266z" />
+          <rect className="canopy" x="222" y="220" width="44" height="420" />
+          <path
+            className="stripes"
+            d={Array.from(
+              { length: 15 },
+              (_, i) => `M222.5 ${234 + i * 28}h43v14h-43z`,
+            ).join("")}
+          />
+          <rect className="rim" x="222" y="220" width="44" height="420" />
+          <g transform="translate(244 385) rotate(-90)">
+            <Label x={0} y={0} w={134}>
+              Covered patio
+            </Label>
+          </g>
+        </g>
+
+        {/* Ways in and out of the lab, and the door to the bathrooms */}
+        <g className="openings">
+          <path
+            className="roll-up"
+            d="M144 257h36v8h-36zM108 426h36v24h-36zM108 432h36M108 438h36M108 444h36"
+          />
+          <path className="door" d="M218 265h8v22h-8zM262 530h8v20h-8z" />
+          <path className="exit" d="M44 257h20v8h-20z" />
+          <path
+            className="leader"
+            d="M283 276H231M237 270.5L231 276L237 281.5"
+          />
+        </g>
+        <Label x={71} y={239} w={130} kind="exit">
+          Emergency exit
+        </Label>
+        <Label x={179} y={239} w={74} kind="opening">
+          Roll-up
+        </Label>
+        <Label x={126} y={468} w={74} kind="opening">
+          Roll-up
+        </Label>
+        <Label x={331} y={276} w={96} kind="opening">
+          Front door
+        </Label>
+        <Label x={233} y={542} w={50} kind="opening">
+          Door
+        </Label>
+
+        {TREES.map(([x, y, r]) => (
+          <Tree key={`${x},${y}`} x={x} y={y} r={r} />
+        ))}
+
+        {/* The gate: one part for cars, and a narrow one for people */}
+        <g className="gate" transform="translate(0 30)">
+          <path className="shadow" d="M408 653H468L472 658H412z" />
+          <path
+            className="bars"
+            d="M412 637H444V652H412zM417.3 637V652M422.7 637V652M428 637V652M433.3 637V652M438.7 637V652M451 637H463V652H451zM457 637V652"
+          />
+          <path
+            className="posts"
+            d="M407 633h5v21h-5zM445 633h5v21h-5zM464 633h5v21h-5z"
+          />
+        </g>
+        <Label x={438} y={642} w={60}>
+          Gate
+        </Label>
+      </g>
+      <rect
+        className="edge"
+        x="0.75"
+        y="0.75"
+        width="478.5"
+        height="688.5"
+        rx="12"
+      />
+    </svg>
+  );
+}

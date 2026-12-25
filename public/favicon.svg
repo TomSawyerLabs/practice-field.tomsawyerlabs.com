@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- FRC practice field perimeter from above: red and blue alliance walls,
+       center line, and safety amber accent. After editing, run `bun run icons`. -->
+  <style>
+    #bg { fill: #12161f; }
+    #field { fill: #f4f3ef; }
+    #red { fill: #c81e2b; }
+    #blue { fill: #1356b8; }
+    #center { stroke: #12161f; }
+    #bar { fill: #f5b700; }
+    @media (prefers-color-scheme: dark) {
+      #bg { fill: #1b2230; }
+      #field { fill: #0d1016; }
+      #red { fill: #f25561; }
+      #blue { fill: #60a5fa; }
+      #center { stroke: #f1f4f9; }
+    }
+  </style>
+  <rect id="bg" width="512" height="512" rx="112"/>
+  <rect id="bar" x="76" y="92" width="360" height="24" rx="12"/>
+  <rect id="field" x="76" y="140" width="360" height="260" rx="18"/>
+  <rect id="red" x="76" y="140" width="66" height="260" rx="12"/>
+  <rect id="blue" x="370" y="140" width="66" height="260" rx="12"/>
+  <line id="center" x1="256" y1="156" x2="256" y2="384" stroke-width="18" stroke-dasharray="28 20" stroke-linecap="round"/>
+</svg>
