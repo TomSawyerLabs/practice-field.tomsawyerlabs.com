@@ -3,8 +3,8 @@ import "~/styles/site-map.css";
 
 // An illustrated plan of the site, not to scale: the ground is seen from
 // straight above, and buildings rise toward the top of the page, so their
-// south walls show. The gate, the front door, the roll-ups, the emergency
-// exit, and the portable's door are marked; how any of them open is left out on purpose.
+// south walls show. The gate, the doors, the roll-ups, and the emergency
+// exit are marked; how any of them open is left out on purpose.
 
 /** A building: its footprint (x, y, width, depth) and its height. */
 function Building({
@@ -194,7 +194,7 @@ export function SiteMap() {
       className="site-map"
       viewBox="0 0 480 690"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: Building C, with no access; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
+      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door in its bottom wall, and two roll-up doors facing the parking; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
     >
       <defs>
         <pattern
@@ -413,13 +413,16 @@ export function SiteMap() {
           </g>
         </g>
 
-        {/* Ways in and out of the lab, and the portable's door */}
+        {/* Doors and roll-ups. Only the front door and the exit have names. */}
         <g className="openings">
           <path
             className="roll-up"
-            d="M108 257h36v8h-36zM108 426h36v24h-36zM108 432h36M108 438h36M108 444h36"
+            d="M108 184h36v22h-36zM108 189.5h36M108 195h36M108 200.5h36M108 257h36v8h-36zM108 426h36v24h-36zM108 432h36M108 438h36M108 444h36M218 548h8v36h-8zM262 62h8v36h-8zM262 128h8v36h-8z"
           />
-          <path className="door" d="M218 265h8v22h-8zM262 530h8v20h-8z" />
+          <path
+            className="door"
+            d="M218 265h8v22h-8zM262 530h8v20h-8zM238 186h13v20h-13z"
+          />
           <path className="exit" d="M44 257h20v8h-20z" />
           <path
             className="leader"
@@ -435,17 +438,8 @@ export function SiteMap() {
             exit
           </text>
         </g>
-        <Label x={141} y={237} w={70} kind="small">
-          Roll-up
-        </Label>
-        <Label x={126} y={468} w={74} kind="small">
-          Roll-up
-        </Label>
         <Label x={331} y={276} w={96} kind="small">
           Front door
-        </Label>
-        <Label x={233} y={542} w={50} kind="small">
-          Door
         </Label>
 
         {TREES.map(([x, y, r]) => (
