@@ -230,7 +230,13 @@ export const VISIT: Rule[] = [
   },
   {
     title: "Heating and cooling",
-    body: "The heat works. The air conditioning currently doesn’t.",
+    body: (
+      <>
+        The heat works, but insulation is insufficient. Bring layers.
+        <br />
+        The air conditioning currently does not function.
+      </>
+    ),
   },
   {
     title: "Liability",
