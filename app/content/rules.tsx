@@ -47,7 +47,7 @@ export const SECTIONS: RuleSection[] = [
     rules: [
       {
         title: "Safety glasses on",
-        body: "Students wear them at all times in the building.",
+        body: "Students wear them at all times.",
         icon: "glasses",
       },
       {
