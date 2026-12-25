@@ -143,7 +143,11 @@ export const SECTIONS: RuleSection[] = [
     layout: "list",
     intro: (
       <>
-        Follow the <a href={CONDUCT_URL}>FIRST Code of Conduct</a>.
+        Follow the
+        <br />
+        <a className="nowrap" href={CONDUCT_URL}>
+          FIRST Code of Conduct
+        </a>
       </>
     ),
     rules: [
