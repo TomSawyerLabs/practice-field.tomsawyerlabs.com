@@ -134,6 +134,11 @@
   stroke: var(--road-line);
 }
 
+.site-map .aisle {
+  stroke: var(--paint-line);
+  stroke-width: 2;
+}
+
 .site-map .accessible {
   fill: #ffffff;
 }

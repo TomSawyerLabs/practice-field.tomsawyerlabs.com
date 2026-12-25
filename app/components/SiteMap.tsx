@@ -142,7 +142,6 @@ const CARS = [
   ["left", 3, 1],
   ["left", 8, 2],
   ["left", 9, 3],
-  ["left", 11, 1],
   ["right", 2, 3],
   ["right", 5, 4],
   ["right", 8, 1],
@@ -194,7 +193,7 @@ export function SiteMap() {
       className="site-map"
       viewBox="0 0 480 690"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door in its bottom wall, and two roll-up doors facing the parking; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
+      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door in its bottom wall, and two roll-up doors facing the parking; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot and a striped no-parking aisle just above it. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
     >
       <defs>
         <pattern
@@ -213,6 +212,15 @@ export function SiteMap() {
           patternTransform="rotate(45)"
         >
           <path className="hatch" d="M5.5 0V11" />
+        </pattern>
+        <pattern
+          id="map-aisle"
+          width="7"
+          height="7"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <path className="aisle" d="M3.5 0V7" />
         </pattern>
         <clipPath id="map-edge">
           <rect width="480" height="690" rx="12" />
@@ -260,7 +268,8 @@ export function SiteMap() {
             <path key={y} d={`M286 ${y}h42M420 ${y}h42`} />
           ))}
         </g>
-        {/* The accessible spot: the last one on the left, nearest the patio */}
+        {/* The accessible spot, and the striped aisle beside it to keep clear */}
+        <rect x={286} y={418} width={42} height={26} fill="url(#map-aisle)" />
         <g className="accessible">
           <rect x={287} y={445.5} width={40} height={23} />
           <g transform="translate(296.2 446.2) scale(0.9)">
