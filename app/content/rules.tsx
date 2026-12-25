@@ -99,15 +99,11 @@ export const SECTIONS: RuleSection[] = [
     rules: [
       {
         title: "One team adult for every 5 students",
-        body: "They must be in the building. Stepping out for a couple of minutes is fine, to pick up food at the gate or use the bathroom.",
+        body: "They must be in the building, so don’t hang out in your car. You can sleep on our couches if you need to. Stepping out for a couple of minutes is fine, to pick up food at the gate or use the bathroom.",
       },
       {
         title: "Students in grades 8–12 only",
         body: "This applies to adults’ own kids too.",
-      },
-      {
-        title: "Don’t hang out in your car",
-        body: "Come inside. You can sleep on our couches if you need to.",
       },
     ],
   },
