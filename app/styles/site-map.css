@@ -134,6 +134,14 @@
   stroke: var(--road-line);
 }
 
+.site-map .accessible {
+  fill: #ffffff;
+}
+
+.site-map .accessible rect {
+  fill: #1d4ed8;
+}
+
 /* Buildings */
 
 .site-map .roof,
@@ -463,6 +471,10 @@
 
   .site-map .red {
     fill: #000000;
+  }
+
+  .site-map .accessible rect {
+    fill: #333333;
   }
 
   .site-map .blue {

@@ -143,7 +143,6 @@ const CARS = [
   ["left", 8, 2],
   ["left", 9, 3],
   ["left", 11, 1],
-  ["left", 12, 4],
   ["right", 2, 3],
   ["right", 5, 4],
   ["right", 8, 1],
@@ -195,7 +194,7 @@ export function SiteMap() {
       className="site-map"
       viewBox="0 0 480 690"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: other buildings with no access, Tom Sawyer Labs with the practice field inside, and Bloomhouse, which is the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side. The dumpsters, one tall and one shorter and painted, are at the top end, near the off-limits buildings. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has a roll-up door at the top and another at the bottom. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
+      aria-label="Site map. On the left, from top to bottom: other buildings with no access, Tom Sawyer Labs with the practice field inside, and Bloomhouse, which is the same size as the lab. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot. The dumpsters, one tall and one shorter and painted, are at the top end, near the off-limits buildings. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has a roll-up door at the top and another at the bottom. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof."
     >
       <defs>
         <pattern
@@ -260,6 +259,14 @@ export function SiteMap() {
           {STALL_LINES.map((y) => (
             <path key={y} d={`M286 ${y}h42M420 ${y}h42`} />
           ))}
+        </g>
+        {/* The accessible spot: the last one on the left, nearest the patio */}
+        <g className="accessible">
+          <rect x={287} y={445.5} width={40} height={23} />
+          <g transform="translate(296.2 446.2) scale(0.9)">
+            <circle cx={12} cy={4} r={2} />
+            <path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.01 0-.01-.01-.02-.01H13c-.35-.2-.75-.3-1.19-.26C10.76 7.11 10 8.04 10 9.09V15c0 1.1.9 2 2 2h5v5h2v-5.5c0-1.1-.9-2-2-2h-3v-3.45c1.29 1.07 3.25 1.94 5 1.95zm-6.17 5c-.41 1.16-1.52 2-2.83 2-1.66 0-3-1.34-3-3 0-1.31.84-2.41 2-2.83V12.1c-2.28.46-4 2.48-4 4.9 0 2.76 2.24 5 5 5 2.42 0 4.44-1.72 4.9-4h-2.07z" />
+          </g>
         </g>
         {CARS.map(([row, stall, paint]) => (
           <Car
