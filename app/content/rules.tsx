@@ -212,7 +212,13 @@ export const VISIT: Rule[] = [
   },
   {
     title: "Parking",
-    body: "Park inside the gate, in the lot marked on the map. Please don’t park in the neighbor’s lot.",
+    body: (
+      <>
+        Park inside the gate, in the lot marked on the map.
+        <br />
+        Please don’t park in the neighbor’s lot.
+      </>
+    ),
   },
   {
     title: "Getting in",
