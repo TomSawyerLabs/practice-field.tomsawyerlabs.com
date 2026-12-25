@@ -168,8 +168,11 @@ export const SECTIONS: RuleSection[] = [
     layout: "scheduling",
     intro: (
       <>
-        Reserve field time in the{" "}
-        <a href={SCHEDULER_URL}>Practice Field Scheduler</a>.
+        Reserve field time in the
+        <br />
+        <a className="nowrap" href={SCHEDULER_URL}>
+          Practice Field Scheduler
+        </a>
       </>
     ),
     rules: [
