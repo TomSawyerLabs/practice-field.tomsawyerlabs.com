@@ -25,6 +25,9 @@
   --portable-roof: #f3e4b8;
   --portable-wall: #cbb27a;
   --bathrooms: #bfdde6;
+  --step-1: #a9a59b;
+  --step-2: #c9c5ba;
+  --step-3: #e6e2d7;
   --awning: #fff8e4;
   --awning-stripe: #f6d377;
   --dumpster-top: #7d8794;
@@ -78,6 +81,9 @@
     --portable-roof: #7a6b3f;
     --portable-wall: #4f4527;
     --bathrooms: #2f5a6b;
+    --step-1: #4a5261;
+    --step-2: #677082;
+    --step-3: #8a94a6;
     --awning: #6b5a2c;
     --awning-stripe: #57481f;
     --dumpster-top: #66707f;
@@ -209,6 +215,23 @@
 
 .site-map .portable .roof {
   fill: var(--portable-roof);
+}
+
+.site-map .steps {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.site-map .step-1 {
+  fill: var(--step-1);
+}
+
+.site-map .step-2 {
+  fill: var(--step-2);
+}
+
+.site-map .step-3 {
+  fill: var(--step-3);
 }
 
 .site-map .bathrooms {
@@ -449,6 +472,9 @@
     --portable-roof: #ffffff;
     --portable-wall: #aaaaaa;
     --bathrooms: #dddddd;
+    --step-1: #aaaaaa;
+    --step-2: #cccccc;
+    --step-3: #eeeeee;
     --awning: #ffffff;
     --awning-stripe: #e2e2e2;
     --dumpster-top: #bbbbbb;
