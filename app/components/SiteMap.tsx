@@ -81,10 +81,10 @@ function Tree({ x, y, r }: { x: number; y: number; r: number }) {
 function Car({ x, y, paint }: { x: number; y: number; paint: number }) {
   return (
     <g className={`car paint-${paint}`} transform={`translate(${x} ${y})`}>
-      <rect className="shadow" x={2} y={2} width={30} height={13} rx={4} />
-      <rect className="body outline" width={30} height={13} rx={4} />
-      <rect className="glass" x={8} y={2} width={15} height={9} rx={2.5} />
-      <rect className="body" x={11.5} y={2} width={8} height={9} />
+      <rect className="shadow" x={2} y={2} width={35} height={17} rx={5} />
+      <rect className="body outline" width={35} height={17} rx={5} />
+      <rect className="glass" x={9} y={2.5} width={18} height={12} rx={3} />
+      <rect className="body" x={13} y={2.5} width={10} height={12} />
     </g>
   );
 }
@@ -111,17 +111,19 @@ function Robot({
 
 // The parking, laid out like the real lot: one row along the buildings, and two
 // rows back to back in the middle, the one facing east shorter.
-const STALL = 19;
+// Six stalls fit between Building C and the striped aisle, as they do there.
+const STALL = 33;
+const STALL_LENGTH = 40;
 const ROWS = {
-  building: { x: 286, top: 183, stalls: 15 },
-  west: { x: 356, top: 128, stalls: 15 },
-  east: { x: 397, top: 128, stalls: 6 },
+  building: { x: 286, top: 181, stalls: 7 },
+  west: { x: 352, top: 148, stalls: 7 },
+  east: { x: 397, top: 148, stalls: 2 },
 } as const;
 const STALL_LINES = Object.values(ROWS)
   .map(({ x, top, stalls }) =>
     Array.from(
       { length: stalls + 1 },
-      (_, i) => `M${x} ${top + i * STALL}h36`,
+      (_, i) => `M${x} ${top + i * STALL}h${STALL_LENGTH}`,
     ).join(""),
   )
   .join("");
@@ -129,15 +131,12 @@ const STALL_LINES = Object.values(ROWS)
 const CARS: [row: keyof typeof ROWS, stall: number, paint: number][] = [
   ["building", 0, 3],
   ["building", 1, 1],
-  ["building", 2, 2],
+  ["building", 4, 2],
   ["building", 6, 1],
-  ["building", 7, 4],
-  ["building", 8, 2],
-  ["building", 10, 1],
-  ["west", 9, 1],
-  ["west", 11, 4],
-  ["west", 12, 3],
-  ["east", 1, 1],
+  ["west", 1, 2],
+  ["west", 5, 4],
+  ["west", 6, 3],
+  ["east", 0, 1],
 ];
 
 /** The patio roof. It gets wider at the portable. */
@@ -170,6 +169,17 @@ const TREES = [
   [294, 664, 12],
   [322, 669, 10],
   [350, 663, 13],
+  // Along the south side: one big tree, then a hedge as far as the gate
+  [176, 693, 21],
+  [208, 697, 13],
+  [231, 700, 12],
+  [254, 696, 13],
+  [277, 700, 12],
+  [300, 696, 13],
+  [323, 700, 12],
+  [346, 696, 13],
+  [369, 700, 12],
+  [391, 696, 12],
 ] as const;
 
 const SOLAR = [
@@ -194,9 +204,9 @@ export function SiteMap() {
   return (
     <svg
       className="site-map"
-      viewBox="0 0 480 690"
+      viewBox="0 0 480 720"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door marked C in its bottom wall, and two roll-up doors facing the parking; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on, wider, between Bloomhouse and the portable. The parking is on the right side, with one row along the buildings and two rows back to back in the middle, and an accessible spot at the bottom left and a striped no-parking aisle just above it. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall and plants between it and the parking. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof, where stadium-style steps run the whole length of the wall, bathrooms included, up to a wider platform at the top."
+      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door marked C in its bottom wall, and two roll-up doors facing the parking; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on, wider, between Bloomhouse and the portable. The parking is on the right side, with one row along the buildings and two rows back to back in the middle, and an accessible spot at the bottom left and a striped no-parking aisle just above it. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall and plants between it and the parking. Trees run along the bottom edge, from the right half of Building A to the gate. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof, where stadium-style steps run the whole length of the wall, bathrooms included, up to a wider platform at the top."
     >
       <defs>
         <pattern
@@ -226,12 +236,12 @@ export function SiteMap() {
           <path className="aisle" d="M3.5 0V7" />
         </pattern>
         <clipPath id="map-edge">
-          <rect width="480" height="690" rx="12" />
+          <rect width="480" height="720" rx="12" />
         </clipPath>
       </defs>
 
       <g aria-hidden="true" clipPath="url(#map-edge)">
-        <rect className="grass" width="480" height="690" />
+        <rect className="grass" width="480" height="720" />
         <rect
           className="concrete"
           x="18"
@@ -260,7 +270,7 @@ export function SiteMap() {
         />
         <path
           className="asphalt"
-          d="M392 473Q410 474 410 494V690H466V460H392z"
+          d="M392 473Q410 474 410 494V720H466V460H392z"
         />
         <g className="road-lines">
           <path d="M412 617H435" />
@@ -268,13 +278,13 @@ export function SiteMap() {
         </g>
         <g className="stall-lines">
           <path d={STALL_LINES} />
-          <path d="M392 128V413H397V290C397 262 412 246 433 242M397 128V242" />
+          <path d="M392 148V379H397V268C397 238 412 218 437 214M397 148V214" />
         </g>
         {/* The accessible spot, and the striped aisle beside it to keep clear */}
-        <rect x={286} y={430} width={36} height={19} fill="url(#map-aisle)" />
+        <rect x={286} y={412} width={40} height={26} fill="url(#map-aisle)" />
         <g className="accessible">
-          <rect x={286} y={450} width={36} height={17} />
-          <g transform="translate(295.4 450) scale(0.7)">
+          <rect x={286} y={439} width={40} height={29} />
+          <g transform="translate(294.6 442.1) scale(0.95)">
             <circle cx={12} cy={4} r={2} />
             <path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.01 0-.01-.01-.02-.01H13c-.35-.2-.75-.3-1.19-.26C10.76 7.11 10 8.04 10 9.09V15c0 1.1.9 2 2 2h5v5h2v-5.5c0-1.1-.9-2-2-2h-3v-3.45c1.29 1.07 3.25 1.94 5 1.95zm-6.17 5c-.41 1.16-1.52 2-2.83 2-1.66 0-3-1.34-3-3 0-1.31.84-2.41 2-2.83V12.1c-2.28.46-4 2.48-4 4.9 0 2.76 2.24 5 5 5 2.42 0 4.44-1.72 4.9-4h-2.07z" />
           </g>
@@ -282,8 +292,8 @@ export function SiteMap() {
         {CARS.map(([row, stall, paint]) => (
           <Car
             key={`${row}${stall}`}
-            x={ROWS[row].x + 3}
-            y={ROWS[row].top + stall * STALL + 3}
+            x={ROWS[row].x + 2.5}
+            y={ROWS[row].top + stall * STALL + 8}
             paint={paint}
           />
         ))}
@@ -483,7 +493,7 @@ export function SiteMap() {
         x="0.75"
         y="0.75"
         width="478.5"
-        height="688.5"
+        height="718.5"
         rx="12"
       />
     </svg>
