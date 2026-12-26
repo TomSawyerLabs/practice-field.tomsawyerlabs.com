@@ -364,10 +364,10 @@ export function SiteMap() {
             <Robot x={208} y={342} turn={32} alliance="blue" />
             <rect className="cutaway" x="108" y="272" width="124" height="82" />
           </g>
-          <Label x={76} y={368} w={90} kind="small">
+          <Label x={80} y={368} w={92} kind="small">
             Building B
           </Label>
-          <Label x={168} y={368} w={88}>
+          <Label x={174} y={368} w={86}>
             The field
           </Label>
           <text className="lab-name" x="126" y="408">
@@ -398,7 +398,7 @@ export function SiteMap() {
           <Label x={320} y={542} w={90}>
             Portable
           </Label>
-          <Label x={320} y={605} w={102}>
+          <Label x={320} y={605} w={96} kind="small">
             Bathrooms
           </Label>
         </Building>

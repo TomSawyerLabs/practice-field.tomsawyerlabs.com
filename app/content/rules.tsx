@@ -138,8 +138,7 @@ export const SECTIONS: RuleSection[] = [
     layout: "list",
     intro: (
       <>
-        Follow the
-        <br />
+        Follow the <br />
         <a className="nowrap" href={CONDUCT_URL}>
           FIRST Code of Conduct
         </a>
@@ -167,8 +166,7 @@ export const SECTIONS: RuleSection[] = [
     layout: "scheduling",
     intro: (
       <>
-        Reserve field time in the
-        <br />
+        Reserve field time in the <br />
         <a className="nowrap" href={SCHEDULER_URL}>
           Practice Field Scheduler
         </a>

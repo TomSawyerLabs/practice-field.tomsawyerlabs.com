@@ -1313,6 +1313,11 @@ h3 + p,
     font-size: 9.3pt;
   }
 
+  /* On screen, the link gets its own line. */
+  .section-head br {
+    display: none;
+  }
+
   .print-url {
     display: inline-block;
     font-family: var(--font-mono);
