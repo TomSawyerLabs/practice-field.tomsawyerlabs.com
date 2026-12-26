@@ -9,7 +9,7 @@ export const RULES_DATE = "2026-12-25";
 export const SCHEDULER_URL =
   "https://practice-field-scheduler.tomsawyerlabs.com";
 export const SCHEDULER_HOST = SCHEDULER_URL.replace("https://", "");
-export const PFMS_URL = "https://pfms.tomsawyerlabs.com";
+const PFMS_URL = "https://pfms.tomsawyerlabs.com";
 // The Google Maps listing for Tom Sawyer Labs.
 export const MAPS_URL = "https://www.google.com/maps?cid=12540567134339961250";
 export const ADDRESS = "2555 Pulgas Ave, Building B, East Palo Alto, CA 94303";

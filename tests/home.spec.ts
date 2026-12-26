@@ -22,6 +22,13 @@ test.describe("Home page", () => {
     );
   });
 
+  test("links to the pFMS software", async ({ page }) => {
+    await expect(page.getByRole("link", { name: "pFMS" })).toHaveAttribute(
+      "href",
+      "https://github.com/TomSawyerLabs/practice-field-management-system",
+    );
+  });
+
   test("goes to the rules and back", async ({ page }) => {
     const heading = page.getByRole("heading", { level: 1 });
     await page.getByRole("link", { name: "Rules" }).click();

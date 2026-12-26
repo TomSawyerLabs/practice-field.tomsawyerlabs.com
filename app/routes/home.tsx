@@ -1,9 +1,13 @@
 import { Link } from "react-router";
 import { AllianceRail, MastheadBar } from "~/components/PageTop";
 import { PhotoPlaceholder, TextPlaceholder } from "~/components/Placeholder";
-import { ADDRESS, MAPS_URL, PFMS_URL, SCHEDULER_URL } from "~/content/rules";
+import { ADDRESS, MAPS_URL, SCHEDULER_URL } from "~/content/rules";
 import { SITE, pageMeta } from "~/site";
 import type { Route } from "./+types/home";
+
+// The software. The rules page links to the one running at the field.
+const PFMS_SOURCE_URL =
+  "https://github.com/TomSawyerLabs/practice-field-management-system";
 
 export const meta: Route.MetaFunction = () =>
   pageMeta({ title: SITE.name, description: SITE.description, path: "/" });
@@ -79,9 +83,8 @@ export default function Home() {
               <div className="note">
                 <h3>Field control</h3>
                 <p>
-                  The field runs <a href={PFMS_URL}>pFMS</a>, our open-source
-                  practice field management system. Its page only opens on the
-                  field’s network.
+                  The field runs <a href={PFMS_SOURCE_URL}>pFMS</a>, our
+                  open-source practice field management system.
                 </p>
               </div>
             </div>
