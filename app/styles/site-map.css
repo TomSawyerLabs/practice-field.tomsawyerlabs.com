@@ -1,4 +1,5 @@
-/* The illustrated site map (app/components/SiteMap.tsx): day and night. Paper gets day. */
+/* The illustrated site map (app/components/SiteMap.tsx): day and night. Paper gets day, in
+   lighter tints that take less ink. */
 
 .site-map {
   --line: rgb(18 22 31 / 0.55);
@@ -19,7 +20,6 @@
   --cutaway: #12161f;
   --skylight: #d9f5ef;
   --carpet: #a9adb5;
-  --inside: #57606e;
   --bloom-roof: #ecbda6;
   --bloom-wall: #c58667;
   --portable-roof: #f3e4b8;
@@ -75,7 +75,6 @@
     --cutaway: #0a1a18;
     --skylight: #ffe7a0;
     --carpet: #59616f;
-    --inside: #2a303b;
     --bloom-roof: #8a5742;
     --bloom-wall: #583627;
     --portable-roof: #7a6b3f;
@@ -277,10 +276,6 @@
 
 /* The field */
 
-.site-map .inside-wall {
-  fill: var(--inside);
-}
-
 .site-map .carpet {
   fill: var(--carpet);
 }
@@ -436,6 +431,13 @@
   fill: var(--warning-ink);
 }
 
+.site-map .door-letter {
+  fill: #12161f;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .site-map .lab-name {
   fill: var(--lab-ink);
   font-family: var(--font-display);
@@ -445,6 +447,23 @@
 
 @media print {
   .site-map {
+    --grass: #eff4e4;
+    --concrete: #fbfaf6;
+    --asphalt: #eceef1;
+    --paint-line: #8b94a3;
+    --road-line: #5f6877;
+    --closed-roof: #f1efea;
+    --closed-wall: #d9d6ce;
+    --solar: #b4bfd0;
+    --lab-roof: #d8f3ee;
+    --lab-wall: #8fcfc5;
+    --carpet: #eef0f3;
+    --bloom-roof: #f9e9e1;
+    --bloom-wall: #e6c6b7;
+    --portable-roof: #fbf5e2;
+    --portable-wall: #e6d9b6;
+    --awning-stripe: #fbe9bb;
+
     max-width: none;
   }
 }
