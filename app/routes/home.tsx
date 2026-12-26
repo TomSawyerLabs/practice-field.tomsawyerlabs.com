@@ -122,11 +122,7 @@ export default function Home() {
             </div>
             <div className="note">
               <h3>Cost</h3>
-              <p>
-                <TextPlaceholder>
-                  free, or what teams pay or contribute
-                </TextPlaceholder>
-              </p>
+              <p>There is no cost to use the field.</p>
             </div>
           </div>
         </section>
