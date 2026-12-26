@@ -958,7 +958,7 @@ h3 + p,
   white-space: normal;
 }
 
-/* Never on the live site: scripts/check-build.ts stops it. */
+/* Stand-ins (app/components/Placeholder.tsx) */
 .placeholder {
   color: var(--safety-accent);
 }

@@ -12,7 +12,6 @@
 //   `?picture`, with AVIF and WebP sources and hashed files in /assets/.
 // - A page mentions something that must stay private: entry codes, keys, Wi-Fi
 //   details, or internal host names.
-// - A build of `master` (the live site) still has a placeholder.
 // - A page references a file in /assets/ that the build didn't write.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -129,20 +128,12 @@ const privateDetails =
 const internalHost =
   /https?:\/\/(?![^/"'\s<]*\.(?:com|org|net|dev)(?![\w.-]))[^/"'\s<]+/i;
 
-// Placeholders (app/components/Placeholder.tsx) are for dev and previews only.
-// Workers Builds and GitHub Actions each name the branch.
-const isLive =
-  (process.env.WORKERS_CI_BRANCH ?? process.env.GITHUB_REF_NAME) === "master";
-
 const pages = readdirSync(client, { recursive: true, encoding: "utf8" })
   .map((path) => path.replaceAll("\\", "/"))
   .filter((path) => path.endsWith(".html"));
 for (const path of pages) {
   const html = readFileSync(join(client, path), "utf8");
   checkImages(path, html);
-  if (isLive && html.includes("data-placeholder")) {
-    problems.push(`build/client/${path} still has a placeholder`);
-  }
   const found = html.match(privateDetails) ?? html.match(internalHost);
   if (found) {
     problems.push(

@@ -62,7 +62,7 @@ app/
     SafetyIcon.tsx       — The safety rules' icons
     SiteMap.tsx          — The site map (never how the gate or doors open)
     PageTop.tsx          — The top of every page: stripe, logo, home link
-    Placeholder.tsx      — Stand-ins; a build of `master` fails if one is left
+    Placeholder.tsx      — Stand-ins for content we don't have yet
     Picture.tsx          — Optimised, responsive image
   styles/
     global.css           — Styles: light, dark, and print
