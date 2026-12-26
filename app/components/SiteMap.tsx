@@ -206,7 +206,7 @@ export function SiteMap() {
       className="site-map"
       viewBox="0 0 480 720"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door marked C in its bottom wall, and two roll-up doors facing the parking; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on, wider, between Bloomhouse and the portable. The parking is on the right side, with one row along the buildings and two rows back to back in the middle, and an accessible spot at the bottom left and a striped no-parking aisle just above it. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall and plants between it and the parking. Trees run along the bottom edge, from the right half of Building A to the gate. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof, where stadium-style steps run the whole length of the wall, bathrooms included, up to a wider platform at the top."
+      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door marked C in its bottom wall, and two roll-up doors facing the parking; a shipping container against the left end of that bottom wall; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on, wider, between Bloomhouse and the portable. The parking is on the right side, with one row along the buildings and two rows back to back in the middle, and an accessible spot at the bottom left and a striped no-parking aisle just above it. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall and plants between it and the parking. Trees run along the bottom edge, from the right half of Building A to the gate. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof, where stadium-style steps run the whole length of the wall, bathrooms included, up to a wider platform at the top."
     >
       <defs>
         <pattern
@@ -343,6 +343,9 @@ export function SiteMap() {
           </Label>
         </Building>
 
+        {/* A shipping container, against Building C since the satellite photo */}
+        <Building x={30} y={206} w={76} d={12} h={14} kind="container" />
+
         {/* Tom Sawyer Labs, with the roof cut away over the field */}
         <Building x={30} y={290} w={192} d={160} h={28} kind="lab">
           <path className="ridge" d="M30 368h192" />
@@ -448,12 +451,9 @@ export function SiteMap() {
           />
         </g>
         <g className="label exit">
-          <rect x={6} y={211} width={95} height={40} rx={12} />
-          <text x={53.5} y={228}>
-            Emergency
-          </text>
-          <text x={53.5} y={244}>
-            exit
+          <rect x={5} y={226} width={126} height={25} rx={12} />
+          <text x={68} y={244}>
+            Emergency exit
           </text>
         </g>
         <Label x={331} y={276} w={96} kind="small">
