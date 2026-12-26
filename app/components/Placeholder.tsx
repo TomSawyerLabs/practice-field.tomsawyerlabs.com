@@ -10,12 +10,3 @@ export function TextPlaceholder({ children }: { children: ReactNode }) {
     </span>
   );
 }
-
-export function PhotoPlaceholder({ children }: { children: ReactNode }) {
-  return (
-    <div className="placeholder placeholder-photo">
-      <strong>Photo placeholder</strong>
-      <span>{children}</span>
-    </div>
-  );
-}

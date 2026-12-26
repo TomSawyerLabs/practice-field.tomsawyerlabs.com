@@ -11,3 +11,9 @@ declare module "*&picture" {
   const picture: import("vite-imagetools").Picture;
   export default picture;
 }
+
+// One file, for a video's `poster`: `./shot.jpg?w=1280&format=webp`.
+declare module "*&format=webp" {
+  const url: string;
+  export default url;
+}

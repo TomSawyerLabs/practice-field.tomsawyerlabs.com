@@ -64,6 +64,8 @@ app/
     PageTop.tsx          — The top of every page: stripe, logo, home link
     Placeholder.tsx      — Stand-ins for content we don't have yet
     Picture.tsx          — Optimised, responsive image
+  images/                — Photos, converted at build time
+  video/                 — The clip on the home page (H.264, no sound)
   styles/
     global.css           — Styles: light, dark, and print
 assets/
@@ -82,6 +84,8 @@ tests/
   rules.spec.ts          — Rules page tests, including print
   picture.spec.ts        — <Picture> tests
   hosting.spec.ts        — Statuses and headers from `bun run preview`
+worker/
+  index.ts               — Byte ranges for the video
 wrangler.jsonc           — The Cloudflare Worker that serves the site
 ```
 
@@ -89,8 +93,9 @@ wrangler.jsonc           — The Cloudflare Worker that serves the site
 
 Sites are served by
 [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/):
-an assets-only Worker (`wrangler.jsonc`, with no Worker script) serves
-`build/client`. **Workers Builds** builds every push from git: `master` deploys
+`wrangler.jsonc` serves `build/client`. A small script (`worker/index.ts`) runs
+only for `.mp4` files, to answer the byte-range requests Safari needs to play
+video. **Workers Builds** builds every push from git: `master` deploys
 to production, and every other branch gets its own
 [Preview](https://developers.cloudflare.com/workers/previews/) at
 `<branch>-<worker>.<subdomain>.workers.dev` (marked `noindex`). The GitHub

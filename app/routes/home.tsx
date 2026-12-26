@@ -1,8 +1,13 @@
 import { Link } from "react-router";
 import { AllianceRail, MastheadBar } from "~/components/PageTop";
-import { PhotoPlaceholder, TextPlaceholder } from "~/components/Placeholder";
+import { Picture } from "~/components/Picture";
+import { TextPlaceholder } from "~/components/Placeholder";
 import { ADDRESS, MAPS_URL, SCHEDULER_URL } from "~/content/rules";
+import field from "~/images/field.jpg?picture";
+import gamePieces from "~/images/game-pieces.jpg?picture";
+import robotsPoster from "~/images/robots.jpg?w=1280&format=webp";
 import { SITE, pageMeta } from "~/site";
+import robotsVideo from "~/video/robots.mp4";
 import type { Route } from "./+types/home";
 
 // The software. The rules page links to the one running at the field.
@@ -33,7 +38,12 @@ export default function Home() {
                 California.
               </p>
             </div>
-            <PhotoPlaceholder>The whole field, wide</PhotoPlaceholder>
+            <Picture
+              src={field}
+              alt="The practice field from one corner: gray carpet inside low wooden walls, with plywood goals, black ramps, and a block of yellow balls in the middle."
+              sizes="(min-width: 46rem) 36rem, 100vw"
+              priority
+            />
           </div>
         </div>
       </header>
@@ -71,6 +81,32 @@ export default function Home() {
             <h2 id="field-title">The field</h2>
           </div>
           <div className="about">
+            <div className="field-media">
+              <figure>
+                <Picture
+                  src={gamePieces}
+                  alt="Yellow balls scattered on the gray carpet beside a plywood goal. FRC team banners hang on the metal wall behind."
+                  sizes="(min-width: 46rem) 26rem, 100vw"
+                />
+                <figcaption>Set up for the 2026 game.</figcaption>
+              </figure>
+              <figure>
+                <video
+                  src={robotsVideo}
+                  poster={robotsPoster}
+                  width={1280}
+                  height={852}
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                  aria-label="Two robots practicing at a plywood goal with purple pipes. One lowers its arm after placing a white tube. No sound."
+                />
+                <figcaption>
+                  Teams 114 and 8033 practicing for the 2025 game.
+                </figcaption>
+              </figure>
+            </div>
             <div className="visit-notes">
               <div className="note">
                 <h3>Size</h3>
@@ -88,9 +124,6 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <PhotoPlaceholder>
-              A robot on the carpet, or the game elements
-            </PhotoPlaceholder>
           </div>
         </section>
 

@@ -58,6 +58,41 @@ test("redirects to URLs without .html or a trailing slash", async ({
   );
 });
 
+test("answers byte-range requests for the video", async ({ request }) => {
+  // Safari doesn't play a video without them.
+  const html = await (await request.get("/")).text();
+  const video = html.match(/\/assets\/[^"]+\.mp4/)?.[0];
+  expect(video).toBeDefined();
+  const whole = await request.get(video!);
+  expect(whole.status()).toBe(200);
+  expect(whole.headers()["accept-ranges"]).toBe("bytes");
+  expect(whole.headers()["x-content-type-options"]).toBe("nosniff");
+  const file = await whole.body();
+  const size = file.length;
+
+  for (const [range, start, end] of [
+    ["bytes=0-1", 0, 1],
+    [`bytes=${size - 10}-`, size - 10, size - 1],
+    ["bytes=-10", size - 10, size - 1],
+    [`bytes=5-${size + 5}`, 5, size - 1],
+  ] as const) {
+    const part = await request.get(video!, { headers: { Range: range } });
+    expect(part.status(), range).toBe(206);
+    expect(part.headers()["content-range"], range).toBe(
+      `bytes ${start}-${end}/${size}`,
+    );
+    expect(
+      (await part.body()).equals(file.subarray(start, end + 1)),
+      range,
+    ).toBe(true);
+  }
+
+  const past = await request.get(video!, {
+    headers: { Range: `bytes=${size}-` },
+  });
+  expect(past.status()).toBe(416);
+});
+
 test("doesn't serve _headers itself", async ({ request }) => {
   expect((await request.get("/_headers")).status()).toBe(404);
 });

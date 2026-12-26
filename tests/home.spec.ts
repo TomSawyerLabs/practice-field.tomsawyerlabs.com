@@ -29,6 +29,22 @@ test.describe("Home page", () => {
     );
   });
 
+  test("shows the field photos and a clip", async ({ page }) => {
+    for (const name of [/practice field from one corner/, /Yellow balls/]) {
+      const photo = page.getByRole("img", { name });
+      await photo.scrollIntoViewIfNeeded();
+      await expect(photo).toHaveJSProperty("complete", true);
+      expect(
+        await photo.evaluate((img: HTMLImageElement) => img.naturalWidth),
+      ).toBeGreaterThan(0);
+    }
+    const clip = page.getByLabel(/Two robots practicing/);
+    for (const name of ["src", "poster"]) {
+      const url = await clip.getAttribute(name);
+      expect((await page.request.get(url!)).ok()).toBe(true);
+    }
+  });
+
   test("goes to the rules and back", async ({ page }) => {
     const heading = page.getByRole("heading", { level: 1 });
     await page.getByRole("link", { name: "Rules" }).click();
