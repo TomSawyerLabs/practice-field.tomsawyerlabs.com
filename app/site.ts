@@ -6,7 +6,7 @@ export const SITE = {
   /** The production origin, without a trailing slash. */
   url: "https://practice-field.tomsawyerlabs.com",
   description:
-    "Rules and visitor information for the FRC practice field at Tom Sawyer Labs in East Palo Alto, California.",
+    "A shared practice field for FRC teams at Tom Sawyer Labs in East Palo Alto, California: rules, reservations, and how to get here.",
 } as const;
 
 /**

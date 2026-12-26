@@ -289,6 +289,7 @@ h3 {
   border-radius: 0.25rem;
   background: var(--surface-alt);
   color: var(--ink);
+  text-decoration: none;
 }
 
 .doc-location {
@@ -466,7 +467,8 @@ h1 {
   scroll-margin-top: 4.25rem;
 }
 
-.section + .section {
+.section + .section,
+nav + .section {
   margin-top: 2rem;
 }
 
@@ -894,6 +896,85 @@ h3 + p,
   font-size: 0.8rem;
 }
 
+/* Home page */
+
+.hero,
+.about {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.hero {
+  padding-top: 1.25rem;
+}
+
+.go-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.go-card {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem 1.125rem;
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--go-accent);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color 140ms ease;
+}
+
+.go-card:hover {
+  border-color: var(--go-accent);
+}
+
+.go-title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.go-rules {
+  --go-accent: var(--safety-fill);
+}
+
+.go-reserve {
+  --go-accent: var(--blue);
+}
+
+.go-visit {
+  --go-accent: var(--check-border);
+}
+
+.site-footer .footer-address {
+  white-space: normal;
+}
+
+/* Never on the live site: scripts/check-build.ts stops it. */
+.placeholder {
+  color: var(--safety-accent);
+}
+
+.placeholder-photo {
+  display: grid;
+  place-content: center;
+  gap: 0.25rem;
+  aspect-ratio: 3 / 2;
+  padding: 1rem;
+  border: 2px dashed var(--safety-border);
+  border-radius: 0.5rem;
+  background: var(--safety-bg);
+  text-align: center;
+}
+
 /* Not found */
 
 .not-found {
@@ -949,6 +1030,20 @@ h3 + p,
 }
 
 @media (min-width: 46rem) {
+  .hero,
+  .about {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .hero {
+    align-items: center;
+  }
+
+  .go-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .checklist-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1027,7 +1122,7 @@ h3 + p,
 }
 
 /* ==========================================================================
-   Posted wall copy: crisp black & white, exactly two US Letter pages.
+   Posted wall copy of the rules, in color: exactly two US Letter pages.
    Page 1: Masthead + 01 Safety + 02 Before you leave + 03 Who can be here
            + 04 Using the space.
    Page 2: 05 Conduct + 06 Scheduling + Your visit & Site Map + Footer.

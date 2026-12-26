@@ -1,7 +1,7 @@
 # Practice Field Site
 
-The rules and visitor information for the FRC practice field at Tom Sawyer Labs,
-for https://practice-field.tomsawyerlabs.com. Built from
+A home page, and the rules and visitor information, for the FRC practice field at
+Tom Sawyer Labs: https://practice-field.tomsawyerlabs.com. Built from
 [ssg-base](https://github.com/cinderblock/ssg-base).
 
 The rules are in `app/content/rules.tsx`. Everything in this repo is public:
@@ -53,13 +53,16 @@ app/
   images.d.ts            — Types for `?picture` image imports
   routes.ts              — Route definitions
   routes/
-    home.tsx             — The rules page
+    home.tsx             — The home page
+    rules.tsx            — The rules page (/rules), also the printed sheet
     404.tsx              — Not found page (built as 404.html)
   content/
     rules.tsx            — The rules and visitor information
   components/
     SafetyIcon.tsx       — The safety rules' icons
     SiteMap.tsx          — The site map (never how the gate or doors open)
+    PageTop.tsx          — The top of every page: stripe, logo, home link
+    Placeholder.tsx      — Stand-ins; a build of `master` fails if one is left
     Picture.tsx          — Optimised, responsive image
   styles/
     global.css           — Styles: light, dark, and print
@@ -75,7 +78,8 @@ scripts/
   check-build.ts         — Checks the build output (runs in `bun run build`)
   icons.ts               — Renders the PNGs from the SVGs
 tests/
-  home.spec.ts           — E2E tests
+  home.spec.ts           — Home and not-found page tests
+  rules.spec.ts          — Rules page tests, including print
   picture.spec.ts        — <Picture> tests
   hosting.spec.ts        — Statuses and headers from `bun run preview`
 wrangler.jsonc           — The Cloudflare Worker that serves the site

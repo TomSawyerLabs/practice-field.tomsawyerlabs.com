@@ -50,11 +50,11 @@
   <text x="216" y="116" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="20" letter-spacing="1.5" fill="#12161f">FRC PRACTICE FIELD</text>
 
   <!-- Main title -->
-  <text x="80" y="242" font-family="Space Grotesk Variable" font-weight="700" font-size="104" letter-spacing="-3" fill="#f1f4f9">Practice Field</text>
-  <text x="80" y="342" font-family="Space Grotesk Variable" font-weight="700" font-size="104" letter-spacing="-3" fill="#f1f4f9">Rules</text>
+  <text x="80" y="242" font-family="Space Grotesk Variable" font-weight="700" font-size="104" letter-spacing="-3" fill="#f1f4f9">Practice</text>
+  <text x="80" y="342" font-family="Space Grotesk Variable" font-weight="700" font-size="104" letter-spacing="-3" fill="#f1f4f9">Field</text>
 
   <!-- Subtitle -->
-  <text x="80" y="422" font-family="IBM Plex Sans" font-weight="400" font-size="30" fill="#a8b3c7">Rules and visitor information for FRC teams</text>
+  <text x="80" y="422" font-family="IBM Plex Sans" font-weight="400" font-size="30" fill="#a8b3c7">Rules, reservations, and how to get here</text>
   <text x="80" y="472" font-family="IBM Plex Sans" font-weight="600" font-size="28" fill="#f1f4f9">Tom Sawyer Labs · East Palo Alto, California</text>
 
   <!-- Schematic FRC field diagram on the right -->
