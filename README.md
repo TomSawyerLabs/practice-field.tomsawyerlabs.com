@@ -104,38 +104,8 @@ types, tests, and build) and deploys nothing.
 - `previews: {}`: Previews use the same settings as production.
   `wrangler preview` needs the block, even empty.
 
-The custom domain isn't in `wrangler.jsonc`: it's managed outside this repo.
-
-### Setting it up
-
-1. Create the Worker, `practice-field-tomsawyerlabs-com`, and route the
-   hostname to it. This repo deploys what it serves.
-2. Give the **Cloudflare Workers and Pages** GitHub app access to the repo.
-   Without it, nothing ever builds, and nothing says why.
-3. Connect Workers Builds. Open
-   `https://dash.cloudflare.com/<account-id>/workers/services/view/<worker>/production/settings`,
-   then **Build**, then **Connect**:
-
-   | Setting                                        | Value                                                  |
-   | ---------------------------------------------- | ------------------------------------------------------ |
-   | Git account                                    | `TomSawyerLabs`                                        |
-   | Repository                                     | the site's repo                                        |
-   | Production branch                              | `master`                                               |
-   | Disable builds                                 | off                                                    |
-   | Build command                                  | `bun run build`                                        |
-   | Deploy command                                 | `bunx wrangler deploy`                                 |
-   | Previews Base tab: Builds for Preview branches | on                                                     |
-   | Previews Base tab: Preview command             | `bunx wrangler preview`                                |
-   | Advanced: Path (root directory)                | `/`                                                    |
-   | Advanced: API token (dropdown)                 | the account's existing Workers Builds token, or create |
-   | Advanced: Variables                            | none                                                   |
-   | Advanced: Build caching                        | on                                                     |
-
-   Set the Previews Base settings before pushing any other branch: a branch's
-   Preview copies them when it first builds and keeps them.
-
-4. Push a commit to `master`. Connecting doesn't start a build; the next push
-   does.
+The Worker itself, its custom domain, and its Workers Builds connection are
+managed outside this repo.
 
 Deleting a branch on GitHub deletes its Preview.
 
@@ -172,25 +142,6 @@ It listens on port 4173 (set in `wrangler.jsonc`) on every interface. The
 checks the 404 status, the headers, and the redirects. If the port fails with
 "Address already in use" on Windows, Hyper-V may have reserved it (check with
 `netsh int ipv4 show excludedportrange protocol=tcp`).
-
-### Alternative: deploy from GitHub Actions
-
-To deploy from the workflow instead of Workers Builds, add a step after
-**Build** in `.github/workflows/ci.yml`:
-
-```yaml
-- name: Deploy to Cloudflare Workers
-  if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-  uses: cloudflare/wrangler-action@v4
-  with:
-    apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-    accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-    command: deploy
-```
-
-Then add a `CLOUDFLARE_API_TOKEN` repository secret (an account-owned token
-with the **Workers Scripts: Edit** permission) and a `CLOUDFLARE_ACCOUNT_ID`
-repository variable. `bun run deploy` does the same by hand.
 
 ## Adding Routes
 

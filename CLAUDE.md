@@ -17,4 +17,4 @@ The rules live in `app/content/rules.tsx`. Don't change what a rule requires wit
 
 ## Pushing
 
-Finished, tested changes may be pushed to `master` without asking (Cameron, 2026-12-25). CI is free here. Once Cloudflare Workers Builds is connected, a push to `master` updates the live site.
+Finished, tested changes may be pushed to `master` without asking (Cameron, 2026-12-25). CI is free here. A push to `master` updates the live site.
