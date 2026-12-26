@@ -68,13 +68,13 @@ test.describe("Home page", () => {
       "background-color",
       "rgb(255, 255, 255)",
     );
-    await expect(page.locator(".placard-head")).toHaveCSS(
-      "background-color",
-      "rgb(245, 183, 0)",
+    await expect(page.locator(".placard")).toHaveCSS(
+      "border-top-color",
+      "rgb(180, 105, 14)",
     );
     await expect(page.locator(".site-map .lab .roof").first()).toHaveCSS(
       "fill",
-      "rgb(143, 217, 204)",
+      "rgb(216, 243, 238)",
     );
   });
 

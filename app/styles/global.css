@@ -1161,8 +1161,10 @@ h3 + p,
     break-inside: avoid;
   }
 
+  /* A tint, not the solid amber: it saves ink. */
   .placard-head {
     padding: 0.45rem 0.7rem;
+    background: var(--safety-bg);
     border-bottom: 1.5pt solid var(--safety-border);
   }
 
@@ -1386,6 +1388,7 @@ h3 + p,
   }
 
   .note-liability {
+    background: none;
     padding: 0.4rem 0.55rem;
     border: 1pt solid #000000;
     border-left: 3pt solid #000000;
