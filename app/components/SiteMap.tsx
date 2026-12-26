@@ -148,6 +148,9 @@ const CARS = [
   ["right", 9, 2],
 ] as const;
 
+/** The patio roof. It gets wider at the portable. */
+const PATIO = "M222 206H266V492H302V640H222z";
+
 const TREES = [
   [13, 60, 11],
   [15, 88, 13],
@@ -193,7 +196,7 @@ export function SiteMap() {
       className="site-map"
       viewBox="0 0 480 690"
       role="img"
-      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door in its bottom wall, and two roll-up doors facing the parking; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot and a striped no-parking aisle just above it. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof, where stadium-style steps run the whole length of the wall, bathrooms included, up to a wider platform at the top."
+      aria-label="Site map. On the left, from top to bottom: Building C, with no access, a roll-up door and a door in its bottom wall, and two roll-up doors facing the parking; Building B, which is Tom Sawyer Labs, with the practice field inside; and Building A, which is Bloomhouse and the same size as the lab, with a roll-up door on its right side. A covered patio runs down the right side of the lab and on, wider, between Bloomhouse and the portable. Parking runs along the right side, with an accessible spot at the bottom left of the lot and a striped no-parking aisle just above it. The dumpsters, one tall and one shorter and painted, are at the top end, near Building C. The portable is at the bottom end, next to Bloomhouse, with the bathrooms along its bottom wall. The entrance road comes in through the gate at the bottom right corner and leads up to the parking. The lab's front door is on its right side, near the top, under the covered patio. The lab also has two roll-up doors, one in the middle of its top wall and one in the middle of its bottom wall. The lab's emergency exit is at its top left corner. The portable's door is on its left side, under the same patio roof, where stadium-style steps run the whole length of the wall, bathrooms included, up to a wider platform at the top."
     >
       <defs>
         <pattern
@@ -392,29 +395,23 @@ export function SiteMap() {
             Building A
           </Label>
         </Building>
-        <Building x={266} y={510} w={108} d={130} h={16} kind="portable">
+        <Building x={302} y={510} w={72} d={130} h={16} kind="portable">
           {/* The bathrooms are along the south wall */}
-          <rect className="bathrooms" x={266} y={586} width={108} height={38} />
-          <Label x={320} y={542} w={90}>
-            Portable
-          </Label>
-          <Label x={320} y={605} w={96} kind="small">
-            Bathrooms
-          </Label>
+          <rect className="bathrooms" x={302} y={586} width={72} height={38} />
         </Building>
 
-        {/* The covered patio: one roof, along the lab and on past Bloomhouse */}
+        {/* The covered patio: one roof, wider between Bloomhouse and the portable */}
         <g className="patio">
           <path className="shadow" d="M266 212l6 6V492H266z" />
-          <rect className="canopy" x="222" y="206" width="44" height="434" />
+          <path className="canopy" d={PATIO} />
           <path
             className="stripes"
-            d={Array.from(
-              { length: 15 },
-              (_, i) => `M222.5 ${220 + i * 28}h43v14h-43z`,
-            ).join("")}
+            d={Array.from({ length: 15 }, (_, i) => {
+              const w = i < 10 ? 43 : 79;
+              return `M222.5 ${220 + i * 28}h${w}v14h-${w}z`;
+            }).join("")}
           />
-          <rect className="rim" x="222" y="206" width="44" height="434" />
+          <path className="rim" d={PATIO} />
           <g transform="translate(244 385) rotate(-90)">
             <Label x={0} y={0} w={134}>
               Covered patio
@@ -424,9 +421,9 @@ export function SiteMap() {
 
         {/* Stadium-style steps up to a platform, the whole length of the portable */}
         <g className="steps">
-          <rect className="step-1" x={236} y={498} width={7} height={140} />
-          <rect className="step-2" x={243} y={498} width={7} height={140} />
-          <rect className="step-3" x={250} y={498} width={16} height={140} />
+          <rect className="step-1" x={272} y={498} width={7} height={140} />
+          <rect className="step-2" x={279} y={498} width={7} height={140} />
+          <rect className="step-3" x={286} y={498} width={16} height={140} />
         </g>
 
         {/* Doors and roll-ups. Only the front door and the exit have names. */}
@@ -437,7 +434,7 @@ export function SiteMap() {
           />
           <path
             className="door"
-            d="M218 265h8v22h-8zM262 530h8v20h-8zM238 186h13v20h-13z"
+            d="M218 265h8v22h-8zM298 512h8v20h-8zM238 186h13v20h-13z"
           />
           <path className="exit" d="M44 257h20v8h-20z" />
           <path
@@ -461,6 +458,14 @@ export function SiteMap() {
         {TREES.map(([x, y, r]) => (
           <Tree key={`${x},${y}`} x={x} y={y} r={r} />
         ))}
+
+        {/* The portable is narrower than its names, so they go on top */}
+        <Label x={338} y={555} w={84} kind="small">
+          Portable
+        </Label>
+        <Label x={338} y={605} w={96} kind="small">
+          Bathrooms
+        </Label>
 
         {/* The gate: one part for cars, and a narrow one for people */}
         <g className="gate" transform="translate(0 30)">
