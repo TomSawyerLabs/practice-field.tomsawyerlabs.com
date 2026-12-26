@@ -14,6 +14,8 @@
   --closed-roof: #d2cec3;
   --closed-wall: #aeaa9e;
   --solar: #62718a;
+  --container-roof: #ead9ae;
+  --container-wall: #c4ab74;
   --lab-roof: #8fd9cc;
   --lab-wall: #0f766e;
   --lab-ink: #12161f;
@@ -69,6 +71,8 @@
     --closed-roof: #3d4556;
     --closed-wall: #2a303d;
     --solar: #1c2434;
+    --container-roof: #75663f;
+    --container-wall: #4c4229;
     --lab-roof: #146d62;
     --lab-wall: #0c4a44;
     --lab-ink: #ffffff;
@@ -188,6 +192,14 @@
   fill: var(--solar);
   stroke: var(--closed-roof);
   stroke-width: 1;
+}
+
+.site-map .container .roof {
+  fill: var(--container-roof);
+}
+
+.site-map .container .wall {
+  fill: var(--container-wall);
 }
 
 .site-map .lab .roof {
@@ -455,6 +467,8 @@
     --closed-roof: #f1efea;
     --closed-wall: #d9d6ce;
     --solar: #b4bfd0;
+    --container-roof: #f8efd8;
+    --container-wall: #e2d3ae;
     --lab-roof: #d8f3ee;
     --lab-wall: #8fcfc5;
     --carpet: #eef0f3;
