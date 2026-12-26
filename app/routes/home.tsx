@@ -69,12 +69,8 @@ export default function Home() {
           <div className="about">
             <div className="visit-notes">
               <div className="note">
-                <h3>Size and setup</h3>
-                <p>
-                  <TextPlaceholder>
-                    full or half field, and which game elements are set up
-                  </TextPlaceholder>
-                </p>
+                <h3>Size</h3>
+                <p>It’s a full FRC field.</p>
               </div>
               <div className="note">
                 <h3>Shared time</h3>
