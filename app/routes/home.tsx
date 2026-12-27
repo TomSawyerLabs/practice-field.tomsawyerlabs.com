@@ -174,6 +174,9 @@ export default function Home() {
               </p>
             </div>
             <div className="note">
+              <h3>Join in the fall</h3>
+            </div>
+            <div className="note">
               <h3>Cost</h3>
               <p>There is no cost to use the field.</p>
             </div>

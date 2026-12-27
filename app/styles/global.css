@@ -1603,6 +1603,11 @@ h3 + p,
     font-size: 9.3pt;
   }
 
+  /* The posted sheet is for teams already here. */
+  .section-head .screen-only {
+    display: none;
+  }
+
   /* On screen, the link gets its own line. */
   .section-head br {
     display: none;

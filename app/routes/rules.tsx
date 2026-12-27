@@ -248,6 +248,7 @@ export default function Rules() {
                   <p className="print-url" aria-hidden="true">
                     {SCHEDULER_HOST}
                   </p>
+                  <p className="screen-only">New teams join in the fall.</p>
                 </div>
 
                 <div className="scheduling-body">
