@@ -192,14 +192,8 @@ export default function Home() {
             </div>
             <figcaption>Set up for the 2026 game.</figcaption>
           </figure>
-          <div
-            id="interest"
-            className="interest"
-            role="group"
-            aria-labelledby="interest-title"
-          >
+          <div id="interest" className="interest">
             <h3 id="interest-title">Ask about using the field</h3>
-            <p>An adult mentor should fill this in.</p>
             <InterestForm />
           </div>
         </section>

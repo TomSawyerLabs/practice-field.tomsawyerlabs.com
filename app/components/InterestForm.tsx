@@ -26,6 +26,7 @@ function Field({
   label,
   missing,
   multiline,
+  validate,
   ...props
 }: Omit<TextFieldProps, "children" | "name"> & {
   name: InterestField;
@@ -40,6 +41,12 @@ function Field({
       name={name}
       isRequired={missing !== undefined}
       maxLength={LIMITS[name]}
+      // The browser counts spaces as an answer.
+      validate={(value) =>
+        missing !== undefined && value && !value.trim()
+          ? missing
+          : validate?.(value)
+      }
       // A head start. If it fails, sending tries again.
       onFocus={() => void loadTurnstile().catch(() => {})}
       className={`field field-${name}`}
@@ -104,62 +111,68 @@ export function InterestForm() {
   }
 
   return (
-    <Form
-      className="interest-form"
-      method="post"
-      action={INTEREST_PATH}
-      onSubmit={send}
-    >
-      <Field
-        name="name"
-        label="Mentor’s name"
-        autoComplete="name"
-        missing="Enter your name."
-      />
-      <Field
-        name="email"
-        label="Mentor’s email"
-        type="email"
-        autoComplete="email"
-        missing="Enter your email address."
-        validate={(value) =>
-          !value || isEmail(value) ? null : "Enter a full email address."
-        }
-      />
-      <Field
-        name="team"
-        label="FRC team number"
-        inputMode="numeric"
-        validate={(value) =>
-          !value.trim() || isTeamNumber(value) ? null : "Enter only the number."
-        }
-      />
-      <Field name="knows" label="Do you know a team that uses the field?" />
-      <Field
-        name="message"
-        label="Message"
-        multiline
-        missing="Enter a message."
-      />
-      <div className="interest-send">
-        <div className="interest-human" ref={human} />
-        <Button
-          type="submit"
-          className="button"
-          isDisabled={!ready}
-          isPending={state === "sending"}
-        >
-          {state === "sending" ? "Sending…" : "Send"}
-        </Button>
-        <div role="alert">
-          {state === "failed" && (
-            <p className="interest-failed">
-              Your message didn’t send. Try again, or email{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-            </p>
-          )}
+    <>
+      <p className="interest-intro">An adult mentor should fill this in.</p>
+      <Form
+        className="interest-form"
+        aria-labelledby="interest-title"
+        method="post"
+        action={INTEREST_PATH}
+        onSubmit={send}
+      >
+        <Field
+          name="name"
+          label="Mentor’s name"
+          autoComplete="name"
+          missing="Enter your name."
+        />
+        <Field
+          name="email"
+          label="Mentor’s email"
+          type="email"
+          autoComplete="email"
+          missing="Enter your email address."
+          validate={(value) =>
+            !value || isEmail(value) ? null : "Enter a full email address."
+          }
+        />
+        <Field
+          name="team"
+          label="FRC team number"
+          inputMode="numeric"
+          validate={(value) =>
+            !value.trim() || isTeamNumber(value)
+              ? null
+              : "Enter only the number."
+          }
+        />
+        <Field name="knows" label="Do you know a team that uses the field?" />
+        <Field
+          name="message"
+          label="Message"
+          multiline
+          missing="Enter a message."
+        />
+        <div className="interest-send">
+          <div className="interest-human" ref={human} />
+          <Button
+            type="submit"
+            className="button"
+            isDisabled={!ready}
+            isPending={state === "sending"}
+          >
+            {state === "sending" ? "Sending…" : "Send"}
+          </Button>
+          <div role="alert">
+            {state === "failed" && (
+              <p className="interest-failed">
+                Your message didn’t send. Try again, or email{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </p>
+            )}
+          </div>
         </div>
-      </div>
-    </Form>
+      </Form>
+    </>
   );
 }

@@ -64,6 +64,13 @@ test("points out missing and invalid fields", async ({ page }) => {
   await expect(page.getByText("Enter only the number.")).toBeVisible();
 });
 
+test("doesn't take spaces for an answer", async ({ page }) => {
+  await fill(page);
+  await page.getByLabel("Mentor’s name").fill("   ");
+  await send(page).click();
+  await expect(page.getByText("Enter your name.")).toBeVisible();
+});
+
 test("sends the first click after a mistake", async ({ page }) => {
   // The mistake shows as the click leaves the field; the button mustn't move.
   await page.getByLabel("FRC team number").fill("abc");

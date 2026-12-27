@@ -365,16 +365,23 @@ h1 {
     color 140ms ease;
 }
 
-.button:hover {
+.button:not([data-disabled], [data-pending]):hover {
   background: var(--button-hover);
   border-color: var(--button-hover);
   color: #ffffff;
 }
 
 @media screen and (prefers-color-scheme: dark) {
-  :root:not([data-force-light]) .button:hover {
+  :root:not([data-force-light])
+    .button:not([data-disabled], [data-pending]):hover {
     color: #12161f;
   }
+}
+
+.button:focus-visible,
+.interest-sent:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .button-arrow {
@@ -1118,7 +1125,7 @@ h3 + p,
   background: var(--surface);
 }
 
-.interest > p {
+.interest-intro {
   margin-top: 0.25rem;
   color: var(--ink-muted);
 }
@@ -1133,13 +1140,13 @@ h3 + p,
    a field, and if that moved the Send button, a click on it would miss. */
 .field {
   display: grid;
-  grid-template-rows: auto auto minmax(1.5rem, auto);
-  align-content: start;
+  grid-template-rows: 1fr auto minmax(1.5rem, auto);
   gap: 0.35rem;
   min-width: 0;
 }
 
 .field label {
+  align-self: end;
   font-weight: 600;
 }
 
