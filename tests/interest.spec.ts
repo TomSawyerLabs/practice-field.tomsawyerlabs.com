@@ -87,9 +87,23 @@ test("takes a phone number instead of an email address", async ({ page }) => {
   await phone.pressSequentially("650-555-0100");
   await expect(either).toBeHidden();
   await expect(phone).toHaveValue("650-555-0100");
+  for (const field of [phone, page.getByLabel("Mentor’s email")]) {
+    await expect(field).toHaveAccessibleDescription(/a phone number, or both/);
+  }
   await send(page).click();
   await expect(page.getByText("Message sent.")).toBeVisible();
   expect(body).toMatchObject({ email: "", phone: "650-555-0100" });
+});
+
+test("keeps an email mistake showing while a phone number is typed", async ({
+  page,
+}) => {
+  await page.getByLabel("Mentor’s email").fill("pat");
+  await page.getByLabel("Mentor’s phone number").click();
+  const mistake = page.getByText("Enter a full email address.");
+  await expect(mistake).toBeVisible();
+  await page.keyboard.type("650-555-0100");
+  await expect(mistake).toBeVisible();
 });
 
 test("doesn't take spaces for an answer", async ({ page }) => {

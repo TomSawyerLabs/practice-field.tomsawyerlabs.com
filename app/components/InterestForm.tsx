@@ -44,6 +44,7 @@ function Field({
       {...props}
       name={name}
       isRequired={missing !== undefined}
+      aria-describedby={eitherOr ? "interest-either" : undefined}
       maxLength={LIMITS[name]}
       // The browser counts spaces as an answer.
       validate={(value) =>
@@ -79,6 +80,7 @@ export function InterestForm() {
   const [ready, setReady] = useState(false);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [emailKey, setEmailKey] = useState(0);
   const hasPhone = phone.trim() !== "";
   const human = useRef<HTMLDivElement>(null);
   const sent = useRef<HTMLDivElement>(null);
@@ -120,8 +122,10 @@ export function InterestForm() {
   return (
     <>
       <p className="interest-intro">
-        An adult mentor should fill this in. Give an email address, a phone
-        number, or both.
+        An adult mentor should fill this in.{" "}
+        <span id="interest-either">
+          Give an email address, a phone number, or both.
+        </span>
       </p>
       <Form
         className="interest-form"
@@ -147,8 +151,7 @@ export function InterestForm() {
           }
         />
         <Field
-          // Remade as a phone number comes or goes, to drop an error about it.
-          key={hasPhone ? "with-phone" : "no-phone"}
+          key={emailKey}
           name="email"
           label="Mentor’s email"
           type="email"
@@ -171,7 +174,12 @@ export function InterestForm() {
           type="tel"
           autoComplete="tel"
           value={phone}
-          onChange={setPhone}
+          onChange={(value) => {
+            setPhone(value);
+            // An empty email field may say to enter one or the other. Remaking
+            // the field is how to drop that.
+            if (!hasPhone && !email.trim()) setEmailKey((key) => key + 1);
+          }}
           eitherOr
           validate={(value) =>
             !value.trim() || isPhone(value)

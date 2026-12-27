@@ -14,6 +14,7 @@
   /* Neutrals: warm manual paper & structural ink */
   --bg: #f4f3ef;
   --surface: #ffffff;
+  --field-bg: #ffffff;
   --surface-alt: #eae8e1;
   --ink: #12161f;
   --ink-muted: #475060;
@@ -64,6 +65,7 @@
   :root:not([data-force-light]) {
     --bg: #0d1016;
     --surface: #151a24;
+    --field-bg: #0d1016;
     --surface-alt: #1c2331;
     --ink: #f1f4f9;
     --ink-muted: #a8b3c7;
@@ -1128,6 +1130,7 @@ h3 + p,
 
 .teams {
   min-width: 0;
+  margin-top: 0.75rem;
 }
 
 .team-list {
@@ -1158,6 +1161,7 @@ h3 + p,
 }
 
 .team:focus-visible {
+  border-radius: 0.5rem;
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
@@ -1226,6 +1230,7 @@ h3 + p,
 
 .interest {
   min-width: 0;
+  margin-top: 0.75rem;
   padding: 1.15rem 1.25rem 1.35rem;
   border: 1.5px solid var(--border);
   border-radius: 0.5rem;
@@ -1271,7 +1276,7 @@ h3 + p,
   padding: 0.55rem 0.75rem;
   border: 1.5px solid var(--field-border);
   border-radius: 0.375rem;
-  background: var(--bg);
+  background: var(--field-bg);
   color: var(--ink);
   font: inherit;
 }
@@ -1353,6 +1358,42 @@ h3 + p,
 
 /* Responsive layouts */
 
+/* Phones: two to a row, with the logo on top. */
+@media (min-width: 22.5rem) and (max-width: 45.99rem) {
+  .team-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 46rem) and (max-width: 55.99rem) {
+  #new-teams .home-feature-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #new-teams .note:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 46rem) and (max-width: 67.99rem) {
+  .team-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 68rem) {
+  .team-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
 @media (max-width: 29.99rem) {
   .button {
     width: 100%;
@@ -1400,10 +1441,6 @@ h3 + p,
 
   .home-feature-notes {
     grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  }
-
-  .team-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .interest-form {
@@ -1505,11 +1542,6 @@ h3 + p,
 
   .teams {
     grid-area: teams;
-  }
-
-  .team-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
   }
 
   .interest {
