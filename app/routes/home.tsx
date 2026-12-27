@@ -123,12 +123,10 @@ export default function Home() {
           />
           <div className="visit-notes home-feature-notes">
             <div className="note">
-              <h3>Size</h3>
-              <p>It’s a full FRC field.</p>
+              <h3>Full size FRC field</h3>
             </div>
             <div className="note">
-              <h3>Shared time</h3>
-              <p>Each time slot has places for 4 robots.</p>
+              <h3>4 robots per time slot</h3>
             </div>
             <div className="note">
               <h3>Field control</h3>

@@ -5,7 +5,7 @@ The public site at https://practice-field.tomsawyerlabs.com: the posted rules an
 ## Never put these in the site, the repo, a commit message, or a preview
 
 - Entry codes, Wi-Fi details, where keys are kept, or the lock-up routine.
-- How the gate or any door opens or locks. The site map marks the gate, the entrance road, the emergency exit, and the buildings' doors and roll-ups, because Cameron asked for them (2026-12-25). Don't add more than that.
+- How the gate or any door opens or locks. The site map marks the gate, the entrance road, the emergency exit, and the buildings' doors and roll-ups, because Cameron asked for them (2026-12-25). "Your visit" says bathroom access is on the tablet near the front door, because he asked for that too (2026-12-26). Don't add more than that.
 - Internal host names, private repos, and the names of individuals.
 - The source document itself, or its pictures.
 

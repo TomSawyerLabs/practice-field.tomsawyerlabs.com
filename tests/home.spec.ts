@@ -132,15 +132,26 @@ test.describe("Home page", () => {
     ).toBeVisible();
   });
 
-  test("defers loading the video on a phone's first view", async ({ page }) => {
+  test("defers loading the video on a phone's first view", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName === "webkit",
+      "Playwright's WebKit doesn't report video requests",
+    );
     const mp4Requests: string[] = [];
     page.on("request", (req) => {
       if (req.url().endsWith(".mp4")) mp4Requests.push(req.url());
     });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    // Long enough for the script to start and, if it were going to, ask for it.
+    await page.waitForTimeout(1500);
     expect(mp4Requests).toHaveLength(0);
+    // It does ask once the clip is in view.
+    await page.getByLabel(/Two robots practicing/).scrollIntoViewIfNeeded();
+    await expect.poll(() => mp4Requests.length).toBeGreaterThan(0);
   });
 
   test("goes to the rules and back", async ({ page }) => {

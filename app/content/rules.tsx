@@ -222,6 +222,10 @@ export const VISIT: Rule[] = [
     body: "Scheduled teams get entry and lock-up instructions privately.",
   },
   {
+    title: "Bathrooms",
+    body: "They’re in the portable. Access is on the tablet near the front door.",
+  },
+  {
     title: "Connecting your robot",
     body: (
       <>
