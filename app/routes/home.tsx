@@ -127,9 +127,6 @@ export default function Home() {
               <h3>Full size FRC field</h3>
             </div>
             <div className="note">
-              <h3>6 driver stations</h3>
-            </div>
-            <div className="note">
               <h3>Field control</h3>
               <p>
                 The field runs <a href={PFMS_SOURCE_URL}>pFMS</a>, our
