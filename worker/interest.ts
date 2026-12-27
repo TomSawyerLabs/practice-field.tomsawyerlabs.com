@@ -131,13 +131,18 @@ function slackMessage(interest: Interest) {
     text: value,
   });
 
-  const address = encodeURIComponent(interest.email).replace("%40", "@");
-  const subject = encodeURIComponent("Using the practice field");
-  const facts: object[] = [
-    bold(interest.name),
-    text("\n"),
-    link(`mailto:${address}?subject=${subject}`, interest.email),
-  ];
+  const facts: object[] = [bold(interest.name)];
+  if (interest.email) {
+    const address = encodeURIComponent(interest.email).replace("%40", "@");
+    const subject = encodeURIComponent("Using the practice field");
+    facts.push(
+      text("\n"),
+      link(`mailto:${address}?subject=${subject}`, interest.email),
+    );
+  }
+  if (interest.phone) {
+    facts.push(text("\n"), bold("Phone: "), text(interest.phone));
+  }
   if (interest.team) {
     facts.push(
       text("\n"),

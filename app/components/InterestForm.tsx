@@ -13,6 +13,7 @@ import {
   INTEREST_PATH,
   LIMITS,
   isEmail,
+  isPhone,
   isTeamNumber,
   type InterestField,
 } from "~/interest";
@@ -25,6 +26,7 @@ function Field({
   name,
   label,
   missing,
+  eitherOr,
   multiline,
   validate,
   ...props
@@ -33,6 +35,8 @@ function Field({
   label: string;
   /** What to say when it's empty. Without this, the field is optional. */
   missing?: string;
+  /** One of two fields to fill in, so not marked optional. */
+  eitherOr?: boolean;
   multiline?: boolean;
 }) {
   return (
@@ -53,7 +57,7 @@ function Field({
     >
       <Label>
         {label}
-        {missing === undefined && (
+        {missing === undefined && !eitherOr && (
           <span className="field-optional"> (optional)</span>
         )}
       </Label>
@@ -73,6 +77,9 @@ export function InterestForm() {
   );
   // Before the page's script runs, submitting would leave the page.
   const [ready, setReady] = useState(false);
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const hasPhone = phone.trim() !== "";
   const human = useRef<HTMLDivElement>(null);
   const sent = useRef<HTMLDivElement>(null);
 
@@ -105,14 +112,17 @@ export function InterestForm() {
   if (state === "sent") {
     return (
       <div className="interest-sent" ref={sent} tabIndex={-1} role="status">
-        <strong>Message sent.</strong> We’ll reply by email.
+        <strong>Message sent.</strong> We’ll be in touch.
       </div>
     );
   }
 
   return (
     <>
-      <p className="interest-intro">An adult mentor should fill this in.</p>
+      <p className="interest-intro">
+        An adult mentor should fill this in. Give an email address, a phone
+        number, or both.
+      </p>
       <Form
         className="interest-form"
         aria-labelledby="interest-title"
@@ -127,16 +137,6 @@ export function InterestForm() {
           missing="Enter your name."
         />
         <Field
-          name="email"
-          label="Mentor’s email"
-          type="email"
-          autoComplete="email"
-          missing="Enter your email address."
-          validate={(value) =>
-            !value || isEmail(value) ? null : "Enter a full email address."
-          }
-        />
-        <Field
           name="team"
           label="FRC team number"
           inputMode="numeric"
@@ -144,6 +144,39 @@ export function InterestForm() {
             !value.trim() || isTeamNumber(value)
               ? null
               : "Enter only the number."
+          }
+        />
+        <Field
+          // Remade as a phone number comes or goes, to drop an error about it.
+          key={hasPhone ? "with-phone" : "no-phone"}
+          name="email"
+          label="Mentor’s email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={setEmail}
+          eitherOr
+          validate={(value) => {
+            if (value.trim()) {
+              return isEmail(value) ? null : "Enter a full email address.";
+            }
+            return hasPhone
+              ? null
+              : "Enter an email address or a phone number.";
+          }}
+        />
+        <Field
+          name="phone"
+          label="Mentor’s phone number"
+          type="tel"
+          autoComplete="tel"
+          value={phone}
+          onChange={setPhone}
+          eitherOr
+          validate={(value) =>
+            !value.trim() || isPhone(value)
+              ? null
+              : "Enter a full phone number."
           }
         />
         <Field name="knows" label="Do you know a team that uses the field?" />

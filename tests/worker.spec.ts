@@ -68,10 +68,22 @@ test("checks the visitor, then posts to Slack", async () => {
 });
 
 test("posts only what was filled in", async () => {
-  await post({ ...form, team: "", knows: "Team 9998" });
+  const phone = "+1 650-555-0100 x12";
+  await post({ ...form, phone, team: "", knows: "Team 9998" });
   const [facts] = calls[1].body.blocks[0].elements;
   const shown = facts.elements.map((element: any) => element.text).join("");
-  expect(shown).toBe("Pat Example\npat@team.example\nKnows: Team 9998");
+  expect(shown).toBe(
+    `Pat Example\npat@team.example\nPhone: ${phone}\nKnows: Team 9998`,
+  );
+});
+
+test("takes a phone number or an email address, but not neither", async () => {
+  expect((await post({ ...form, email: "", phone: " " })).status).toBe(400);
+  const phone = "650-555-0100";
+  expect((await post({ ...form, email: "", phone })).status).toBe(200);
+  const [facts] = calls[1].body.blocks[0].elements;
+  const shown = facts.elements.map((element: any) => element.text).join("");
+  expect(shown).toBe(`Pat Example\nPhone: ${phone}\nTeam: 9999`);
 });
 
 test("an email address can't add to its link", async () => {
@@ -104,6 +116,7 @@ test("refuses bad input before calling anyone", async () => {
     { ...form, message: "x".repeat(2001) },
     { ...form, email: "nope" },
     { ...form, email: "a@b.example|<!channel>" },
+    { ...form, phone: "555" },
     { ...form, team: "abc" },
     { ...form, name: 5 },
   ]) {

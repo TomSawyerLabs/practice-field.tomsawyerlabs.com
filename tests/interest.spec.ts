@@ -38,6 +38,7 @@ test("sends what was typed and says so", async ({ page }) => {
     return route.fulfill({ json: { ok: true } });
   });
   await fill(page);
+  await page.getByLabel("Mentor’s phone number").fill("(650) 555-0100");
   await page.getByLabel("FRC team number").fill("9999");
   await send(page).click();
   await expect(page.getByText("Message sent.")).toBeVisible();
@@ -45,6 +46,7 @@ test("sends what was typed and says so", async ({ page }) => {
   expect(body).toEqual({
     name: "Pat Example",
     email: "pat@team.example",
+    phone: "(650) 555-0100",
     team: "9999",
     knows: "",
     message: "Hello",
@@ -55,13 +57,39 @@ test("sends what was typed and says so", async ({ page }) => {
 test("points out missing and invalid fields", async ({ page }) => {
   await send(page).click();
   await expect(page.getByText("Enter your name.")).toBeVisible();
-  await expect(page.getByText("Enter your email address.")).toBeVisible();
+  await expect(
+    page.getByText("Enter an email address or a phone number."),
+  ).toBeVisible();
   await expect(page.getByText("Enter a message.")).toBeVisible();
   await expect(page.getByLabel("Mentor’s name")).toBeFocused();
   await fill(page);
+  await page.getByLabel("Mentor’s phone number").fill("555");
   await page.getByLabel("FRC team number").fill("abc");
   await send(page).click();
+  await expect(page.getByText("Enter a full phone number.")).toBeVisible();
   await expect(page.getByText("Enter only the number.")).toBeVisible();
+});
+
+test("takes a phone number instead of an email address", async ({ page }) => {
+  let body: any;
+  await page.route("**/api/interest", (route) => {
+    body = route.request().postDataJSON();
+    return route.fulfill({ json: { ok: true } });
+  });
+  await fill(page);
+  await page.getByLabel("Mentor’s email").fill("");
+  await send(page).click();
+  const either = page.getByText("Enter an email address or a phone number.");
+  await expect(either).toBeVisible();
+  expect(body).toBeUndefined();
+  const phone = page.getByLabel("Mentor’s phone number");
+  await phone.click();
+  await phone.pressSequentially("650-555-0100");
+  await expect(either).toBeHidden();
+  await expect(phone).toHaveValue("650-555-0100");
+  await send(page).click();
+  await expect(page.getByText("Message sent.")).toBeVisible();
+  expect(body).toMatchObject({ email: "", phone: "650-555-0100" });
 });
 
 test("doesn't take spaces for an answer", async ({ page }) => {
