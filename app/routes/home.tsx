@@ -3,7 +3,7 @@ import { FieldVideo } from "~/components/FieldVideo";
 import { InterestForm } from "~/components/InterestForm";
 import { AllianceRail, MastheadBar } from "~/components/PageTop";
 import { Picture } from "~/components/Picture";
-import { TextPlaceholder } from "~/components/Placeholder";
+import { TeamList } from "~/components/TeamList";
 import { ADDRESS, MAPS_URL, SCHEDULER_URL } from "~/content/rules";
 import field from "~/images/field.jpg?picture";
 import gamePieces from "~/images/game-pieces.jpg?picture";
@@ -156,19 +156,11 @@ export default function Home() {
           </h2>
           <div className="visit-notes home-feature-notes">
             <div className="note">
-              <h3>Who can use it</h3>
-              <p>
-                <TextPlaceholder>
-                  which teams are welcome, and any limits
-                </TextPlaceholder>
-              </p>
-            </div>
-            <div className="note">
               <h3>How to get started</h3>
               <p>
-                If you know a team that uses the field, contact them. Otherwise,{" "}
-                <a href="#interest">send us a message</a> or email{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                If you know one of <a href="#teams">the teams below</a>, contact
+                them. Otherwise, <a href="#interest">send us a message</a> or
+                email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
             </div>
             <div className="note">
@@ -189,6 +181,7 @@ export default function Home() {
             </div>
             <figcaption>Set up for the 2026 game.</figcaption>
           </figure>
+          <TeamList />
           <div id="interest" className="interest">
             <h3 id="interest-title">Ask about using the field</h3>
             <InterestForm />

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { TEAMS } from "../app/content/teams";
 
 test.describe("Home page", () => {
   test.beforeEach(async ({ page }) => {
@@ -33,6 +34,24 @@ test.describe("Home page", () => {
     await expect(
       page.getByRole("link", { name: "greg@churrobots.org" }),
     ).toHaveAttribute("href", "mailto:greg@churrobots.org");
+  });
+
+  test("lists the teams, each opening its own site", async ({ page }) => {
+    const teams = page.locator("#teams").getByRole("link");
+    await expect(teams).toHaveCount(TEAMS.length);
+    for (const [index, { number, name, url }] of TEAMS.entries()) {
+      const team = teams.nth(index);
+      await expect(team).toHaveAccessibleName(
+        new RegExp(`^${number} ${name} .*new tab`),
+      );
+      await expect(team).toHaveAttribute("href", url);
+      await expect(team).toHaveAttribute("target", "_blank");
+      const logo = team.locator("img");
+      await logo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
   });
 
   test("shows the field photos and a clip", async ({ page }) => {

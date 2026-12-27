@@ -65,7 +65,7 @@ app/
     SiteMap.tsx          — The site map (never how the gate or doors open)
     PageTop.tsx          — The top of every page: stripe, logo, home link
     InterestForm.tsx     — "Ask about using the field" on the home page
-    Placeholder.tsx      — Stand-ins for content we don't have yet
+    TeamList.tsx         — "Teams that use the field" on the home page
     Picture.tsx          — Optimised, responsive image
   images/                — Photos, converted at build time
   video/                 — The clip on the home page (H.264, no sound)

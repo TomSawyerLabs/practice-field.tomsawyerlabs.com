@@ -126,7 +126,7 @@ const privateDetails =
 
 // Links to a host without a public top-level domain, such as an internal name.
 const internalHost =
-  /https?:\/\/(?![^/"'\s<]*\.(?:com|org|net|dev)(?![\w.-]))[^/"'\s<]+/i;
+  /https?:\/\/(?![^/"'\s<]*\.(?:com|org|net|dev|io)(?![\w.-]))[^/"'\s<]+/i;
 
 const pages = readdirSync(client, { recursive: true, encoding: "utf8" })
   .map((path) => path.replaceAll("\\", "/"))
