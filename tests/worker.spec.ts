@@ -51,14 +51,35 @@ test("checks the visitor, then posts to Slack", async () => {
   expect(calls[0].body).toEqual({ secret: "secret", response: "token" });
   const { text, blocks } = calls[1].body;
   expect(text).toBe("Practice field interest from Pat Example");
-  expect(blocks[1].text.text).toBe(
-    "Name: Pat Example\nTeam: 9999\nKnows a team here: none given",
-  );
-  expect(blocks[2].text.text).toContain("<mailto:pat@team.example|");
-  expect(blocks[3].text).toMatchObject({
-    type: "plain_text",
-    text: form.message,
+  expect(blocks).toHaveLength(1);
+  const [facts, message] = blocks[0].elements;
+  const shown = facts.elements.map((element: any) => element.text).join("");
+  expect(shown).toBe("Pat Example\npat@team.example\nTeam: 9999");
+  const links = facts.elements.filter((element: any) => element.url);
+  expect(links.map((link: any) => link.url)).toEqual([
+    "mailto:pat@team.example?subject=Using%20the%20practice%20field",
+    "https://www.thebluealliance.com/team/9999",
+  ]);
+  // Literal text, so Slack makes no mention or link of it.
+  expect(message).toEqual({
+    type: "rich_text_quote",
+    elements: [{ type: "text", text: form.message }],
   });
+});
+
+test("posts only what was filled in", async () => {
+  await post({ ...form, team: "", knows: "Team 9998" });
+  const [facts] = calls[1].body.blocks[0].elements;
+  const shown = facts.elements.map((element: any) => element.text).join("");
+  expect(shown).toBe("Pat Example\npat@team.example\nKnows: Team 9998");
+});
+
+test("an email address can't add to its link", async () => {
+  await post({ ...form, email: "a?bcc=x%26@team.example" });
+  const [facts] = calls[1].body.blocks[0].elements;
+  expect(facts.elements[2].url).toBe(
+    "mailto:a%3Fbcc%3Dx%2526@team.example?subject=Using%20the%20practice%20field",
+  );
 });
 
 test("escapes the name in the notification", async () => {

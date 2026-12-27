@@ -120,32 +120,51 @@ function escape(text: string): string {
     .replaceAll(">", "&gt;");
 }
 
+// One rich text block, as Slack makes for messages people type: line breaks show
+// and copy as typed. Its text is literal: no mentions, and no disguised links.
 function slackMessage(interest: Interest) {
-  // Slack shows plain text as typed: no mentions, and no disguised links.
-  const plain = (text: string) => ({ type: "plain_text", text, emoji: false });
-  const facts = [
-    `Name: ${interest.name}`,
-    `Team: ${interest.team || "none given"}`,
-    `Knows a team here: ${interest.knows || "none given"}`,
+  const text = (value: string) => ({ type: "text", text: value });
+  const bold = (value: string) => ({ ...text(value), style: { bold: true } });
+  const link = (url: string, value: string) => ({
+    type: "link",
+    url,
+    text: value,
+  });
+
+  const address = encodeURIComponent(interest.email).replace("%40", "@");
+  const subject = encodeURIComponent("Using the practice field");
+  const facts: object[] = [
+    bold(interest.name),
+    text("\n"),
+    link(`mailto:${address}?subject=${subject}`, interest.email),
   ];
+  if (interest.team) {
+    facts.push(
+      text("\n"),
+      bold("Team: "),
+      link(
+        `https://www.thebluealliance.com/team/${Number(interest.team)}`,
+        interest.team,
+      ),
+    );
+  }
+  if (interest.knows) {
+    facts.push(text("\n"), bold("Knows: "), text(interest.knows));
+  }
+
   return {
     // The notification.
     text: `Practice field interest from ${escape(interest.name)}`,
     unfurl_links: false,
     unfurl_media: false,
     blocks: [
-      { type: "header", text: plain("Practice field interest") },
-      { type: "section", text: plain(facts.join("\n")) },
       {
-        type: "section",
-        text: {
-          type: "mrkdwn",
-          // parseInterest refuses an address with <, >, |, or &.
-          text: `Email: <mailto:${interest.email}|${interest.email}>`,
-          verbatim: true,
-        },
+        type: "rich_text",
+        elements: [
+          { type: "rich_text_section", elements: facts },
+          { type: "rich_text_quote", elements: [text(interest.message)] },
+        ],
       },
-      { type: "section", text: plain(interest.message) },
     ],
   };
 }
