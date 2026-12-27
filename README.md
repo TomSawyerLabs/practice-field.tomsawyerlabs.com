@@ -136,7 +136,7 @@ isn't the not-found page.
 ### Interest form
 
 The home page's form posts to `/api/interest`. The Worker checks that a person
-sent it (Cloudflare Turnstile), then posts it to a private Slack channel, and
+sent it (Cloudflare Turnstile), then posts it to a Slack channel, and
 stores nothing. It needs two secrets on the production Worker, set by hand:
 
 - `TURNSTILE_SECRET`: the secret key of the Turnstile widget whose site key is

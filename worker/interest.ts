@@ -1,5 +1,5 @@
 // Receives the home page's interest form: checks that a person sent it
-// (Cloudflare Turnstile), then posts it to a private Slack channel. Slack has
+// (Cloudflare Turnstile), then posts it to a Slack channel. Slack has
 // the only copy, so anything but a confirmed post is reported as a failure, and
 // the page offers the contact address instead. Nothing here logs what was sent.
 
