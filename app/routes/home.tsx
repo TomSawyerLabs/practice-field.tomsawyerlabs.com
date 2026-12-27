@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { FieldVideo } from "~/components/FieldVideo";
 import { AllianceRail, MastheadBar } from "~/components/PageTop";
 import { Picture } from "~/components/Picture";
 import { TextPlaceholder } from "~/components/Placeholder";
@@ -17,6 +18,26 @@ const PFMS_SOURCE_URL =
 export const meta: Route.MetaFunction = () =>
   pageMeta({ title: SITE.name, description: SITE.description, path: "/" });
 
+function CardArrow() {
+  return (
+    <svg
+      className="go-arrow"
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3.5 8h9" />
+      <path d="M8.5 3.5 13 8l-4.5 4.5" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -26,11 +47,11 @@ export default function Home() {
 
       <AllianceRail />
 
-      <header className="masthead">
+      <header className="masthead home-masthead">
         <div className="wrap">
           <MastheadBar />
-          <div className="hero">
-            <div className="masthead-copy">
+          <div className="home-hero">
+            <div className="home-hero-head">
               <h1>Practice Field</h1>
               <p className="lede">
                 A shared field where FRC teams test their robots and practice
@@ -38,12 +59,14 @@ export default function Home() {
                 California.
               </p>
             </div>
-            <Picture
-              src={field}
-              alt="The practice field from one corner: gray carpet inside low wooden walls, with plywood goals, black ramps, and a block of yellow balls in the middle."
-              sizes="(min-width: 46rem) 36rem, 100vw"
-              priority
-            />
+            <div className="home-hero-stage">
+              <Picture
+                src={field}
+                alt="The practice field from one corner: gray carpet inside low wooden walls, with plywood goals, black ramps, and a block of yellow balls in the middle."
+                sizes="(min-width: 72rem) 67.5rem, calc(100vw - 2rem)"
+                priority
+              />
+            </div>
           </div>
         </div>
       </header>
@@ -53,19 +76,28 @@ export default function Home() {
           <ul className="go-grid">
             <li>
               <Link className="go-card go-rules" to="/rules">
-                <span className="go-title">Rules</span>
+                <span className="go-card-top">
+                  <span className="go-title">Rules</span>
+                  <CardArrow />
+                </span>
                 <span>Read these before you come.</span>
               </Link>
             </li>
             <li>
               <a className="go-card go-reserve" href={SCHEDULER_URL}>
-                <span className="go-title">Reserve field time</span>
+                <span className="go-card-top">
+                  <span className="go-title">Reserve field time</span>
+                  <CardArrow />
+                </span>
                 <span>Book a slot in the Practice Field Scheduler.</span>
               </a>
             </li>
             <li>
               <Link className="go-card go-visit" to="/rules#visit">
-                <span className="go-title">Getting here</span>
+                <span className="go-card-top">
+                  <span className="go-title">Getting here</span>
+                  <CardArrow />
+                </span>
                 <span>Address, parking, and a map of the site.</span>
               </Link>
             </li>
@@ -74,68 +106,49 @@ export default function Home() {
 
         <section
           id="field"
-          className="section section-split"
+          className="section home-feature home-feature-media-left"
           aria-labelledby="field-title"
         >
-          <div className="section-head">
-            <h2 id="field-title">The field</h2>
-          </div>
-          <div className="about">
-            <div className="field-media">
-              <figure>
-                <Picture
-                  src={gamePieces}
-                  alt="Yellow balls scattered on the gray carpet beside a plywood goal. FRC team banners hang on the metal wall behind."
-                  sizes="(min-width: 46rem) 26rem, 100vw"
-                />
-                <figcaption>Set up for the 2026 game.</figcaption>
-              </figure>
-              <figure>
-                <video
-                  src={robotsVideo}
-                  poster={robotsPoster}
-                  width={1280}
-                  height={852}
-                  controls
-                  muted
-                  playsInline
-                  preload="none"
-                  aria-label="Two robots practicing at a plywood goal with purple pipes. One lowers its arm after placing a white tube. No sound."
-                />
-                <figcaption>
-                  Teams 114 and 8033 practicing for the 2025 game.
-                </figcaption>
-              </figure>
+          <h2 id="field-title" className="home-feature-title">
+            The field
+          </h2>
+          <FieldVideo
+            className="home-feature-media"
+            src={robotsVideo}
+            poster={robotsPoster}
+            width={1280}
+            height={852}
+            label="Two robots practicing at a plywood goal with purple pipes. One lowers its arm after placing a white tube. No sound."
+            caption="Teams 114 and 8033 practicing for the 2025 game."
+          />
+          <div className="visit-notes home-feature-notes">
+            <div className="note">
+              <h3>Size</h3>
+              <p>It’s a full FRC field.</p>
             </div>
-            <div className="visit-notes">
-              <div className="note">
-                <h3>Size</h3>
-                <p>It’s a full FRC field.</p>
-              </div>
-              <div className="note">
-                <h3>Shared time</h3>
-                <p>Each time slot has places for 4 robots.</p>
-              </div>
-              <div className="note">
-                <h3>Field control</h3>
-                <p>
-                  The field runs <a href={PFMS_SOURCE_URL}>pFMS</a>, our
-                  open-source practice field management system.
-                </p>
-              </div>
+            <div className="note">
+              <h3>Shared time</h3>
+              <p>Each time slot has places for 4 robots.</p>
+            </div>
+            <div className="note">
+              <h3>Field control</h3>
+              <p>
+                The field runs <a href={PFMS_SOURCE_URL}>pFMS</a>, our
+                open-source practice field management system.
+              </p>
             </div>
           </div>
         </section>
 
         <section
           id="new-teams"
-          className="section section-split"
+          className="section home-feature home-feature-media-right"
           aria-labelledby="new-teams-title"
         >
-          <div className="section-head">
-            <h2 id="new-teams-title">New teams</h2>
-          </div>
-          <div className="visit-notes">
+          <h2 id="new-teams-title" className="home-feature-title">
+            New teams
+          </h2>
+          <div className="visit-notes home-feature-notes">
             <div className="note">
               <h3>Who can use it</h3>
               <p>
@@ -157,6 +170,16 @@ export default function Home() {
               <p>There is no cost to use the field.</p>
             </div>
           </div>
+          <figure className="home-figure home-feature-media">
+            <div className="home-photo-frame">
+              <Picture
+                src={gamePieces}
+                alt="Yellow balls scattered on the gray carpet beside a plywood goal. FRC team banners hang on the metal wall behind."
+                sizes="(min-width: 72rem) 40rem, (min-width: 56rem) 56vw, calc(100vw - 2rem)"
+              />
+            </div>
+            <figcaption>Set up for the 2026 game.</figcaption>
+          </figure>
         </section>
       </main>
 

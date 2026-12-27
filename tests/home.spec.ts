@@ -39,10 +39,108 @@ test.describe("Home page", () => {
       ).toBeGreaterThan(0);
     }
     const clip = page.getByLabel(/Two robots practicing/);
+    await expect(clip).not.toHaveAttribute("controls");
+    await expect(clip).toHaveAttribute("loop", "");
+    await expect(clip).toHaveAttribute("playsinline", "");
+    await expect(clip).toHaveAttribute("preload", "none");
+    await expect(clip).toHaveJSProperty("muted", true);
     for (const name of ["src", "poster"]) {
       const url = await clip.getAttribute(name);
       expect((await page.request.get(url!)).ok()).toBe(true);
     }
+    const toggle = page.getByRole("button", { name: /^(Play|Pause) video$/ });
+    await expect(toggle).toBeVisible();
+    await expect(toggle).not.toHaveAttribute("title");
+  });
+
+  test("does not autoplay when reduced motion is preferred", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const clip = page.getByLabel(/Two robots practicing/);
+    await clip.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await expect(clip).toHaveJSProperty("paused", true);
+    await expect(
+      page.getByRole("button", { name: "Play video" }),
+    ).toBeVisible();
+  });
+
+  test("keeps the video button in sync with play and pause", async ({
+    page,
+  }) => {
+    const clip = page.getByLabel(/Two robots practicing/);
+    await clip.scrollIntoViewIfNeeded();
+
+    const supportsH264 = await page.evaluate(() =>
+      Boolean(
+        document
+          .createElement("video")
+          .canPlayType('video/mp4; codecs="avc1.42E01E"'),
+      ),
+    );
+
+    if (supportsH264) {
+      const pauseButton = page.getByRole("button", { name: "Pause video" });
+      await expect(pauseButton).toBeVisible();
+      await expect(clip).toHaveJSProperty("paused", false);
+
+      await pauseButton.click();
+      await expect(clip).toHaveJSProperty("paused", true);
+      const playButton = page.getByRole("button", { name: "Play video" });
+      await expect(playButton).toBeVisible();
+
+      await playButton.click();
+      await expect(pauseButton).toBeVisible();
+      await expect(clip).toHaveJSProperty("paused", false);
+    } else {
+      // Browsers without H.264 (e.g. bundled Chromium): verify the button still
+      // stays driven by the video's play and pause events.
+      await clip.evaluate((v: HTMLVideoElement) => {
+        Object.defineProperty(v, "paused", {
+          value: false,
+          configurable: true,
+        });
+        v.dispatchEvent(new Event("play"));
+      });
+      await expect(
+        page.getByRole("button", { name: "Pause video" }),
+      ).toBeVisible();
+      await clip.evaluate((v: HTMLVideoElement) => {
+        Object.defineProperty(v, "paused", { value: true, configurable: true });
+        v.dispatchEvent(new Event("pause"));
+      });
+      await expect(
+        page.getByRole("button", { name: "Play video" }),
+      ).toBeVisible();
+    }
+  });
+
+  test("falls back to the still when autoplay is blocked", async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () =>
+        Promise.reject(new DOMException("Blocked", "NotAllowedError"));
+    });
+    await page.goto("/");
+    const clip = page.getByLabel(/Two robots practicing/);
+    await clip.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await expect(clip).toHaveJSProperty("paused", true);
+    await expect(
+      page.getByRole("button", { name: "Play video" }),
+    ).toBeVisible();
+  });
+
+  test("defers loading the video on a phone's first view", async ({ page }) => {
+    const mp4Requests: string[] = [];
+    page.on("request", (req) => {
+      if (req.url().endsWith(".mp4")) mp4Requests.push(req.url());
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    expect(mp4Requests).toHaveLength(0);
   });
 
   test("goes to the rules and back", async ({ page }) => {
