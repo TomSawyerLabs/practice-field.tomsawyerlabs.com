@@ -9,6 +9,9 @@ export const SITE = {
     "A shared practice field for FRC teams at Tom Sawyer Labs in East Palo Alto, California: rules, reservations, and how to get here.",
 } as const;
 
+/** Where new teams can write. Shown on the home page. */
+export const CONTACT_EMAIL = "greg@churrobots.org";
+
 /**
  * A page's title, description, canonical link, and social cards (Open Graph
  * and Twitter, with the image from `bun run icons`).

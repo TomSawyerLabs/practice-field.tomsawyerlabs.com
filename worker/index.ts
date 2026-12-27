@@ -1,14 +1,21 @@
-// Serves the site's video. Safari only plays a video from a server that answers
-// byte-range requests, and Workers static assets sends the whole file instead.
-// Every other path is a static asset and never reaches this ("run_worker_first"
-// in wrangler.jsonc).
+// Receives the interest form (interest.ts) and serves the site's video. Safari
+// only plays a video from a server that answers byte-range requests, and Workers
+// static assets sends the whole file instead. Every other path is a static asset
+// and never reaches this ("run_worker_first" in wrangler.jsonc).
 
-interface Env {
+import { INTEREST_PATH } from "../app/interest";
+import { handleInterest, type InterestEnv } from "./interest";
+
+interface Env extends InterestEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    if (new URL(request.url).pathname === INTEREST_PATH) {
+      return handleInterest(request, env);
+    }
+
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 200) return asset;
 

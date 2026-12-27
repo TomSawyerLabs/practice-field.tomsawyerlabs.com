@@ -50,6 +50,8 @@ bun run dev
 app/
   root.tsx               — HTML shell: icons, theme color, layout
   site.ts                — Site name, URL, and description; pageMeta()
+  interest.ts            — The interest form's fields and limits
+  turnstile.ts           — The interest form's human check
   images.d.ts            — Types for `?picture` image imports
   routes.ts              — Route definitions
   routes/
@@ -62,6 +64,7 @@ app/
     SafetyIcon.tsx       — The safety rules' icons
     SiteMap.tsx          — The site map (never how the gate or doors open)
     PageTop.tsx          — The top of every page: stripe, logo, home link
+    InterestForm.tsx     — "Ask about using the field" on the home page
     Placeholder.tsx      — Stand-ins for content we don't have yet
     Picture.tsx          — Optimised, responsive image
   images/                — Photos, converted at build time
@@ -82,10 +85,13 @@ scripts/
 tests/
   home.spec.ts           — Home and not-found page tests
   rules.spec.ts          — Rules page tests, including print
+  interest.spec.ts       — Interest form tests
+  worker.spec.ts         — Tests of what the Worker does with the form
   picture.spec.ts        — <Picture> tests
   hosting.spec.ts        — Statuses and headers from `bun run preview`
 worker/
-  index.ts               — Byte ranges for the video
+  index.ts               — Byte ranges for the video, and the form's path
+  interest.ts            — Checks the interest form and posts it to Slack
 wrangler.jsonc           — The Cloudflare Worker that serves the site
 ```
 
@@ -94,8 +100,8 @@ wrangler.jsonc           — The Cloudflare Worker that serves the site
 Sites are served by
 [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/):
 `wrangler.jsonc` serves `build/client`. A small script (`worker/index.ts`) runs
-only for `.mp4` files, to answer the byte-range requests Safari needs to play
-video. **Workers Builds** builds every push from git: `master` deploys
+only for the interest form and for `.mp4` files, to answer the byte-range
+requests Safari needs to play video. **Workers Builds** builds every push from git: `master` deploys
 to production, and every other branch gets its own
 [Preview](https://developers.cloudflare.com/workers/previews/) at
 `<branch>-<worker>.<subdomain>.workers.dev` (marked `noindex`). The GitHub
@@ -126,6 +132,19 @@ page or a file. Without it, unknown paths would get the home page and a 200,
 which search engines treat as a soft 404. `bun run build` ends with
 `scripts/check-build.ts`, which fails the build if `404.html` is missing or
 isn't the not-found page.
+
+### Interest form
+
+The home page's form posts to `/api/interest`. The Worker checks that a person
+sent it (Cloudflare Turnstile), then posts it to a private Slack channel, and
+stores nothing. It needs two secrets on the production Worker, set by hand:
+
+- `TURNSTILE_SECRET`: the secret key of the Turnstile widget whose site key is
+  in `app/turnstile.ts`.
+- `SLACK_INTEREST_WEBHOOK_URL`: the Slack app's incoming webhook.
+
+Without them, or if Slack is down, the form says it didn't send and shows the
+contact address. Previews don't have them, so a form sent from one always fails.
 
 ### Headers
 

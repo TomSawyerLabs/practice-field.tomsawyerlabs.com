@@ -1,0 +1,123 @@
+import { test, expect } from "@playwright/test";
+import { handleInterest } from "../worker/interest";
+
+// The Worker's side of the interest form, with Cloudflare and Slack faked.
+
+const WEBHOOK = "https://hooks.slack.example/services/test";
+const env = { TURNSTILE_SECRET: "secret", SLACK_INTEREST_WEBHOOK_URL: WEBHOOK };
+const form = {
+  name: " Pat Example ",
+  email: "pat@team.example",
+  team: "9999",
+  knows: "",
+  message: "Hi! <!channel> see <https://bad.example|this> & more",
+  token: "token",
+};
+
+const realFetch = globalThis.fetch;
+let calls: { url: string; body: any }[];
+let human: () => Response | Promise<Response>;
+let slack: () => Response | Promise<Response>;
+
+test.beforeEach(() => {
+  calls = [];
+  human = () => Response.json({ success: true });
+  slack = () => new Response("ok");
+  globalThis.fetch = (async (url: string, init: RequestInit) => {
+    calls.push({ url, body: JSON.parse(init.body as string) });
+    return url === WEBHOOK ? slack() : human();
+  }) as typeof fetch;
+});
+test.afterEach(() => {
+  globalThis.fetch = realFetch;
+});
+
+const post = (body: unknown, from: object = env) =>
+  handleInterest(
+    new Request("https://site.example/api/interest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    }),
+    from,
+  );
+
+test("checks the visitor, then posts to Slack", async () => {
+  expect((await post(form)).status).toBe(200);
+  expect(calls.map((call) => call.url)).toEqual([
+    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    WEBHOOK,
+  ]);
+  expect(calls[0].body).toEqual({ secret: "secret", response: "token" });
+  const { text, blocks } = calls[1].body;
+  expect(text).toBe("Practice field interest from Pat Example");
+  expect(blocks[1].text.text).toBe(
+    "Name: Pat Example\nTeam: 9999\nKnows a team here: none given",
+  );
+  expect(blocks[2].text.text).toContain("<mailto:pat@team.example|");
+  expect(blocks[3].text).toMatchObject({
+    type: "plain_text",
+    text: form.message,
+  });
+});
+
+test("escapes the name in the notification", async () => {
+  await post({ ...form, name: "<!channel>" });
+  expect(calls[1].body.text).toBe(
+    "Practice field interest from &lt;!channel&gt;",
+  );
+});
+
+test("counts a line break once", async () => {
+  const message = "x\r\n".repeat(1000).trim();
+  expect((await post({ ...form, message })).status).toBe(200);
+});
+
+test("refuses bad input before calling anyone", async () => {
+  for (const body of [
+    "not json",
+    "null",
+    {},
+    { ...form, name: "  " },
+    { ...form, message: "" },
+    { ...form, message: "x".repeat(2001) },
+    { ...form, email: "nope" },
+    { ...form, email: "a@b.example|<!channel>" },
+    { ...form, team: "abc" },
+    { ...form, name: 5 },
+  ]) {
+    expect((await post(body)).status, JSON.stringify(body)).toBe(400);
+  }
+  const huge = { ...form, message: "x".repeat(30_000) };
+  expect((await post(huge)).status).toBe(413);
+  expect((await post({ ...form, token: undefined })).status).toBe(403);
+  expect(calls).toHaveLength(0);
+});
+
+test("doesn't post when the human check fails or is down", async () => {
+  human = () => Response.json({ success: false, "error-codes": ["bad"] });
+  expect((await post(form)).status).toBe(403);
+  human = () => Promise.reject(new Error("down"));
+  expect((await post(form)).status).toBe(502);
+  expect(calls.some((call) => call.url === WEBHOOK)).toBe(false);
+});
+
+test("reports a failure when Slack refuses or is down", async () => {
+  slack = () => new Response("no_service", { status: 404 });
+  expect((await post(form)).status).toBe(502);
+  slack = () => Promise.reject(new Error("down"));
+  expect((await post(form)).status).toBe(502);
+});
+
+test("fails when a secret is missing", async () => {
+  expect((await post(form, { TURNSTILE_SECRET: "secret" })).status).toBe(503);
+  expect(calls).toHaveLength(0);
+});
+
+test("the site hands the form's path to the Worker", async ({ request }) => {
+  const get = await request.get("/api/interest");
+  expect(get.status()).toBe(405);
+  expect(get.headers()["cache-control"]).toBe("no-store");
+  const typed = await request.post("/api/interest", { form: { name: "x" } });
+  expect(typed.status()).toBe(415);
+});

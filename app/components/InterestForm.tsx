@@ -1,0 +1,165 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  Button,
+  FieldError,
+  Form,
+  Input,
+  Label,
+  TextArea,
+  TextField,
+  type TextFieldProps,
+} from "react-aria-components";
+import {
+  INTEREST_PATH,
+  LIMITS,
+  isEmail,
+  isTeamNumber,
+  type InterestField,
+} from "~/interest";
+import { CONTACT_EMAIL } from "~/site";
+import { humanToken, loadTurnstile } from "~/turnstile";
+
+const SEND_TIMEOUT_MS = 30_000;
+
+function Field({
+  name,
+  label,
+  missing,
+  multiline,
+  ...props
+}: Omit<TextFieldProps, "children" | "name"> & {
+  name: InterestField;
+  label: string;
+  /** What to say when it's empty. Without this, the field is optional. */
+  missing?: string;
+  multiline?: boolean;
+}) {
+  return (
+    <TextField
+      {...props}
+      name={name}
+      isRequired={missing !== undefined}
+      maxLength={LIMITS[name]}
+      // A head start. If it fails, sending tries again.
+      onFocus={() => void loadTurnstile().catch(() => {})}
+      className={`field field-${name}`}
+    >
+      <Label>
+        {label}
+        {missing === undefined && (
+          <span className="field-optional"> (optional)</span>
+        )}
+      </Label>
+      {multiline ? <TextArea rows={5} /> : <Input />}
+      <FieldError className="field-error">
+        {({ validationDetails, validationErrors }) =>
+          validationDetails.valueMissing ? missing : validationErrors.join(" ")
+        }
+      </FieldError>
+    </TextField>
+  );
+}
+
+export function InterestForm() {
+  const [state, setState] = useState<"idle" | "sending" | "failed" | "sent">(
+    "idle",
+  );
+  // Before the page's script runs, submitting would leave the page.
+  const [ready, setReady] = useState(false);
+  const human = useRef<HTMLDivElement>(null);
+  const sent = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    if (state === "sent") sent.current?.focus();
+  }, [state]);
+
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (state === "sending") return;
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    setState("sending");
+    try {
+      const token = await humanToken(human.current!);
+      const response = await fetch(INTEREST_PATH, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, token }),
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+      });
+      if (!response.ok) throw new Error(`The form got ${response.status}`);
+      setState("sent");
+    } catch (error) {
+      console.error(error);
+      setState("failed");
+    }
+  }
+
+  if (state === "sent") {
+    return (
+      <div className="interest-sent" ref={sent} tabIndex={-1} role="status">
+        <strong>Message sent.</strong> We’ll reply by email.
+      </div>
+    );
+  }
+
+  return (
+    <Form
+      className="interest-form"
+      method="post"
+      action={INTEREST_PATH}
+      onSubmit={send}
+    >
+      <Field
+        name="name"
+        label="Mentor’s name"
+        autoComplete="name"
+        missing="Enter your name."
+      />
+      <Field
+        name="email"
+        label="Mentor’s email"
+        type="email"
+        autoComplete="email"
+        missing="Enter your email address."
+        validate={(value) =>
+          !value || isEmail(value) ? null : "Enter a full email address."
+        }
+      />
+      <Field
+        name="team"
+        label="FRC team number"
+        inputMode="numeric"
+        validate={(value) =>
+          !value.trim() || isTeamNumber(value) ? null : "Enter only the number."
+        }
+      />
+      <Field name="knows" label="Do you know a team that uses the field?" />
+      <Field
+        name="message"
+        label="Message"
+        multiline
+        missing="Enter a message."
+      />
+      <div className="interest-send">
+        <div className="interest-human" ref={human} />
+        <Button
+          type="submit"
+          className="button"
+          isDisabled={!ready}
+          isPending={state === "sending"}
+        >
+          {state === "sending" ? "Sending…" : "Send"}
+        </Button>
+        <div role="alert">
+          {state === "failed" && (
+            <p className="interest-failed">
+              Your message didn’t send. Try again, or email{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            </p>
+          )}
+        </div>
+      </div>
+    </Form>
+  );
+}

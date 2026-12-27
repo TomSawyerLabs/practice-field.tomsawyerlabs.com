@@ -19,6 +19,8 @@
   --ink-muted: #475060;
   --border: #d0cec6;
   --border-strong: #12161f;
+  /* Edges of form fields: 3:1 against the page */
+  --field-border: #7a7f88;
   --grid-line: rgb(18 22 31 / 0.055);
 
   /* Brand & semantic accents */
@@ -67,6 +69,7 @@
     --ink-muted: #a8b3c7;
     --border: #2a3344;
     --border-strong: #64748b;
+    --field-border: #64748b;
     --grid-line: rgb(241 244 249 / 0.045);
 
     --link: #7cb3ff;
@@ -1106,6 +1109,118 @@ h3 + p,
   white-space: normal;
 }
 
+/* Interest form */
+.interest {
+  min-width: 0;
+  padding: 1.15rem 1.25rem 1.35rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.interest > p {
+  margin-top: 0.25rem;
+  color: var(--ink-muted);
+}
+
+.interest-form {
+  display: grid;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.15rem;
+}
+
+/* The last row holds the error. It's always there: an error appears as you leave
+   a field, and if that moved the Send button, a click on it would miss. */
+.field {
+  display: grid;
+  grid-template-rows: auto auto minmax(1.5rem, auto);
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field-optional {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* 1rem text: iOS zooms in on a smaller field. */
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--field-border);
+  border-radius: 0.375rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [data-invalid] {
+  border-color: var(--red);
+}
+
+.field [data-focused] {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.field-error,
+.interest-failed {
+  color: var(--red);
+  font-size: 0.95rem;
+}
+
+.interest-failed a {
+  color: inherit;
+}
+
+.interest-send {
+  display: grid;
+  justify-items: start;
+}
+
+.interest-human {
+  width: min(100%, 25rem);
+}
+
+.interest-human:not(:empty) {
+  margin-bottom: 0.75rem;
+}
+
+.interest-send .button {
+  cursor: pointer;
+}
+
+.interest-send .button[data-disabled],
+.interest-send .button[data-pending] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.interest-failed {
+  margin-top: 0.75rem;
+}
+
+.interest-sent {
+  margin-top: 1.15rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--check-border);
+  border-radius: 0.375rem;
+  background: var(--check-bg);
+}
+
 /* Stand-ins (app/components/Placeholder.tsx) */
 .placeholder {
   color: var(--safety-accent);
@@ -1176,6 +1291,15 @@ h3 + p,
 
   .home-feature-notes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .interest-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-message,
+  .interest-send {
+    grid-column: 1 / -1;
   }
 
   .checklist-grid {
@@ -1252,7 +1376,8 @@ h3 + p,
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     grid-template-areas:
       "title media"
-      "notes media";
+      "notes media"
+      "form form";
   }
 
   .home-feature-title {
@@ -1261,6 +1386,11 @@ h3 + p,
 
   .home-feature-media {
     grid-area: media;
+  }
+
+  .interest {
+    grid-area: form;
+    padding: 1.5rem 1.75rem 1.75rem;
   }
 
   .home-feature-notes {

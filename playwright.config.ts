@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const hosting = /hosting\.spec\.ts$/;
+const hosting = /(hosting|worker)\.spec\.ts$/;
 
 export default defineConfig({
   testDir: "./tests",
@@ -29,7 +29,7 @@ export default defineConfig({
       use: { ...devices["Desktop Safari"] },
       testIgnore: hosting,
     },
-    // Status codes and headers from the built site as Cloudflare serves it.
+    // The built site as Cloudflare serves it, and its Worker.
     {
       name: "hosting",
       testMatch: hosting,

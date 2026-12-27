@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { FieldVideo } from "~/components/FieldVideo";
+import { InterestForm } from "~/components/InterestForm";
 import { AllianceRail, MastheadBar } from "~/components/PageTop";
 import { Picture } from "~/components/Picture";
 import { TextPlaceholder } from "~/components/Placeholder";
@@ -7,15 +8,13 @@ import { ADDRESS, MAPS_URL, SCHEDULER_URL } from "~/content/rules";
 import field from "~/images/field.jpg?picture";
 import gamePieces from "~/images/game-pieces.jpg?picture";
 import robotsPoster from "~/images/robots.jpg?w=1280&format=webp";
-import { SITE, pageMeta } from "~/site";
+import { CONTACT_EMAIL, SITE, pageMeta } from "~/site";
 import robotsVideo from "~/video/robots.mp4";
 import type { Route } from "./+types/home";
 
 // The software. The rules page links to the one running at the field.
 const PFMS_SOURCE_URL =
   "https://github.com/TomSawyerLabs/practice-field-management-system";
-
-const CONTACT_EMAIL = "greg@churrobots.org";
 
 export const meta: Route.MetaFunction = () =>
   pageMeta({ title: SITE.name, description: SITE.description, path: "/" });
@@ -170,8 +169,9 @@ export default function Home() {
             <div className="note">
               <h3>How to get started</h3>
               <p>
-                If you know a team that uses the field, contact them. Otherwise,
-                email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                If you know a team that uses the field, contact them. Otherwise,{" "}
+                <a href="#interest">send us a message</a> or email{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
             </div>
             <div className="note">
@@ -192,6 +192,16 @@ export default function Home() {
             </div>
             <figcaption>Set up for the 2026 game.</figcaption>
           </figure>
+          <div
+            id="interest"
+            className="interest"
+            role="group"
+            aria-labelledby="interest-title"
+          >
+            <h3 id="interest-title">Ask about using the field</h3>
+            <p>An adult mentor should fill this in.</p>
+            <InterestForm />
+          </div>
         </section>
       </main>
 
