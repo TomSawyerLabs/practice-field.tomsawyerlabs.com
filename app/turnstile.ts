@@ -32,7 +32,7 @@ const SCRIPT =
 // The real widget allows only the production hostname. Everywhere else uses
 // Cloudflare's public test key, which always passes, and whose tokens the
 // production secret refuses.
-const PRODUCTION_KEY = "SITEKEY-NOT-CREATED-YET";
+const PRODUCTION_KEY = "0x4AAAAAAHDxbKqWhPscOOtj";
 const TEST_KEY = "1x00000000000000000000AA";
 
 let loading: Promise<Turnstile> | undefined;
