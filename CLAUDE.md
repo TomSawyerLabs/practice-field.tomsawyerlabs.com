@@ -6,7 +6,7 @@ The public site at https://practice-field.tomsawyerlabs.com: the posted rules an
 
 - Entry codes, Wi-Fi details, where keys are kept, or the lock-up routine.
 - How the gate or any door opens or locks. The site map marks the gate, the entrance road, the emergency exit, and the buildings' doors and roll-ups, because Cameron asked for them (2026-12-25). "Your visit" says bathroom access is on the tablet near the front door, because he asked for that too (2026-12-26). Don't add more than that.
-- Internal host names, private repos, and the names of individuals.
+- Internal host names, private repos, and the names of individuals. The one exception is the contact address on the home page, which Cameron asked for (2026-12-26).
 - The source document itself, or its pictures.
 
 `scripts/check-build.ts` fails the build on the obvious words, but it can't catch everything.

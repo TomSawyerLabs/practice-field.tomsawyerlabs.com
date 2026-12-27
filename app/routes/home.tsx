@@ -15,6 +15,8 @@ import type { Route } from "./+types/home";
 const PFMS_SOURCE_URL =
   "https://github.com/TomSawyerLabs/practice-field-management-system";
 
+const CONTACT_EMAIL = "greg@churrobots.org";
+
 export const meta: Route.MetaFunction = () =>
   pageMeta({ title: SITE.name, description: SITE.description, path: "/" });
 
@@ -168,9 +170,8 @@ export default function Home() {
             <div className="note">
               <h3>How to get started</h3>
               <p>
-                <TextPlaceholder>
-                  who to contact, and what happens next
-                </TextPlaceholder>
+                If you know a team that uses the field, contact them. Otherwise,
+                email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
             </div>
             <div className="note">

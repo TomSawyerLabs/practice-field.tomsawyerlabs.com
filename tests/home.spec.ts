@@ -29,6 +29,12 @@ test.describe("Home page", () => {
     );
   });
 
+  test("gives new teams an email address", async ({ page }) => {
+    await expect(
+      page.getByRole("link", { name: "greg@churrobots.org" }),
+    ).toHaveAttribute("href", "mailto:greg@churrobots.org");
+  });
+
   test("shows the field photos and a clip", async ({ page }) => {
     for (const name of [/practice field from one corner/, /Yellow balls/]) {
       const photo = page.getByRole("img", { name });
