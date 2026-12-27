@@ -126,7 +126,7 @@ export default function Home() {
               <h3>Full size FRC field</h3>
             </div>
             <div className="note">
-              <h3>4 robots per time slot</h3>
+              <h3>6 driver stations</h3>
             </div>
             <div className="note">
               <h3>Field control</h3>
@@ -134,6 +134,16 @@ export default function Home() {
                 The field runs <a href={PFMS_SOURCE_URL}>pFMS</a>, our
                 open-source practice field management system.
               </p>
+              <ul className="note-list">
+                <li>
+                  Your laptop connects to your robot and the internet at the
+                  same time, over our Wi-Fi.
+                </li>
+                <li>
+                  Match and robot videos record automatically whenever a robot
+                  is enabled.
+                </li>
+              </ul>
             </div>
           </div>
         </section>
