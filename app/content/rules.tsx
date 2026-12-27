@@ -10,6 +10,7 @@ export const SCHEDULER_URL =
   "https://practice-field-scheduler.tomsawyerlabs.com";
 export const SCHEDULER_HOST = SCHEDULER_URL.replace("https://", "");
 const PFMS_URL = "https://pfms.tomsawyerlabs.com";
+const LAB_URL = "https://tomsawyerlabs.com";
 // The Google Maps listing for Tom Sawyer Labs.
 export const MAPS_URL = "https://www.google.com/maps?cid=12540567134339961250";
 export const ADDRESS = "2555 Pulgas Ave, Building B, East Palo Alto, CA 94303";
@@ -231,6 +232,16 @@ export const VISIT: Rule[] = [
       <>
         The field runs <a href={PFMS_URL}>pFMS</a>, our open-source practice
         field management system. Its page only opens on the field’s network.
+      </>
+    ),
+  },
+  {
+    // The same address shows the public site to anyone outside the lab.
+    title: "3D printers and other tools",
+    body: (
+      <>
+        On the lab’s network, open <a href={LAB_URL}>tomsawyerlabs.com</a> to
+        use our 3D printers and other available tools.
       </>
     ),
   },
