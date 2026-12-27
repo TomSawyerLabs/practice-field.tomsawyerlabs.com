@@ -351,7 +351,7 @@ export default function Rules() {
               <SiteMap />
               <figcaption>
                 <span>Not to scale</span> {/* Just below the gate. */}
-                <strong>Don’t park outside</strong>
+                <strong>Avoid parking outside</strong>
               </figcaption>
             </figure>
           </div>

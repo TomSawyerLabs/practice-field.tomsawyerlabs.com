@@ -885,6 +885,8 @@ h3 + p,
 }
 
 .map-panel figcaption strong {
+  /* Stays on the right if it wraps. */
+  margin-left: auto;
   color: var(--ink);
   font-weight: 600;
 }
