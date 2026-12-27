@@ -349,7 +349,10 @@ export default function Rules() {
 
             <figure className="map-panel">
               <SiteMap />
-              <figcaption>Not to scale</figcaption>
+              <figcaption>
+                <span>Not to scale</span> {/* Just below the gate. */}
+                <strong>Don’t park outside</strong>
+              </figcaption>
             </figure>
           </div>
         </section>

@@ -878,7 +878,15 @@ h3 + p,
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--ink-muted);
-  text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  justify-content: space-between;
+}
+
+.map-panel figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Footer */
