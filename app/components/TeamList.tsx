@@ -43,13 +43,17 @@ function Logo({ number, tone }: { number: number; tone?: LogoTone }) {
   );
 }
 
-/** The teams that use the field. Each one opens the team's site in a new tab. */
+/** The house teams. Each one opens the team's site in a new tab. */
 export function TeamList() {
   return (
     <div id="teams" className="teams">
-      <h3 id="teams-title">Teams that use the field</h3>
+      <h3 id="teams-title">House teams</h3>
+      <p>
+        The teams pitching in on the field this year. They can bring buddy
+        teams, too.
+      </p>
       <ul className="team-list" aria-labelledby="teams-title">
-        {TEAMS.map(({ number, name, city, url, glow, logoTone }) => (
+        {TEAMS.map(({ number, name, city, url, hometown, glow, logoTone }) => (
           <li key={number}>
             <a
               className="team"
@@ -72,6 +76,11 @@ export function TeamList() {
                 </span>{" "}
                 <span className="team-name">{name}</span>{" "}
                 <span className="team-city">{city}</span>{" "}
+                {hometown && (
+                  <>
+                    <span className="team-tag">Hometown team</span>{" "}
+                  </>
+                )}
                 <span className="visually-hidden">(opens in a new tab)</span>
               </span>
             </a>
