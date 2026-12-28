@@ -167,8 +167,12 @@ export default function Home() {
               <h3>Join in the fall</h3>
             </div>
             <div className="note">
-              <h3>Cost</h3>
-              <p>There is no cost to use the field.</p>
+              <h3>Everyone pitches in</h3>
+              <p>
+                The field is a group effort, with no fee to use it. Each team
+                usually builds a field element. If you see something that needs
+                doing, jump in and do it.
+              </p>
             </div>
           </div>
           <figure className="home-figure home-feature-media">
