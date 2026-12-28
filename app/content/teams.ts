@@ -2,7 +2,7 @@ export interface Team {
   number: number;
   name: string;
   city: string;
-  /** The team's own site. Its logo is app/images/teams/<number>.png. */
+  /** The team's own site. Its logo is app/images/teams/<number>.png, and <number>-dark.png in dark mode if the team has one. */
   url: string;
   /** How to recolor a logo that wouldn't show on the page in one of the modes. */
   logoTone?: LogoTone;
@@ -13,7 +13,7 @@ export interface Team {
  * - white: a white logo, dark in light mode
  * - pale: a cream logo, toast brown in light mode
  * - bright: a yellow logo, deeper in light mode
- * - dark: a black or slate logo, light in dark mode
+ * - dark: a black logo, light in dark mode
  * - navy: a navy logo, a lighter blue in dark mode
  * - outline: a full-color logo with dark edges, outlined in dark mode
  */
@@ -124,7 +124,6 @@ export const TEAMS: Team[] = [
     name: "Antares",
     city: "Mountain View",
     url: "https://team6962.com/",
-    logoTone: "dark",
   },
   {
     number: 9400,

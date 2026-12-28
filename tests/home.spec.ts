@@ -46,12 +46,25 @@ test.describe("Home page", () => {
       );
       await expect(team).toHaveAttribute("href", url);
       await expect(team).toHaveAttribute("target", "_blank");
-      const logo = team.locator("img");
+      const logo = team.locator("img").filter({ visible: true });
+      await expect(logo).toHaveCount(1);
       await logo.scrollIntoViewIfNeeded();
       await expect
         .poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth))
         .toBeGreaterThan(0);
     }
+  });
+
+  test("shows Antares's gold star only in dark mode", async ({ page }) => {
+    const antares = page.locator('.team[href="https://team6962.com/"]');
+    const blue = antares.locator(".team-logo-on-light");
+    const gold = antares.locator(".team-logo-on-dark");
+    await page.emulateMedia({ colorScheme: "light" });
+    await expect(blue).toBeVisible();
+    await expect(gold).toBeHidden();
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(gold).toBeVisible();
+    await expect(blue).toBeHidden();
   });
 
   test("shows the field photos and a clip", async ({ page }) => {

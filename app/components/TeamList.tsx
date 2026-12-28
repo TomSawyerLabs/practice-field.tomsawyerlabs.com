@@ -1,6 +1,6 @@
 import type { Picture as PictureData } from "vite-imagetools";
 import { Picture } from "~/components/Picture";
-import { TEAMS } from "~/content/teams";
+import { TEAMS, type LogoTone } from "~/content/teams";
 
 const LOGOS = import.meta.glob<PictureData>("../images/teams/*.png", {
   eager: true,
@@ -14,6 +14,34 @@ function logo(number: number): PictureData {
   return found;
 }
 
+/** The team's own logo for dark backgrounds, if it has one. */
+function darkLogo(number: number): PictureData | undefined {
+  return LOGOS[`../images/teams/${number}-dark.png`];
+}
+
+function Logo({ number, tone }: { number: number; tone?: LogoTone }) {
+  const dark = darkLogo(number);
+  if (dark) {
+    // CSS shows one of them. The browser doesn't load the hidden one.
+    return (
+      <span className="team-logo">
+        <Picture
+          src={logo(number)}
+          alt=""
+          sizes="88px"
+          className="team-logo-on-light"
+        />
+        <Picture src={dark} alt="" sizes="88px" className="team-logo-on-dark" />
+      </span>
+    );
+  }
+  return (
+    <span className={tone ? `team-logo team-logo-${tone}` : "team-logo"}>
+      <Picture src={logo(number)} alt="" sizes="88px" />
+    </span>
+  );
+}
+
 /** The teams that use the field. Each one opens the team's site in a new tab. */
 export function TeamList() {
   return (
@@ -23,13 +51,7 @@ export function TeamList() {
         {TEAMS.map(({ number, name, city, url, logoTone }) => (
           <li key={number}>
             <a className="team" href={url} target="_blank" rel="noopener">
-              <span
-                className={
-                  logoTone ? `team-logo team-logo-${logoTone}` : "team-logo"
-                }
-              >
-                <Picture src={logo(number)} alt="" sizes="88px" />
-              </span>
+              <Logo number={number} tone={logoTone} />
               <span className="team-text">
                 <span className="team-number">
                   {number}
