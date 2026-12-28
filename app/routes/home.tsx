@@ -158,13 +158,11 @@ export default function Home() {
             <div className="note">
               <h3>How to get started</h3>
               <p>
-                If you know one of <a href="#teams">the teams below</a>, contact
-                them. Otherwise, <a href="#interest">send us a message</a> or
-                email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                New teams join in the fall. If you know one of{" "}
+                <a href="#teams">the teams below</a>, contact them. Otherwise,{" "}
+                <a href="#interest">send us a message</a> or email{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
-            </div>
-            <div className="note">
-              <h3>Join in the fall</h3>
             </div>
             <div className="note">
               <h3>Everyone pitches in</h3>
