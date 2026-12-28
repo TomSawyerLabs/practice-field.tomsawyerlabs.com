@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Picture as PictureData } from "vite-imagetools";
 import { Picture } from "~/components/Picture";
 import { TEAMS, type LogoTone } from "~/content/teams";
@@ -48,9 +49,15 @@ export function TeamList() {
     <div id="teams" className="teams">
       <h3 id="teams-title">Teams that use the field</h3>
       <ul className="team-list" aria-labelledby="teams-title">
-        {TEAMS.map(({ number, name, city, url, logoTone }) => (
+        {TEAMS.map(({ number, name, city, url, glow, logoTone }) => (
           <li key={number}>
-            <a className="team" href={url} target="_blank" rel="noopener">
+            <a
+              className="team"
+              href={url}
+              target="_blank"
+              rel="noopener"
+              style={{ "--team-glow": glow } as CSSProperties}
+            >
               <Logo number={number} tone={logoTone} />
               <span className="team-text">
                 <span className="team-number">
