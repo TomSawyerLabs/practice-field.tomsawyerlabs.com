@@ -1166,7 +1166,7 @@ h3 + p,
 .team-list {
   display: grid;
   gap: 1rem;
-  margin-top: 0.75rem;
+  margin-top: 1.25rem;
   padding: 0;
   list-style: none;
 }
@@ -1174,7 +1174,7 @@ h3 + p,
 .team {
   display: flex;
   gap: 0.875rem;
-  align-items: center;
+  align-items: flex-start;
   height: 100%;
   padding: 0.25rem 0;
   color: var(--ink);

@@ -37,7 +37,7 @@ test.describe("Home page", () => {
   });
 
   test("lists the teams, each opening its own site", async ({ page }) => {
-    const teams = page.locator("#teams").getByRole("link");
+    const teams = page.locator("#teams .team-list").getByRole("link");
     await expect(teams).toHaveCount(TEAMS.length);
     for (const [index, { number, name, url }] of TEAMS.entries()) {
       const team = teams.nth(index);

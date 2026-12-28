@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Link } from "react-router";
 import type { Picture as PictureData } from "vite-imagetools";
 import { Picture } from "~/components/Picture";
 import { TEAMS, type LogoTone } from "~/content/teams";
@@ -49,8 +50,8 @@ export function TeamList() {
     <div id="teams" className="teams">
       <h3 id="teams-title">House teams</h3>
       <p>
-        The teams pitching in on the field this year. They can bring buddy
-        teams, too.
+        The teams pitching in on the field this year. They can bring{" "}
+        <Link to="/rules#scheduling">buddy teams</Link>, too.
       </p>
       <ul className="team-list" aria-labelledby="teams-title">
         {TEAMS.map(({ number, name, city, url, hometown, glow, logoTone }) => (
