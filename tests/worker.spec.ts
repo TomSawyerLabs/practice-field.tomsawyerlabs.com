@@ -86,6 +86,11 @@ test("takes a phone number or an email address, but not neither", async () => {
   expect(shown).toBe(`Pat Example\nPhone: ${phone}\nTeam: 9999`);
 });
 
+test("takes a short phone number with a country code", async () => {
+  const phone = "+298 555 010";
+  expect((await post({ ...form, phone })).status).toBe(200);
+});
+
 test("an email address can't add to its link", async () => {
   await post({ ...form, email: "a?bcc=x%26@team.example" });
   const [facts] = calls[1].body.blocks[0].elements;
@@ -117,7 +122,11 @@ test("refuses bad input before calling anyone", async () => {
     { ...form, email: "nope" },
     { ...form, email: "a@b.example|<!channel>" },
     { ...form, phone: "555" },
+    { ...form, phone: "555-0100" },
+    { ...form, phone: "555-0100 x123" },
+    { ...form, phone: "call 650-555-0100" },
     { ...form, team: "abc" },
+    { ...form, team: "123456" },
     { ...form, name: 5 },
   ]) {
     expect((await post(body)).status, JSON.stringify(body)).toBe(400);

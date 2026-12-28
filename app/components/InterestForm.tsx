@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type InputEvent,
+} from "react";
 import {
   Button,
   FieldError,
@@ -12,6 +18,8 @@ import {
 import {
   INTEREST_PATH,
   LIMITS,
+  cleanPhone,
+  cleanTeam,
   isEmail,
   isPhone,
   isTeamNumber,
@@ -28,6 +36,8 @@ function Field({
   missing,
   eitherOr,
   multiline,
+  placeholder,
+  clean,
   validate,
   ...props
 }: Omit<TextFieldProps, "children" | "name"> & {
@@ -38,14 +48,37 @@ function Field({
   /** One of two fields to fill in, so not marked optional. */
   eitherOr?: boolean;
   multiline?: boolean;
+  /** An example of what to type. */
+  placeholder?: string;
+  /** Drops the characters the field doesn't take, as they're typed or pasted. */
+  clean?: (value: string) => string;
 }) {
+  const accepted = useRef("");
+
+  // Runs before the field's own onChange, which then reads the cleaned value.
+  function cleanInput(event: InputEvent<HTMLInputElement>) {
+    if (!clean) return;
+    const input = event.currentTarget;
+    const cleaned = clean(input.value);
+    // One digit too many is refused, not cut from the end.
+    const next = cleaned.length > LIMITS[name] ? accepted.current : cleaned;
+    accepted.current = next;
+    if (next === input.value) return;
+    const afterCaret =
+      input.value.length - (input.selectionStart ?? input.value.length);
+    input.value = next;
+    const caret = Math.max(0, next.length - afterCaret);
+    input.setSelectionRange(caret, caret);
+  }
+
   return (
     <TextField
       {...props}
       name={name}
       isRequired={missing !== undefined}
       aria-describedby={eitherOr ? "interest-either" : undefined}
-      maxLength={LIMITS[name]}
+      // The browser would cut a paste to length before it's cleaned.
+      maxLength={clean ? undefined : LIMITS[name]}
       // The browser counts spaces as an answer.
       validate={(value) =>
         missing !== undefined && value && !value.trim()
@@ -62,7 +95,11 @@ function Field({
           <span className="field-optional"> (optional)</span>
         )}
       </Label>
-      {multiline ? <TextArea rows={5} /> : <Input />}
+      {multiline ? (
+        <TextArea rows={5} />
+      ) : (
+        <Input placeholder={placeholder} onInput={cleanInput} />
+      )}
       <FieldError className="field-error">
         {({ validationDetails, validationErrors }) =>
           validationDetails.valueMissing ? missing : validationErrors.join(" ")
@@ -144,6 +181,7 @@ export function InterestForm() {
           name="team"
           label="FRC team number"
           inputMode="numeric"
+          clean={cleanTeam}
           validate={(value) =>
             !value.trim() || isTeamNumber(value)
               ? null
@@ -155,6 +193,7 @@ export function InterestForm() {
           name="email"
           label="Mentor’s email"
           type="email"
+          placeholder="name@example.org"
           autoComplete="email"
           value={email}
           onChange={setEmail}
@@ -163,15 +202,15 @@ export function InterestForm() {
             if (value.trim()) {
               return isEmail(value) ? null : "Enter a full email address.";
             }
-            return hasPhone
-              ? null
-              : "Enter an email address or a phone number.";
+            return hasPhone ? null : "Enter an email or phone number.";
           }}
         />
         <Field
           name="phone"
           label="Mentor’s phone number"
           type="tel"
+          placeholder="(650) 555-0100"
+          clean={cleanPhone}
           autoComplete="tel"
           value={phone}
           onChange={(value) => {

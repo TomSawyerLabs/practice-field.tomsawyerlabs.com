@@ -25,9 +25,32 @@ export function isEmail(value: string): boolean {
   return EMAIL.test(value.trim());
 }
 
-// Any country's format, and an extension, as long as it has enough digits.
+/** Drops all but digits. */
+export function cleanTeam(value: string): string {
+  return value.replace(/\D/g, "");
+}
+
+/**
+ * Drops all but digits and the marks people write between them. An "x" stays
+ * after a full number, for an extension: without it, "555-0100x12" would turn
+ * into a different number.
+ */
+export function cleanPhone(value: string): string {
+  const keep = (part: string) =>
+    part.replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[^\d\s()+./-]/g, "");
+  // Not the "x" inside a word, such as "text".
+  const extended = /^((?:\D*\d){7}(?:.*?[^a-z])??)(?:ext|x)(.*)$/is.exec(value);
+  if (!extended) return keep(value).trimStart();
+  const [, number, extension] = extended;
+  return `${keep(number).trimStart()}x${extension.replace(/\D/g, "")}`;
+}
+
+// Any country's format, and an extension. Ten digits catches a missing area code;
+// with a country code, some countries' numbers are shorter.
 export function isPhone(value: string): boolean {
-  return value.replace(/\D/g, "").length >= 7;
+  const phone = value.trim();
+  const digits = phone.split("x")[0].replace(/\D/g, "").length;
+  return cleanPhone(phone) === phone && digits >= (phone[0] === "+" ? 7 : 10);
 }
 
 export function isTeamNumber(value: string): boolean {

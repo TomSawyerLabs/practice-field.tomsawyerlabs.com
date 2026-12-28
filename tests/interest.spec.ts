@@ -57,17 +57,75 @@ test("sends what was typed and says so", async ({ page }) => {
 test("points out missing and invalid fields", async ({ page }) => {
   await send(page).click();
   await expect(page.getByText("Enter your name.")).toBeVisible();
-  await expect(
-    page.getByText("Enter an email address or a phone number."),
-  ).toBeVisible();
+  await expect(page.getByText("Enter an email or phone number.")).toBeVisible();
   await expect(page.getByText("Enter a message.")).toBeVisible();
   await expect(page.getByLabel("Mentor’s name")).toBeFocused();
   await fill(page);
   await page.getByLabel("Mentor’s phone number").fill("555");
-  await page.getByLabel("FRC team number").fill("abc");
+  await page.getByLabel("Mentor’s email").fill("pat");
   await send(page).click();
   await expect(page.getByText("Enter a full phone number.")).toBeVisible();
-  await expect(page.getByText("Enter only the number.")).toBeVisible();
+  await expect(page.getByText("Enter a full email address.")).toBeVisible();
+});
+
+test("shows what an email address and a phone number look like", async ({
+  page,
+}) => {
+  await expect(page.getByLabel("Mentor’s email")).toHaveAttribute(
+    "placeholder",
+    "name@example.org",
+  );
+  await expect(page.getByLabel("Mentor’s phone number")).toHaveAttribute(
+    "placeholder",
+    "(650) 555-0100",
+  );
+});
+
+test("takes only a team number of up to five digits", async ({ page }) => {
+  const team = page.getByLabel("FRC team number");
+  await team.pressSequentially("a1b2 3-45");
+  await expect(team).toHaveValue("12345");
+  // One too many is refused wherever it's typed.
+  await team.press("Home");
+  await team.pressSequentially("9");
+  await expect(team).toHaveValue("12345");
+  // fill() enters it all at once, as a paste does.
+  await team.fill("Team 9999");
+  await expect(team).toHaveValue("9999");
+  await team.fill("");
+  await expect(team).toHaveValue("");
+});
+
+test("takes a phone number with separators, but no letters", async ({
+  page,
+}) => {
+  const phone = page.getByLabel("Mentor’s phone number");
+  for (const number of [
+    "6505550100",
+    "(650) 555-0100",
+    "650.555.0100",
+    "+1 650-555-0100",
+  ]) {
+    await phone.fill("");
+    await phone.pressSequentially(number);
+    await expect(phone).toHaveValue(number);
+  }
+  await phone.fill("");
+  await phone.pressSequentially("call 650-abc555-0100");
+  await expect(phone).toHaveValue("650-555-0100");
+  await phone.fill("Cell: 650-555-0100 ext. 12");
+  await expect(phone).toHaveValue("650-555-0100 x12");
+  await phone.fill("650\u2011555\u20130100 (text)");
+  await expect(phone).toHaveValue("650-555-0100 ()");
+});
+
+test("keeps the cursor in place when it drops a letter", async ({ page }) => {
+  const phone = page.getByLabel("Mentor’s phone number");
+  await phone.fill("650-0100");
+  await phone.press("Home");
+  for (let i = 0; i < 4; i++) await phone.press("ArrowRight");
+  await phone.pressSequentially("a555b-");
+  await expect(phone).toHaveValue("650-555-0100");
 });
 
 test("takes a phone number instead of an email address", async ({ page }) => {
@@ -79,7 +137,7 @@ test("takes a phone number instead of an email address", async ({ page }) => {
   await fill(page);
   await page.getByLabel("Mentor’s email").fill("");
   await send(page).click();
-  const either = page.getByText("Enter an email address or a phone number.");
+  const either = page.getByText("Enter an email or phone number.");
   await expect(either).toBeVisible();
   expect(body).toBeUndefined();
   const phone = page.getByLabel("Mentor’s phone number");
@@ -115,9 +173,9 @@ test("doesn't take spaces for an answer", async ({ page }) => {
 
 test("sends the first click after a mistake", async ({ page }) => {
   // The mistake shows as the click leaves the field; the button mustn't move.
-  await page.getByLabel("FRC team number").fill("abc");
+  await page.getByLabel("Mentor’s phone number").fill("555");
   await send(page).click();
-  await expect(page.getByText("Enter only the number.")).toBeVisible();
+  await expect(page.getByText("Enter a full phone number.")).toBeVisible();
   await expect(page.getByText("Enter your name.")).toBeVisible();
 });
 
