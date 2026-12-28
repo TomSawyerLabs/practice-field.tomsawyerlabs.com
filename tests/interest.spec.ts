@@ -68,9 +68,11 @@ test("points out missing and invalid fields", async ({ page }) => {
   await expect(page.getByText("Enter a full email address.")).toBeVisible();
 });
 
-test("shows what an email address and a phone number look like", async ({
-  page,
-}) => {
+test("shows what the answers look like", async ({ page }) => {
+  await expect(page.getByLabel("FRC team number")).toHaveAttribute(
+    "placeholder",
+    "####",
+  );
   await expect(page.getByLabel("Mentor’s email")).toHaveAttribute(
     "placeholder",
     "name@example.org",

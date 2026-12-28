@@ -181,6 +181,7 @@ export function InterestForm() {
           name="team"
           label="FRC team number"
           inputMode="numeric"
+          placeholder="####"
           clean={cleanTeam}
           validate={(value) =>
             !value.trim() || isTeamNumber(value)

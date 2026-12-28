@@ -1375,6 +1375,15 @@ h3 + p,
   font: inherit;
 }
 
+/* As long as their answers, with room for an extension on the phone number. */
+.field-team input {
+  max-width: 6rem;
+}
+
+.field-phone input {
+  max-width: 15rem;
+}
+
 .field input::placeholder {
   color: var(--placeholder);
   opacity: 1;
@@ -1548,7 +1557,7 @@ h3 + p,
   }
 
   .interest-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) 15rem;
   }
 
   .field-knows,
