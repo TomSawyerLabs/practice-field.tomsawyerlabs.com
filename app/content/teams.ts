@@ -4,9 +4,26 @@ export interface Team {
   city: string;
   /** The team's own site. Its logo is app/images/teams/<number>.png. */
   url: string;
-  /** For a white or pale logo, which wouldn't show on the usual white. */
-  darkLogo?: boolean;
+  /** How to recolor a logo that wouldn't show on the page in one of the modes. */
+  logoTone?: LogoTone;
 }
+
+/**
+ * The page's background shows through every logo. Styles are in global.css.
+ * - white: a white logo, dark in light mode
+ * - pale: a cream logo, toast brown in light mode
+ * - bright: a yellow logo, deeper in light mode
+ * - dark: a black or slate logo, light in dark mode
+ * - navy: a navy logo, a lighter blue in dark mode
+ * - outline: a full-color logo with dark edges, outlined in dark mode
+ */
+export type LogoTone =
+  | "white"
+  | "pale"
+  | "bright"
+  | "dark"
+  | "navy"
+  | "outline";
 
 /** The teams that use the field: ChurroBots first, then by number. */
 export const TEAMS: Team[] = [
@@ -15,7 +32,7 @@ export const TEAMS: Team[] = [
     name: "ChurroBots",
     city: "East Palo Alto",
     url: "https://www.churrobots.org/",
-    darkLogo: true,
+    logoTone: "bright",
   },
   {
     number: 100,
@@ -28,13 +45,14 @@ export const TEAMS: Team[] = [
     name: "Eaglestrike",
     city: "Los Altos",
     url: "https://team114.org/",
-    darkLogo: true,
+    logoTone: "white",
   },
   {
     number: 751,
     name: "barn2robotics",
     city: "Portola Valley",
     url: "https://www.team751.com/",
+    logoTone: "dark",
   },
   {
     number: 766,
@@ -47,7 +65,7 @@ export const TEAMS: Team[] = [
     name: "Aragon Robotics",
     city: "San Mateo",
     url: "https://www.aragonrobotics.org/",
-    darkLogo: true,
+    logoTone: "white",
   },
   {
     number: 1700,
@@ -72,20 +90,21 @@ export const TEAMS: Team[] = [
     name: "Gear Heads",
     city: "Saratoga",
     url: "https://team2813.com/",
+    logoTone: "navy",
   },
   {
     number: 2854,
     name: "The Prototypes",
     city: "San Jose",
     url: "https://evhsrobotics.github.io/",
-    darkLogo: true,
+    logoTone: "white",
   },
   {
     number: 5940,
     name: "BREAD",
     city: "Redwood City",
     url: "https://www.team5940.org/",
-    darkLogo: true,
+    logoTone: "pale",
   },
   {
     number: 6036,
@@ -98,12 +117,14 @@ export const TEAMS: Team[] = [
     name: "Popcorn Penguins",
     city: "Los Altos",
     url: "https://www.popcornpenguins.com/",
+    logoTone: "outline",
   },
   {
     number: 6962,
     name: "Antares",
     city: "Mountain View",
     url: "https://team6962.com/",
+    logoTone: "dark",
   },
   {
     number: 9400,
