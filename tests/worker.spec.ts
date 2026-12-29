@@ -68,12 +68,12 @@ test("checks the visitor, then posts to Slack", async () => {
 });
 
 test("posts only what was filled in", async () => {
-  const phone = "+1 650-555-0100 x12";
+  const phone = "650.555.0100 x12";
   await post({ ...form, phone, team: "", knows: "Team 9998" });
   const [facts] = calls[1].body.blocks[0].elements;
   const shown = facts.elements.map((element: any) => element.text).join("");
   expect(shown).toBe(
-    `Pat Example\npat@team.example\nPhone: ${phone}\nKnows: Team 9998`,
+    `Pat Example\npat@team.example\nPhone: +1 (650) 555-0100 x12\nKnows: Team 9998`,
   );
 });
 
@@ -83,7 +83,7 @@ test("takes a phone number or an email address, but not neither", async () => {
   expect((await post({ ...form, email: "", phone })).status).toBe(200);
   const [facts] = calls[1].body.blocks[0].elements;
   const shown = facts.elements.map((element: any) => element.text).join("");
-  expect(shown).toBe(`Pat Example\nPhone: ${phone}\nTeam: 9999`);
+  expect(shown).toBe(`Pat Example\nPhone: +1 (650) 555-0100\nTeam: 9999`);
 });
 
 test("takes a short phone number with a country code", async () => {
@@ -124,7 +124,8 @@ test("refuses bad input before calling anyone", async () => {
     { ...form, phone: "555" },
     { ...form, phone: "555-0100" },
     { ...form, phone: "555-0100 x123" },
-    { ...form, phone: "call 650-555-0100" },
+    { ...form, phone: "+1 (650) 555-010" },
+    { ...form, phone: "+1 (650) 555-01009" },
     { ...form, team: "abc" },
     { ...form, team: "123456" },
     { ...form, name: 5 },

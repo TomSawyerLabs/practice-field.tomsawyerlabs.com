@@ -18,8 +18,8 @@ import {
 import {
   INTEREST_PATH,
   LIMITS,
-  cleanPhone,
   cleanTeam,
+  formatPhone,
   isEmail,
   isPhone,
   isTeamNumber,
@@ -50,8 +50,8 @@ function Field({
   multiline?: boolean;
   /** An example of what to type. */
   placeholder?: string;
-  /** Drops the characters the field doesn't take, as they're typed or pasted. */
-  clean?: (value: string) => string;
+  /** Tidies the answer as it's typed or pasted. Undefined refuses the change. */
+  clean?: (value: string, previous: string) => string | undefined;
 }) {
   const accepted = useRef("");
 
@@ -59,16 +59,47 @@ function Field({
   function cleanInput(event: InputEvent<HTMLInputElement>) {
     if (!clean) return;
     const input = event.currentTarget;
-    const cleaned = clean(input.value);
+    const caret = input.selectionStart ?? input.value.length;
+    let before = input.value.slice(0, caret);
+    let after = input.value.slice(caret);
+    // What's typed before a phone number's +1 goes after it.
+    if (
+      before &&
+      accepted.current.startsWith("+1") &&
+      /^\+?1( |$)/.test(after)
+    ) {
+      before = `+1${before.replace("+", "")}`;
+      after = after.replace(/^\+?1/, "");
+    }
+    // Deleting a mark that cleaning puts back deletes the digit past it, except
+    // the first, the country code.
+    if (clean(input.value, accepted.current) === accepted.current) {
+      const { inputType } = event.nativeEvent;
+      if (inputType === "deleteContentBackward") {
+        before = before.replace(/^(.*[\dx].*)[\dx]([^\dx]*)$/, "$1$2");
+      } else if (inputType === "deleteContentForward") {
+        after = after.replace(/[\dx]/, "");
+      }
+    }
+    const cleaned = clean(before + after, accepted.current);
     // One digit too many is refused, not cut from the end.
-    const next = cleaned.length > LIMITS[name] ? accepted.current : cleaned;
+    const next =
+      cleaned === undefined || cleaned.length > LIMITS[name]
+        ? accepted.current
+        : cleaned;
     accepted.current = next;
     if (next === input.value) return;
-    const afterCaret =
-      input.value.length - (input.selectionStart ?? input.value.length);
     input.value = next;
-    const caret = Math.max(0, next.length - afterCaret);
-    input.setSelectionRange(caret, caret);
+    // Keep the same digits after the cursor.
+    const count = (text: string) => text.replace(/[^\dx]/g, "").length;
+    let position = next.length;
+    if (after) {
+      while (position > 0 && count(next.slice(position)) < count(after)) {
+        position--;
+      }
+      while (position > 0 && /[^\dx]/.test(next[position - 1])) position--;
+    }
+    input.setSelectionRange(position, position);
   }
 
   return (
@@ -210,8 +241,8 @@ export function InterestForm() {
           name="phone"
           label="Mentor’s phone number"
           type="tel"
-          placeholder="(650) 555-0100"
-          clean={cleanPhone}
+          placeholder="+1 (650) 555-0100"
+          clean={formatPhone}
           autoComplete="tel"
           value={phone}
           onChange={(value) => {
