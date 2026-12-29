@@ -69,11 +69,11 @@ test("checks the visitor, then posts to Slack", async () => {
 
 test("posts only what was filled in", async () => {
   const phone = "650.555.0100 x12";
-  await post({ ...form, phone, team: "", knows: "Team 9998" });
+  await post({ ...form, phone, email: "", knows: "Team 9998" });
   const [facts] = calls[1].body.blocks[0].elements;
   const shown = facts.elements.map((element: any) => element.text).join("");
   expect(shown).toBe(
-    `Pat Example\npat@team.example\nPhone: +1 (650) 555-0100 x12\nKnows: Team 9998`,
+    `Pat Example\nPhone: +1 (650) 555-0100 x12\nTeam: 9999\nKnows: Team 9998`,
   );
 });
 
@@ -126,6 +126,7 @@ test("refuses bad input before calling anyone", async () => {
     { ...form, phone: "555-0100 x123" },
     { ...form, phone: "+1 (650) 555-010" },
     { ...form, phone: "+1 (650) 555-01009" },
+    { ...form, team: " " },
     { ...form, team: "abc" },
     { ...form, team: "123456" },
     { ...form, name: 5 },

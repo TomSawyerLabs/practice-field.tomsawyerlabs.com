@@ -19,6 +19,7 @@ async function fakeTurnstile(page: Page, answer: string) {
 
 async function fill(page: Page) {
   await page.getByLabel("Mentor’s name").fill("Pat Example");
+  await page.getByLabel("FRC team number").fill("9999");
   await page.getByLabel("Mentor’s email").fill("pat@team.example");
   await page.getByLabel("Message").fill("Hello");
 }
@@ -39,7 +40,6 @@ test("sends what was typed and says so", async ({ page }) => {
   });
   await fill(page);
   await page.getByLabel("Mentor’s phone number").fill("(650) 555-0100");
-  await page.getByLabel("FRC team number").fill("9999");
   await send(page).click();
   await expect(page.getByText("Message sent.")).toBeVisible();
   await expect(page.locator(".interest-sent")).toBeFocused();
@@ -57,6 +57,7 @@ test("sends what was typed and says so", async ({ page }) => {
 test("points out missing and invalid fields", async ({ page }) => {
   await send(page).click();
   await expect(page.getByText("Enter your name.")).toBeVisible();
+  await expect(page.getByText("Enter your team number.")).toBeVisible();
   await expect(page.getByText("Enter an email or phone number.")).toBeVisible();
   await expect(page.getByText("Enter a message.")).toBeVisible();
   await expect(page.getByLabel("Mentor’s name")).toBeFocused();

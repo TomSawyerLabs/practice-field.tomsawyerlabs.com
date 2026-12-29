@@ -143,16 +143,14 @@ function slackMessage(interest: Interest) {
   if (interest.phone) {
     facts.push(text("\n"), bold("Phone: "), text(interest.phone));
   }
-  if (interest.team) {
-    facts.push(
-      text("\n"),
-      bold("Team: "),
-      link(
-        `https://www.thebluealliance.com/team/${Number(interest.team)}`,
-        interest.team,
-      ),
-    );
-  }
+  facts.push(
+    text("\n"),
+    bold("Team: "),
+    link(
+      `https://www.thebluealliance.com/team/${Number(interest.team)}`,
+      interest.team,
+    ),
+  );
   if (interest.knows) {
     facts.push(text("\n"), bold("Knows: "), text(interest.knows));
   }

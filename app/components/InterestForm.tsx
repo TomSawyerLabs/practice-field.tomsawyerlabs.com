@@ -214,6 +214,7 @@ export function InterestForm() {
           inputMode="numeric"
           placeholder="####"
           clean={cleanTeam}
+          missing="Enter your team number."
           validate={(value) =>
             !value.trim() || isTeamNumber(value)
               ? null

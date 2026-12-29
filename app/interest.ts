@@ -16,7 +16,7 @@ export type InterestField = keyof typeof LIMITS;
 export type Interest = Record<InterestField, string>;
 
 // And an email address or a phone number.
-const REQUIRED: readonly InterestField[] = ["name", "message"];
+const REQUIRED: readonly InterestField[] = ["name", "team", "message"];
 
 // Loose on purpose: a reply is the real test of an address.
 const EMAIL = /^[^\s@<>|&]+@[^\s@<>|&]+\.[^\s@<>|&]+$/;
@@ -112,6 +112,6 @@ export function parseInterest(data: unknown): Interest | undefined {
   if (!result.email && !result.phone) return undefined;
   if (result.email && !isEmail(result.email)) return undefined;
   if (result.phone && !isPhone(result.phone)) return undefined;
-  if (result.team && !isTeamNumber(result.team)) return undefined;
+  if (!isTeamNumber(result.team)) return undefined;
   return result;
 }
