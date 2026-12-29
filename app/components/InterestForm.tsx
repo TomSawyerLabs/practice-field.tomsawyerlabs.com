@@ -1,4 +1,5 @@
 import {
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -8,9 +9,11 @@ import {
 import {
   Button,
   FieldError,
+  FieldErrorContext,
   Form,
   Input,
   Label,
+  Text,
   TextArea,
   TextField,
   type TextFieldProps,
@@ -18,6 +21,7 @@ import {
 import {
   INTEREST_PATH,
   LIMITS,
+  TEAM_PATH,
   cleanTeam,
   formatPhone,
   isEmail,
@@ -29,6 +33,48 @@ import { CONTACT_EMAIL } from "~/site";
 import { humanToken, loadTurnstile } from "~/turnstile";
 
 const SEND_TIMEOUT_MS = 30_000;
+// Long enough not to look up each digit on the way to the whole number.
+const LOOKUP_DELAY_MS = 400;
+
+/** Whose team number it is, or "" until that's known. */
+function useTeamName(number: string): string {
+  const [found, setFound] = useState({ number: "", says: "" });
+  useEffect(() => {
+    if (!isTeamNumber(number)) return;
+    const stop = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(TEAM_PATH + number, {
+          signal: stop.signal,
+        });
+        if (!response.ok) return;
+        const { name } = (await response.json()) as { name: string | null };
+        if (stop.signal.aborted) return;
+        setFound({
+          number,
+          says: name ?? "Team not found. You can still send.",
+        });
+      } catch {
+        // Typed over, or offline. The form works without the name.
+      }
+    }, LOOKUP_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+      stop.abort();
+    };
+  }, [number]);
+  return found.number === number ? found.says : "";
+}
+
+/** Empty while an error shows, so a screen reader doesn't read both. */
+function FieldHint({ children }: { children: string }) {
+  const error = useContext(FieldErrorContext);
+  return (
+    <Text slot="description" className="field-hint" role="status">
+      {error?.isInvalid ? "" : children}
+    </Text>
+  );
+}
 
 function Field({
   name,
@@ -37,6 +83,7 @@ function Field({
   eitherOr,
   multiline,
   placeholder,
+  hint,
   clean,
   validate,
   ...props
@@ -50,6 +97,8 @@ function Field({
   multiline?: boolean;
   /** An example of what to type. */
   placeholder?: string;
+  /** What the answer means. "" until that's known. */
+  hint?: string;
   /** Tidies the answer as it's typed or pasted. Undefined refuses the change. */
   clean?: (value: string, previous: string) => string | undefined;
 }) {
@@ -131,6 +180,7 @@ function Field({
       ) : (
         <Input placeholder={placeholder} onInput={cleanInput} />
       )}
+      {hint !== undefined && <FieldHint>{hint}</FieldHint>}
       <FieldError className="field-error">
         {({ validationDetails, validationErrors }) =>
           validationDetails.valueMissing ? missing : validationErrors.join(" ")
@@ -148,6 +198,8 @@ export function InterestForm() {
   const [ready, setReady] = useState(false);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [team, setTeam] = useState("");
+  const teamName = useTeamName(team);
   const [emailKey, setEmailKey] = useState(0);
   const hasPhone = phone.trim() !== "";
   const human = useRef<HTMLDivElement>(null);
@@ -214,6 +266,9 @@ export function InterestForm() {
           inputMode="numeric"
           placeholder="####"
           clean={cleanTeam}
+          value={team}
+          onChange={setTeam}
+          hint={teamName}
           missing="Enter your team number."
           validate={(value) =>
             !value.trim() || isTeamNumber(value)
@@ -286,6 +341,13 @@ export function InterestForm() {
           </div>
         </div>
       </Form>
+      <p className="interest-credit">
+        Team names are{" "}
+        <a href="https://www.thebluealliance.com/">
+          powered by The Blue Alliance
+        </a>
+        .
+      </p>
     </>
   );
 }

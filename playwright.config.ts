@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const hosting = /(hosting|worker)\.spec\.ts$/;
+const hosting = /(hosting|worker|team)\.spec\.ts$/;
 
 export default defineConfig({
   testDir: "./tests",

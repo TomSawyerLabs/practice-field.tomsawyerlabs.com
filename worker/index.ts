@@ -1,10 +1,12 @@
-// Receives the interest form (interest.ts) and serves the site's video. Safari
-// only plays a video from a server that answers byte-range requests, and Workers
-// static assets sends the whole file instead. Every other path is a static asset
-// and never reaches this ("run_worker_first" in wrangler.jsonc).
+// Receives the interest form (interest.ts), looks up team numbers for it
+// (team.ts), and serves the site's video. Safari only plays a video from a
+// server that answers byte-range requests, and Workers static assets sends the
+// whole file instead. Every other path is a static asset and never reaches this
+// ("run_worker_first" in wrangler.jsonc).
 
-import { INTEREST_PATH } from "../app/interest";
+import { INTEREST_PATH, TEAM_PATH } from "../app/interest";
 import { handleInterest, type InterestEnv } from "./interest";
+import { handleTeam } from "./team";
 
 interface Env extends InterestEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -12,9 +14,9 @@ interface Env extends InterestEnv {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    if (new URL(request.url).pathname === INTEREST_PATH) {
-      return handleInterest(request, env);
-    }
+    const { pathname } = new URL(request.url);
+    if (pathname === INTEREST_PATH) return handleInterest(request, env);
+    if (pathname.startsWith(TEAM_PATH)) return handleTeam(request, env);
 
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 200) return asset;

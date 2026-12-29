@@ -28,6 +28,8 @@ const send = (page: Page) => page.getByRole("button", { name: "Send" });
 
 test.beforeEach(async ({ page }) => {
   await fakeTurnstile(page, 'options.callback("token")');
+  // No answer, as when The Blue Alliance is down.
+  await page.route("**/api/team/*", (route) => route.fulfill({ status: 503 }));
   await page.goto("/");
   await expect(send(page)).toBeEnabled();
 });
@@ -97,6 +99,66 @@ test("takes only a team number of up to five digits", async ({ page }) => {
   await expect(team).toHaveValue("9999");
   await team.fill("");
   await expect(team).toHaveValue("");
+});
+
+test("shows whose team number it is", async ({ page }) => {
+  const asked: string[] = [];
+  const names: Record<string, string> = {
+    "9998": "The Example Robotics Team of a Very Long Name Indeed",
+    "9999": "Example Robotics",
+  };
+  await page.route("**/api/team/*", (route) => {
+    const number = route.request().url().split("/").pop()!;
+    asked.push(number);
+    return route.fulfill({ json: { name: names[number] ?? null } });
+  });
+  const team = page.getByLabel("FRC team number");
+  const hint = page.locator(".field-team").getByRole("status");
+  const height = async () =>
+    (await page.locator(".field-team").boundingBox())!.height;
+  const before = await height();
+  await team.pressSequentially("9999");
+  await expect(hint).toHaveText("Example Robotics");
+  await expect(team).toHaveAccessibleDescription("Example Robotics");
+  expect(asked).toEqual(["9999"]);
+  // A long name doesn't move the rest of the form.
+  await team.fill("9998");
+  await expect(hint).toHaveText(names["9998"]);
+  expect(await height()).toBeCloseTo(before);
+  await team.fill("9");
+  await expect(hint).toHaveText("Team not found. You can still send.");
+  expect(await height()).toBeCloseTo(before);
+  // It isn't left showing for another number.
+  await team.fill("");
+  await expect(hint).toBeEmpty();
+  // An error takes its place until the field is left.
+  await send(page).click();
+  await expect(page.getByText("Enter your team number.")).toBeVisible();
+  await team.pressSequentially("9999");
+  await page.waitForResponse("**/api/team/9999");
+  await expect(hint).toBeEmpty();
+  await team.blur();
+  await expect(hint).toHaveText("Example Robotics");
+});
+
+test("sends a team number that can't be found or looked up", async ({
+  page,
+}) => {
+  await page.route("**/api/interest", (route) =>
+    route.fulfill({ json: { ok: true } }),
+  );
+  const hint = page.locator(".field-team").getByRole("status");
+  const lookup = page.waitForResponse("**/api/team/9999");
+  await fill(page);
+  expect((await lookup).status()).toBe(503);
+  await expect(hint).toBeEmpty();
+  await page.route("**/api/team/*", (route) =>
+    route.fulfill({ json: { name: null } }),
+  );
+  await page.getByLabel("FRC team number").fill("9998");
+  await expect(hint).toHaveText("Team not found. You can still send.");
+  await send(page).click();
+  await expect(page.getByText("Message sent.")).toBeVisible();
 });
 
 test("writes a US phone number the standard way", async ({ page }) => {

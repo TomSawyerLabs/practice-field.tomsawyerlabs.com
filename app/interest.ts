@@ -2,6 +2,8 @@
 // Worker that receives it (worker/interest.ts) both check against these.
 
 export const INTEREST_PATH = "/api/interest";
+/** Followed by a team number. */
+export const TEAM_PATH = "/api/team/";
 
 export const LIMITS = {
   name: 100,

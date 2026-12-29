@@ -166,3 +166,12 @@ test("the site hands the form's path to the Worker", async ({ request }) => {
   const typed = await request.post("/api/interest", { form: { name: "x" } });
   expect(typed.status()).toBe(415);
 });
+
+test("the site hands team lookups to the Worker", async ({ request }) => {
+  for (const path of ["/api/team/", "/api/team/abc", "/api/team/123456"]) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(404);
+    expect(await response.json()).toEqual({ error: "invalid" });
+  }
+  expect((await request.post("/api/team/9999")).status()).toBe(405);
+});

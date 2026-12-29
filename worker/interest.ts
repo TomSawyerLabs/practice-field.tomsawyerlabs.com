@@ -4,8 +4,9 @@
 // the page offers the contact address instead. Nothing here logs what was sent.
 
 import { parseInterest, type Interest } from "../app/interest";
+import { findTeam, type Team, type TeamEnv } from "./team";
 
-export interface InterestEnv {
+export interface InterestEnv extends TeamEnv {
   // Secrets, set on the production Worker only. Previews have neither, so a
   // form sent from one always fails.
   TURNSTILE_SECRET?: string;
@@ -96,10 +97,11 @@ export async function handleInterest(
     return reply(502, "human-unavailable");
   }
 
+  const team = await findTeam(interest.team, env);
   try {
     const response = await postJson(
       env.SLACK_INTEREST_WEBHOOK_URL,
-      slackMessage(interest),
+      slackMessage(interest, team),
     );
     if (!response.ok) {
       console.error(`Interest form: Slack answered ${response.status}`);
@@ -122,7 +124,7 @@ function escape(text: string): string {
 
 // One rich text block, as Slack makes for messages people type: line breaks show
 // and copy as typed. Its text is literal: no mentions, and no disguised links.
-function slackMessage(interest: Interest) {
+function slackMessage(interest: Interest, team: Team | null | undefined) {
   const text = (value: string) => ({ type: "text", text: value });
   const bold = (value: string) => ({ ...text(value), style: { bold: true } });
   const link = (url: string, value: string) => ({
@@ -143,14 +145,22 @@ function slackMessage(interest: Interest) {
   if (interest.phone) {
     facts.push(text("\n"), bold("Phone: "), text(interest.phone));
   }
-  facts.push(
-    text("\n"),
-    bold("Team: "),
-    link(
-      `https://www.thebluealliance.com/team/${Number(interest.team)}`,
-      interest.team,
-    ),
-  );
+  facts.push(text("\n"), bold("Team: "));
+  if (team === null) {
+    facts.push(text(`${interest.team} (not on The Blue Alliance)`));
+  } else {
+    facts.push(
+      link(
+        `https://www.thebluealliance.com/team/${Number(interest.team)}`,
+        interest.team,
+      ),
+    );
+  }
+  if (team?.name) facts.push(text(` ${team.name}`));
+  if (team?.town) {
+    const drive = team.miles ? ` (about ${team.miles} mi by car)` : "";
+    facts.push(text("\n"), bold("Town: "), text(team.town + drive));
+  }
   if (interest.knows) {
     facts.push(text("\n"), bold("Knows: "), text(interest.knows));
   }
